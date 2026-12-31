@@ -128,17 +128,16 @@ const cases = {
     })
     assert.deepEqual(countedPages(), [`${SITE}/empresa?utm_source=linkedin&utm_campaign=perfil`])
   },
-  'reports the entry page when consent comes on another one': async () => {
-    const site = await openSite({ address: `${SITE}/?utm_source=instagram` })
+  'counts one page, with the tags of the entry, when consent comes on another one': async () => {
+    const site = await openSite({ address: `${SITE}/?utm_source=instagram&nome=ana` })
     site.navigate('/empresa')
     site.accept()
     site.navigate('/servicos')
     assert.deepEqual(countedPages(), [
-      `${SITE}/?utm_source=instagram`,
-      `${SITE}/empresa`,
+      `${SITE}/empresa?utm_source=instagram`,
       `${SITE}/servicos`
     ])
-    assert.equal(events().length, 2)
+    assert.equal(events().length, 1)
   },
   'does not count a section of the same page as a visit': async () => {
     const site = await openSite({ address: `${SITE}/`, consent: 'accepted' })

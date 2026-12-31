@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import { useWhatsapp } from '@/composables/useWhatsapp'
 import TechBackground from '@/components/TechBackground.vue'
-import LineIcon from '@/components/ui/LineIcon.vue'
 
 const { t } = useI18n()
 const { whatsappLink } = useWhatsapp()
@@ -21,7 +20,6 @@ const PHOTO_URL = ''
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
 const storySection = useScrollAnimation()
-const workSection = useScrollAnimation()
 const timelineSection = useScrollAnimation()
 const skillsSection = useScrollAnimation()
 const beliefsSection = useScrollAnimation()
@@ -34,27 +32,8 @@ const storyParagraphs = computed(() =>
   )
 )
 
-/** Kinds of work behind the founder's experience, described without naming the companies. */
-const WORK_ICONS = {
-  consultancy: 'channels',
-  automation: 'automation',
-  documentation: 'nlp',
-  erp: 'database'
-}
-
-const work = computed(() =>
-  Object.entries(WORK_ICONS).map(([id, icon]) => ({
-    id,
-    icon,
-    title: t(`companyPages.founder.work.items.${id}.title`),
-    role: t(`companyPages.founder.work.items.${id}.role`),
-    context: t(`companyPages.founder.work.items.${id}.context`),
-    description: t(`companyPages.founder.work.items.${id}.description`)
-  }))
-)
-
 const timeline = computed(() =>
-  (['lecabe', 'proz', 'erpAnalyst', 'erpDeveloper', 'technician', 'tel'] as const).map((id, index) => ({
+  (['lecabe', 'proz', 'tel'] as const).map((id, index) => ({
     id,
     isCurrent: index === 0,
     period: t(`companyPages.founder.timeline.items.${id}.period`),
@@ -227,58 +206,6 @@ const initials = computed(() => {
           >
             {{ paragraph }}
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Work -->
-    <section
-      :ref="workSection.target"
-      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50/80 dark:bg-[#1e202d]/40"
-      :class="workSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
-    >
-      <div class="max-w-7xl mx-auto">
-        <div class="max-w-3xl mx-auto text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {{ t('companyPages.founder.work.title') }}
-          </h2>
-          <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            {{ t('companyPages.founder.work.subtitle') }}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          <div
-            v-for="item in work"
-            :key="item.id"
-            class="bg-white dark:bg-[#1e202d]/90 rounded-2xl p-6 sm:p-8 border border-gray-100 dark:border-brand-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all"
-          >
-            <div class="flex items-start gap-4 mb-4">
-              <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 flex items-center justify-center text-brand-primary dark:text-brand-light-primary">
-                <LineIcon
-                  :name="item.icon"
-                  :size="26"
-                />
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
-                  {{ item.title }}
-                </h3>
-                <p
-                  v-if="item.role"
-                  class="text-brand-primary dark:text-brand-light-primary font-semibold mt-1"
-                >
-                  {{ item.role }}
-                </p>
-              </div>
-            </div>
-            <span class="inline-block px-3 py-1 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
-              {{ item.context }}
-            </span>
-            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-              {{ item.description }}
-            </p>
-          </div>
         </div>
       </div>
     </section>

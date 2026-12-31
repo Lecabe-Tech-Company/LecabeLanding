@@ -747,39 +747,9 @@
       "story": {
         "title": "A company starts with a person",
         "paragraphs": {
-          "first": "I am a software engineer and I founded Lecabe after years working inside real operations: automations and technical documentation for large companies, through a technology consultancy, and, as an employee, the system that runs a whole company.",
+          "first": "I am a software engineer and I founded Lecabe after years working inside real operations, in companies of very different sizes.",
           "second": "All of them taught me the same lesson: the bottleneck is rarely the technology. It is the process nobody stopped to design, the data that arrives late, the spreadsheet that became a critical system without anyone deciding it should. That is why every project of mine starts by understanding the business problem — the code comes after.",
           "third": "I hold a Computer Engineering degree from Anhanguera and I am finishing a postgraduate program in Strategic Management and Leadership at FIAP. Today I work with LLMs, RAG architectures, the MCP protocol and multi-agent orchestration, plus corporate workflow automation — always with the same goal: remove bottlenecks and give time back to the people making decisions."
-        }
-      },
-      "work": {
-        "title": "What I have built",
-        "subtitle": "Very different operations. That range is what turns into experience in every Lecabe project.",
-        "items": {
-          "consultancy": {
-            "title": "Technology consulting",
-            "role": "",
-            "context": "Projects for large companies",
-            "description": "A genuine enterprise environment: large programmes, several teams in parallel, and demanding standards of quality, security and governance."
-          },
-          "automation": {
-            "title": "Process automation",
-            "role": "Automation Developer",
-            "context": "Through the consultancy",
-            "description": "I automated hiring for a large company, from the job request to the admission, and worked on a payroll and budgeting app that took the place of spreadsheets. At a large scale every manual step left over is expensive, exactly the kind of bottleneck I learned to hunt for."
-          },
-          "documentation": {
-            "title": "Technical documentation",
-            "role": "Tech Writer",
-            "context": "Through the consultancy",
-            "description": "I created a documentation standard for developers and a portal that brings everything together. Documenting a large system forces you to understand all of it, and it taught me that automation without documentation dies the first time the team changes."
-          },
-          "erp": {
-            "title": "Management system",
-            "role": "Lead developer",
-            "context": "As an employee of the company",
-            "description": "I built a complete ERP from scratch: inventory, orders, purchasing, tax, HR, logistics and product tracking, with a central admin panel and API integrations with third-party ERPs."
-          }
         }
       },
       "timeline": {
@@ -798,24 +768,6 @@
             "role": "Systems Analysis and Development Instructor",
             "company": "Proz",
             "description": "I taught introductory programming courses: logic, conditional and control structures, fundamentals. Teaching forces you to translate technical ideas into plain language — something I still use in every client meeting."
-          },
-          "erpAnalyst": {
-            "period": "Jan 2023 — Feb 2024",
-            "role": "Systems Development Analyst",
-            "company": "In the internal team of a company",
-            "description": "Working with the process team, I standardised and optimised operational workflows. I built the company's integrated ERP — inventory, orders, product registry, HR, purchasing, tax, sales and logistics — plus API integrations with third-party ERPs that kept data in sync."
-          },
-          "erpDeveloper": {
-            "period": "May 2022 — Jan 2023",
-            "role": "Full Stack Developer",
-            "company": "In the internal team of a company",
-            "description": "A complete product management system: inventory control, order management, product registry and admin panel, plus human resources modules. Backend and frontend, focused on trimming operational work."
-          },
-          "technician": {
-            "period": "Dec 2021 — May 2022",
-            "role": "IT Technician",
-            "company": "In the internal team of a company",
-            "description": "Functional testing and diagnostics on electronic equipment, identifying faults. This is where I learned the operation that later became software."
           },
           "tel": {
             "period": "Mar 2020 — Dec 2021",

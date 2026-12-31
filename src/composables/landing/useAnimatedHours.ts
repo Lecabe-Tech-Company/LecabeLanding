@@ -20,6 +20,12 @@ export function useAnimatedHours(
   const filledHours = ref(Math.round(hours.value))
   const triggers: ScrollTrigger[] = []
   let tween: gsap.core.Tween | null = null
+  let monthTween: gsap.core.Tween | null = null
+
+  const stop = (): void => {
+    tween?.kill()
+    monthTween?.kill()
+  }
 
   const show = (value: number): void => {
     shownHours.value = value
@@ -27,7 +33,7 @@ export function useAnimatedHours(
   }
 
   watch(hours, next => {
-    tween?.kill()
+    stop()
     if (!motionAllowed.value || Math.abs(next - shownHours.value) < 1) {
       show(next)
       return
@@ -61,7 +67,7 @@ export function useAnimatedHours(
     if (hasOwnNumbers.value) return
     const target = Math.min(HOURS_PER_MONTH, Math.round(hours.value))
     const counter = { value: 0 }
-    gsap.to(counter, {
+    monthTween = gsap.to(counter, {
       value: target,
       duration: Math.min(1.4, 0.3 + target * 0.045),
       ease: 'none',
@@ -86,7 +92,7 @@ export function useAnimatedHours(
     playOnArrival(monthGrid, 'top 84%', fillMonth)
   })
   onBeforeUnmount(() => {
-    tween?.kill()
+    stop()
     triggers.forEach(trigger => trigger.kill())
   })
 

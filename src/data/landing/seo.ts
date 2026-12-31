@@ -1,4 +1,4 @@
-import { breadcrumbList, organization, ORGANIZATION_ID, service } from '@/data/seo/structuredData'
+import { organization, ORGANIZATION_ID, service } from '@/data/seo/structuredData'
 import { pageUrl, SITE_NAME, type PageHead } from '@/utils/pageHead'
 import { landingFaq } from './faq'
 
@@ -26,19 +26,5 @@ export const homeHead: PageHead = {
         acceptedAnswer: { '@type': 'Answer', text: answer }
       }))
     }
-  ]
-}
-
-export const projectsHead: PageHead = {
-  path: '/projetos',
-  title: 'Projetos do fundador em automação e sistemas | Lecabe',
-  description:
-    'Projetos de Patrick Grilanda, fundador da Lecabe: contratação de funcionários, folha de pagamento e orçamento, e-mails de admissão e gestão de estoque e vendas.',
-  structuredData: [
-    organization,
-    breadcrumbList([
-      { name: 'Início', path: '/' },
-      { name: 'Projetos', path: '/projetos' }
-    ])
   ]
 }

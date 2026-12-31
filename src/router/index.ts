@@ -2,7 +2,7 @@ import { createRouter, type Router, type RouterHistory, type RouterScrollBehavio
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { guides } from '@/data/guides'
 import { sectionIds } from '@/data/landing/navigation'
-import { homeHead, projectsHead } from '@/data/landing/seo'
+import { homeHead } from '@/data/landing/seo'
 import {
   companyPageHead,
   founderHead,
@@ -74,12 +74,6 @@ export function createSiteRouter(history: RouterHistory): Router {
             component: () => import('../views/HomeView.vue'),
             meta: { head: () => homeHead },
             beforeEnter: to => LEGACY_HOME_ANCHORS[to.hash] ?? true
-          },
-          {
-            path: 'projetos',
-            name: 'projects',
-            component: () => import('../views/ProjectsView.vue'),
-            meta: { head: () => projectsHead }
           },
           {
             path: guides.replaceSpreadsheet.path,

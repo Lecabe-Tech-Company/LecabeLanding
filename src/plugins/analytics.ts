@@ -1,7 +1,7 @@
 import type { Router } from 'vue-router'
 import { SITE_URL } from '@/utils/pageHead'
 import { clearAnalyticsCookies } from './analyticsCookies'
-import { entryPageView, reportNextPages } from './pageViews'
+import { startingPageView, reportNextPages } from './pageViews'
 
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
@@ -10,6 +10,7 @@ type AnalyticsWindow = Window & {
 
 const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-LG0SBB77X6').trim()
 const consentKey = 'lecabe_analytics_consent'
+const LATE_COOKIE_MS = 3000
 let initialized = false
 
 export type AnalyticsConsent = 'accepted' | 'rejected' | null
@@ -52,8 +53,22 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
     enableAnalytics(router)
   }
 
-  // Last, so the script no longer has permission to write them again.
-  if (!isAccepted) clearAnalyticsCookies()
+  if (!isAccepted) removeAnalyticsCookies()
+}
+
+/** Resumes analytics for a visitor who accepted before; keeps a refusal clean. */
+export function restoreAnalyticsConsent(router: Router): void {
+  const choice = getAnalyticsConsent()
+  if (choice === 'accepted') enableAnalytics(router)
+  if (choice === 'rejected') clearAnalyticsCookies()
+}
+
+/** Clears twice: a page already open with Google's script may still write its last cookie. */
+function removeAnalyticsCookies(): void {
+  clearAnalyticsCookies()
+  window.setTimeout(() => {
+    if (getAnalyticsConsent() === 'rejected') clearAnalyticsCookies()
+  }, LATE_COOKIE_MS)
 }
 
 /** Records something the visitor did. Does nothing without consent. */
@@ -86,7 +101,7 @@ export function enableAnalytics(router: Router): void {
   analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
   // Google's tag counts the page where it loads by itself, whatever `send_page_view` says.
   // It only obeys an address set before the start; one given to `config` arrives too late.
-  analyticsWindow.gtag('set', entryPageView(router))
+  analyticsWindow.gtag('set', startingPageView(router))
   analyticsWindow.gtag('js', new Date())
   analyticsWindow.gtag('config', measurementId)
 
