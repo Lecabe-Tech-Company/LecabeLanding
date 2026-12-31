@@ -123,19 +123,19 @@ const cases = {
   },
   'keeps the campaign tags and drops every other parameter': async () => {
     await openSite({
-      address: `${SITE}/projetos?utm_source=linkedin&email=ana@exemplo.com&utm_campaign=perfil&q=texto#cases`,
+      address: `${SITE}/empresa?utm_source=linkedin&email=ana@exemplo.com&utm_campaign=perfil&q=texto#lugar`,
       consent: 'accepted'
     })
-    assert.deepEqual(countedPages(), [`${SITE}/projetos?utm_source=linkedin&utm_campaign=perfil`])
+    assert.deepEqual(countedPages(), [`${SITE}/empresa?utm_source=linkedin&utm_campaign=perfil`])
   },
   'reports the entry page when consent comes on another one': async () => {
     const site = await openSite({ address: `${SITE}/?utm_source=instagram` })
-    site.navigate('/projetos')
+    site.navigate('/empresa')
     site.accept()
     site.navigate('/servicos')
     assert.deepEqual(countedPages(), [
       `${SITE}/?utm_source=instagram`,
-      `${SITE}/projetos`,
+      `${SITE}/empresa`,
       `${SITE}/servicos`
     ])
     assert.equal(events().length, 2)
@@ -151,7 +151,7 @@ const cases = {
   },
   'cleans the previous address when it is from this site': async () => {
     await openSite({
-      address: `${SITE}/projetos`,
+      address: `${SITE}/empresa`,
       referrer: `${SITE}/servicos?nome=ana`,
       consent: 'accepted'
     })
