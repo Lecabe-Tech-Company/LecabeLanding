@@ -1,4 +1,5 @@
 import type { Router } from 'vue-router'
+import { clearAnalyticsCookies } from './analyticsCookies'
 
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
@@ -41,14 +42,16 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
   setCollectionBlocked(!isAccepted)
 
   if (initialized) {
-    // An existing script cannot be unloaded safely; users should also be directed
-    // to browser controls to clear existing cookies.
+    // An existing script cannot be unloaded safely, so it is told to stop.
     ;(window as AnalyticsWindow).gtag?.('consent', 'update', {
       analytics_storage: isAccepted ? 'granted' : 'denied'
     })
   } else if (isAccepted) {
     enableAnalytics(router)
   }
+
+  // Last, so the script no longer has permission to write them again.
+  if (!isAccepted) clearAnalyticsCookies()
 }
 
 /** Records something the visitor did. Does nothing without consent. */

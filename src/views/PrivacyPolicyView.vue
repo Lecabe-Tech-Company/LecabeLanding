@@ -17,7 +17,7 @@ const sections = [
   {
     number: '02',
     title: 'Informações que Coletamos',
-    content: 'Coletamos apenas informações que você nos fornece diretamente: nome, e-mail, telefone, empresa, cargo e mensagens que nos envia através do formulário de contato ou WhatsApp. Também armazenamos preferências essenciais como idioma e tema. Com seu consentimento, o Google Analytics 4 coleta informações de uso do site, como páginas visualizadas e interações, para fins estatísticos.'
+    content: 'Coletamos apenas informações que você nos fornece diretamente: nome, e-mail, telefone, empresa, cargo e mensagens que nos envia por WhatsApp ou e-mail. Também armazenamos preferências essenciais como idioma e tema. Com seu consentimento, o Google Analytics 4 coleta informações de uso do site, como páginas visualizadas e interações, para fins estatísticos.'
   },
   {
     number: '03',
@@ -32,7 +32,7 @@ const sections = [
   {
     number: '05',
     title: 'Cookies',
-    content: 'Utilizamos armazenamento local para lembrar idioma, tema e sua escolha de privacidade. O Google Analytics 4 somente é carregado depois que você aceita o uso de analytics e poderá utilizar cookies analíticos. Você pode recusar ou alterar sua escolha no botão Privacidade disponível no site. Para remover cookies já armazenados, use os controles do navegador.'
+    content: 'Utilizamos armazenamento local para lembrar idioma, tema e sua escolha de privacidade. O Google Analytics 4 somente é carregado depois que você aceita o uso de analytics e poderá utilizar cookies analíticos. Você pode recusar ou alterar sua escolha em "Preferências de cookies", no rodapé. Se você recusar depois de aceitar, os cookies do Google Analytics são apagados.'
   },
   {
     number: '06',
@@ -118,7 +118,7 @@ const sections = [
             <div class="w-12 h-12 rounded-xl bg-brand-primary/10 dark:bg-brand-light-primary/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
               <span class="text-brand-primary dark:text-brand-light-primary font-bold text-sm">{{ section.number }}</span>
             </div>
-            <div>
+            <div class="min-w-0 break-words">
               <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
                 {{ section.title }}
               </h2>

@@ -4,6 +4,7 @@ import { useMounted } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { RouterView, useRoute } from 'vue-router'
 import AnalyticsConsent from './components/AnalyticsConsent.vue'
+import ConsentReopenButton from './components/ConsentReopenButton.vue'
 import { useLocaleStore } from './stores/locale'
 import { useThemeStore } from './stores/theme'
 
@@ -29,9 +30,9 @@ onMounted(() => {
 </script>
 
 <template>
+  <!-- First in the page, so the keyboard reaches the choice before the content the banner covers. -->
+  <AnalyticsConsent v-if="isMounted" />
   <RouterView />
-  <AnalyticsConsent
-    v-if="isMounted"
-    :hide-reopen-button="route.meta.isLanding"
-  />
+  <!-- The landing footer already offers the same choice. -->
+  <ConsentReopenButton v-if="isMounted && !route.meta.isLanding" />
 </template>
