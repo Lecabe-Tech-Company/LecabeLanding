@@ -104,68 +104,6 @@
       }
     }
   },
-  "hero": {
-    "title": "Find out what is worth automating in your operation",
-    "subtitle": "We map your processes together with your team and show you, using data from your own day-to-day, where automation makes sense — before any proposal. With or without artificial intelligence.",
-    "cta": "Schedule a free assessment",
-    "ctaSecondary": "View our services",
-    "trustedBy": "Companies that have automated with us",
-    "badge": "Free assessment · reply within 24 business hours",
-    "guarantees": [
-      "The code is 100% yours",
-      "Schedule defined after the assessment",
-      "Ongoing support and monitoring"
-    ],
-    "whatsappMessage": "Hi! I'd like to schedule a free assessment of my company's processes."
-  },
-  "about": {
-    "title": "Transparency from assessment to delivery",
-    "content": "We don't show up with a ready-made answer. Before proposing anything, we learn how your process actually works today, with whom and across which systems — and only then decide what is worth automating.",
-    "differentiators": {
-      "family": {
-        "title": "Hands-on partnership",
-        "description": "We work as an extension of your team. We understand your business before proposing any solution."
-      },
-      "custom": {
-        "title": "Tailored solutions",
-        "description": "No off-the-shelf software. Every automation is designed for your specific workflow."
-      },
-      "partnership": {
-        "title": "Decisions grounded in your process",
-        "description": "We measure the current process before proposing anything. You compare before and after using numbers from your own business, not market averages."
-      }
-    },
-    "eyebrow": "Why Lecabe",
-    "diagnosis": {
-      "title": "The assessment answers",
-      "q1": "Which of your team's tasks are repetitive and follow clear rules?",
-      "q2": "Which systems still exchange data via spreadsheets, email or retyping?",
-      "q3": "What should be automated first — and what is not worth it?"
-    }
-  },
-  "metrics": {
-    "title": "Results that speak for themselves",
-    "subtitle": "Real numbers from companies that transformed their operations",
-    "items": {
-      "projects": {
-        "value": "30+",
-        "label": "Automations delivered",
-        "description": "Successfully delivered projects for companies across multiple industries"
-      },
-      "satisfaction": {
-        "value": "100%",
-        "label": "Source code handed over to the client"
-      },
-      "support": {
-        "value": "24/7",
-        "label": "Ongoing support"
-      },
-      "experience": {
-        "value": "4+",
-        "label": "Years of experience"
-      }
-    }
-  },
   "testimonials": {
     "title": "What our clients say",
     "subtitle": "Real results from companies that automated with Lecabe",
@@ -190,76 +128,6 @@
       }
     ]
   },
-  "faq": {
-    "title": "Frequently Asked Questions",
-    "subtitle": "Find answers to the most common questions about our services and processes",
-    "ctaText": "Still have questions? Our team is ready to help.",
-    "items": [
-      {
-        "question": "What kind of processes do you automate?",
-        "answer": "We automate any repetitive manual workflow: invoicing, reports, approvals, system integrations, notifications, data processing, client onboarding, and more. If your team does it manually and repeatedly, we can probably automate it."
-      },
-      {
-        "question": "Do I need technical knowledge to work with you?",
-        "answer": "No. Our process starts with a comprehensive assessment where we map your current workflows in business language. You explain what you need, and we handle all the technical work."
-      },
-      {
-        "question": "Do all automations use artificial intelligence?",
-        "answer": "Not necessarily. Many processes are automated with integrations, APIs and business rules — without AI. We use artificial intelligence only when it adds real value, such as document analysis, data classification or intelligent customer service."
-      },
-      {
-        "question": "How long does it take to implement an automation?",
-        "answer": "It depends on complexity. Simple automations can be ready in 2 to 4 weeks. More complex projects with multiple integrations take 2 to 3 months. We always provide a clear timeline before starting."
-      },
-      {
-        "question": "How does post-delivery support work?",
-        "answer": "We offer ongoing support and monitoring of automations in production. If your process changes, we adjust the solution. Our plans include preventive maintenance and system evolution."
-      }
-    ]
-  },
-  "services": {
-    "title": "What we do",
-    "subtitle": "Complete solutions to automate your operations",
-    "description": "From analyzing your processes to delivering production-ready automation, we handle everything so your team can focus on what matters.",
-    "items": {
-      "customSoftware": {
-        "title": "Custom Automation",
-        "description": "We build tailored systems to eliminate manual, repetitive processes from your operations."
-      },
-      "cloud": {
-        "title": "Infrastructure & Integration",
-        "description": "We connect your systems, APIs and tools in a scalable cloud infrastructure."
-      },
-      "ux": {
-        "title": "Interfaces & Dashboards",
-        "description": "We create control panels and intuitive interfaces to monitor your automations in real time."
-      },
-      "maintenance": {
-        "title": "Support & Evolution",
-        "description": "We monitor, maintain and evolve your automations as your business grows."
-      },
-      "ai": {
-        "title": "AI Consulting",
-        "description": "We analyze your operations and identify where artificial intelligence can generate the most impact."
-      },
-      "uiux": {
-        "title": "User Experience",
-        "description": "We ensure your team adopts new tools easily, with no learning curve."
-      },
-      "qa": {
-        "title": "Quality & Testing",
-        "description": "We validate every automation to ensure it works accurately in real-world scenarios."
-      },
-      "automation": {
-        "title": "System Integration",
-        "description": "We connect ERPs, CRMs, spreadsheets and any tool your company already uses."
-      },
-      "documentation": {
-        "title": "Documentation & Training",
-        "description": "We deliver clear documentation and training so your team can operate independently."
-      }
-    }
-  },
   "technologies": {
     "title": "Technologies we use",
     "subtitle": "Modern tools for robust automations",
@@ -269,50 +137,6 @@
       "database": "Database",
       "devops": "Infrastructure"
     }
-  },
-  "timeline": {
-    "title": "How we work",
-    "subtitle": "Our process for turning manual workflows into automations",
-    "duration": "1-2 weeks",
-    "techMore": "+more",
-    "steps": {
-      "discovery": {
-        "title": "Assessment",
-        "description": "We map your processes together with your team and identify, using real operational data, which steps are worth automating."
-      },
-      "requirements": {
-        "title": "Planning",
-        "description": "We define scope, prioritize highest-impact workflows and create the implementation timeline."
-      },
-      "design": {
-        "title": "Architecture",
-        "description": "We design the technical solution, required integrations and control interfaces."
-      },
-      "development": {
-        "title": "Implementation",
-        "description": "We develop and test each automation, with frequent check-ins with your team."
-      },
-      "deployment": {
-        "title": "Activation & Support",
-        "description": "We deploy to production, monitor results and adjust as needed."
-      }
-    },
-    "summary": "5 stages · 6 to 14 weeks in total",
-    "durations": ["1–2 weeks", "1 week", "1–2 weeks", "2–8 weeks", "ongoing"],
-    "guarantees": [
-      {
-        "title": "Full ownership",
-        "description": "Repository, documentation and infrastructure handed over to you."
-      },
-      {
-        "title": "Clear timelines",
-        "description": "Simple automations in 2–4 weeks; complex ones in 2–3 months."
-      },
-      {
-        "title": "Ongoing support",
-        "description": "Monitoring in production; if the process changes, we adjust it."
-      }
-    ]
   },
   "marketplace": {
     "title": "Products",
@@ -379,53 +203,6 @@
       "description": "Try adjusting your search filters"
     }
   },
-  "contact": {
-    "title": "Let's talk about automation?",
-    "subtitle": "Tell us about the processes you want to automate. We respond within 24 hours.",
-    "form": {
-      "name": "Full name",
-      "email": "Corporate email",
-      "subject": "Subject",
-      "message": "Describe the processes you'd like to automate",
-      "language": "Preferred language",
-      "submit": "Send message",
-      "sending": "Sending...",
-      "subjects": {
-        "general": "I want to know more",
-        "budget": "Request a quote",
-        "support": "Technical support",
-        "partnership": "Partnership"
-      },
-      "errors": {
-        "nameRequired": "Name is required",
-        "emailInvalid": "Invalid email",
-        "subjectRequired": "Subject is required",
-        "languageRequired": "Language is required",
-        "minCharacters": "Minimum 20 characters"
-      },
-      "languages": {
-        "pt": "Português",
-        "en": "English"
-      }
-    },
-    "guaranteedResponse": "Guaranteed response",
-    "responseTime": "We get back to you within 24 business hours",
-    "success": {
-      "title": "Message sent!",
-      "message": "We received your message and will respond within 24 business hours."
-    },
-    "error": {
-      "title": "Error sending",
-      "message": "Please try again or contact us via WhatsApp."
-    },
-    "info": {
-      "title": "Other ways to reach us",
-      "email": "contact@lecabe.com",
-      "phone": "+55 (11) 99413-2821",
-      "address": "Aguaí, SP — Brazil",
-      "hours": "Mon-Fri: 9am to 6pm"
-    }
-  },
   "footer": {
     "description": "Intelligent automation for companies that want to grow without increasing operational complexity.",
     "services": "Services",
@@ -478,6 +255,16 @@
     "phone": "Call now"
   },
   "servicesPages": {
+    "overview": {
+      "hero": {
+        "title": "Lecabe services",
+        "subtitle": "Process automation, system integration, interfaces and artificial intelligence for companies.",
+        "cta": "Talk to Lecabe"
+      },
+      "subtitle": "What we do",
+      "description": "Choose a service to see the details.",
+      "viewService": "View service"
+    },
     "software": {
       "meta": {
         "title": "Custom Automation",
@@ -1522,90 +1309,5 @@
   "terms": {
     "title": "Terms of Service",
     "lastUpdated": "Last updated: March 2026"
-  },
-  "console": {
-    "label": "Illustrative example of an automation running",
-    "caption": "Example · Monthly invoicing",
-    "status": "Running",
-    "cycle": "Today's cycle",
-    "cycleOf": "of {total} invoices issued",
-    "lastRun": "Last run",
-    "progress": "Cycle progress",
-    "logTitle": "Activity log",
-    "steps": ["Orders read", "Validated", "Sent to ERP", "Invoices issued"],
-    "kpis": ["runs today", "systems integrated", "manual intervention"],
-    "events": [
-      {
-        "text": "Order #4821 read from the ERP",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Tax ID validated with the revenue service",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Invoice 000312 issued",
-        "tag": "INV",
-        "tone": "info"
-      },
-      {
-        "text": "Email sent to the client",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Finance spreadsheet updated",
-        "tag": "SYNC",
-        "tone": "info"
-      },
-      {
-        "text": "Order #4822 read from the ERP",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Amount mismatch flagged",
-        "tag": "REVIEW",
-        "tone": "warn"
-      },
-      {
-        "text": "Invoice 000313 issued",
-        "tag": "INV",
-        "tone": "info"
-      }
-    ]
-  },
-  "servicesCarousel": {
-    "eyebrow": "What we do",
-    "cardCta": "See details",
-    "prev": "Previous service",
-    "next": "Next service",
-    "bullets": {
-      "software": [
-        "Automatic workflows and approvals",
-        "APIs and system integrations",
-        "Data processing and reporting"
-      ],
-      "cloud": [
-        "ERPs, CRMs and spreadsheets connected",
-        "24/7 monitoring and alerts",
-        "Incremental migration, without stopping operations"
-      ],
-      "ux": ["Operational dashboards", "Testing with real users", "WCAG AA accessibility"],
-      "ai": [
-        "Prioritised by your case, not by hype",
-        "Chatbots and language processing",
-        "Models in production with monitoring"
-      ]
-    }
-  },
-  "contactHome": {
-    "eyebrow": "Contact",
-    "whatsappTitle": "Talk to us on WhatsApp now",
-    "whatsappSubtitle": "+55 (11) 99413-2821 · Mon–Fri, 9am to 6pm",
-    "submit": "Send via WhatsApp",
-    "note": "Your message opens in WhatsApp already filled in. We reply within 24 business hours."
   }
 }

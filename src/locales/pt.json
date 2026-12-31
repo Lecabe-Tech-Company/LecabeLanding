@@ -104,68 +104,6 @@
       }
     }
   },
-  "hero": {
-    "title": "Descubra o que vale automatizar na sua operação",
-    "subtitle": "Mapeamos seus processos junto com sua equipe e mostramos, com dados do seu dia a dia, onde a automação faz sentido — antes de qualquer proposta. Com ou sem inteligência artificial.",
-    "cta": "Agendar diagnóstico gratuito",
-    "ctaSecondary": "Ver nossos serviços",
-    "trustedBy": "Empresas que já automatizaram conosco",
-    "badge": "Diagnóstico gratuito · resposta em até 24h úteis",
-    "guarantees": [
-      "Código 100% seu",
-      "Cronograma definido após o diagnóstico",
-      "Suporte e monitoramento contínuos"
-    ],
-    "whatsappMessage": "Olá! Gostaria de agendar um diagnóstico gratuito para avaliar os processos da minha empresa."
-  },
-  "about": {
-    "title": "Transparência do diagnóstico à entrega",
-    "content": "Não chegamos com uma resposta pronta. Antes de propor qualquer coisa, entendemos como o seu processo funciona hoje, com quem e em quais sistemas — e só então definimos o que vale automatizar.",
-    "differentiators": {
-      "family": {
-        "title": "Atendimento próximo",
-        "description": "Trabalhamos como extensão da sua equipe. Entendemos seu negócio antes de propor qualquer solução."
-      },
-      "custom": {
-        "title": "Soluções sob medida",
-        "description": "Nada de software de prateleira. Cada automação é desenhada para o seu fluxo específico."
-      },
-      "partnership": {
-        "title": "Decisão baseada no seu processo",
-        "description": "Medimos o processo atual antes de propor. Você compara o antes e o depois com números do seu próprio negócio, não com médias de mercado."
-      }
-    },
-    "eyebrow": "Por que a Lecabe",
-    "diagnosis": {
-      "title": "O diagnóstico responde",
-      "q1": "Quais tarefas da sua equipe são repetitivas e seguem regras claras?",
-      "q2": "Quais sistemas ainda trocam dados por planilha, e-mail ou digitação?",
-      "q3": "O que automatizar primeiro — e o que não vale a pena?"
-    }
-  },
-  "metrics": {
-    "title": "Resultados que falam por si",
-    "subtitle": "Números reais de empresas que transformaram suas operações",
-    "items": {
-      "projects": {
-        "value": "30+",
-        "label": "Automações entregues",
-        "description": "Projetos entregues com sucesso para empresas de diversos setores"
-      },
-      "satisfaction": {
-        "value": "100%",
-        "label": "Código entregue ao cliente"
-      },
-      "support": {
-        "value": "24/7",
-        "label": "Suporte contínuo"
-      },
-      "experience": {
-        "value": "4+",
-        "label": "Anos de experiência"
-      }
-    }
-  },
   "testimonials": {
     "title": "O que nossos clientes dizem",
     "subtitle": "Resultados reais de quem automatizou com a Lecabe",
@@ -190,76 +128,6 @@
       }
     ]
   },
-  "faq": {
-    "title": "Perguntas Frequentes",
-    "subtitle": "Encontre respostas para as perguntas mais comuns sobre nossos serviços e processos",
-    "ctaText": "Ainda tem dúvidas? Nossa equipe está pronta para ajudar.",
-    "items": [
-      {
-        "question": "Que tipo de processos vocês automatizam?",
-        "answer": "Automatizamos qualquer fluxo manual repetitivo: faturamento, relatórios, aprovações, integração entre sistemas, envio de notificações, processamento de dados, onboarding de clientes, entre outros. Se sua equipe faz algo manualmente e de forma repetitiva, provavelmente podemos automatizar."
-      },
-      {
-        "question": "Preciso ter conhecimento técnico para trabalhar com vocês?",
-        "answer": "Não. Nosso processo começa com um diagnóstico completo onde mapeamos seus fluxos atuais em linguagem de negócio. Você nos explica o que precisa e nós cuidamos de toda a parte técnica."
-      },
-      {
-        "question": "Todas as automações usam inteligência artificial?",
-        "answer": "Não necessariamente. Muitos processos são automatizados com integrações, APIs e regras de negócio — sem IA. Usamos inteligência artificial apenas quando ela agrega valor real, como em análise de documentos, classificação de dados ou atendimento inteligente."
-      },
-      {
-        "question": "Quanto tempo leva para implementar uma automação?",
-        "answer": "Depende da complexidade. Automações simples podem ficar prontas em 2 a 4 semanas. Projetos mais complexos, com múltiplas integrações, levam de 2 a 3 meses. Sempre entregamos um cronograma claro antes de começar."
-      },
-      {
-        "question": "Como funciona o suporte após a entrega?",
-        "answer": "Oferecemos suporte contínuo e monitoramento das automações em produção. Caso seu processo mude, ajustamos a solução. Nossos planos incluem manutenção preventiva e evolução do sistema."
-      }
-    ]
-  },
-  "services": {
-    "title": "O que fazemos",
-    "subtitle": "Soluções completas para automatizar sua operação",
-    "description": "Da análise do seu processo até a entrega da automação em produção, cuidamos de tudo para que sua equipe foque no que importa.",
-    "items": {
-      "customSoftware": {
-        "title": "Automação Personalizada",
-        "description": "Desenvolvemos sistemas sob medida para eliminar processos manuais e repetitivos da sua operação."
-      },
-      "cloud": {
-        "title": "Infraestrutura & Integração",
-        "description": "Conectamos seus sistemas, APIs e ferramentas em uma infraestrutura escalável na nuvem."
-      },
-      "ux": {
-        "title": "Interfaces & Dashboards",
-        "description": "Criamos painéis de controle e interfaces intuitivas para você acompanhar suas automações em tempo real."
-      },
-      "maintenance": {
-        "title": "Suporte & Evolução",
-        "description": "Monitoramos, mantemos e evoluímos suas automações conforme seu negócio cresce."
-      },
-      "ai": {
-        "title": "Consultoria em IA",
-        "description": "Analisamos sua operação e identificamos onde a inteligência artificial pode gerar mais impacto."
-      },
-      "uiux": {
-        "title": "Experiência do Usuário",
-        "description": "Garantimos que sua equipe adote as novas ferramentas com facilidade, sem curva de aprendizado."
-      },
-      "qa": {
-        "title": "Qualidade & Testes",
-        "description": "Validamos cada automação para garantir que funcione com precisão em cenários reais."
-      },
-      "automation": {
-        "title": "Integração de Sistemas",
-        "description": "Conectamos ERPs, CRMs, planilhas e qualquer ferramenta que sua empresa já usa."
-      },
-      "documentation": {
-        "title": "Documentação & Treinamento",
-        "description": "Entregamos documentação clara e treinamento para sua equipe operar com autonomia."
-      }
-    }
-  },
   "technologies": {
     "title": "Tecnologias que utilizamos",
     "subtitle": "Ferramentas modernas para automações robustas",
@@ -269,50 +137,6 @@
       "database": "Banco de Dados",
       "devops": "Infraestrutura"
     }
-  },
-  "timeline": {
-    "title": "Como trabalhamos",
-    "subtitle": "Nosso processo para transformar seus fluxos manuais em automações",
-    "duration": "1-2 semanas",
-    "techMore": "+mais",
-    "steps": {
-      "discovery": {
-        "title": "Diagnóstico",
-        "description": "Mapeamos seus processos com a sua equipe e identificamos, com dados reais da operação, quais etapas vale automatizar."
-      },
-      "requirements": {
-        "title": "Planejamento",
-        "description": "Definimos o escopo, priorizamos os fluxos com maior impacto e criamos o cronograma de implementação."
-      },
-      "design": {
-        "title": "Arquitetura",
-        "description": "Projetamos a solução técnica, as integrações necessárias e as interfaces de controle."
-      },
-      "development": {
-        "title": "Implementação",
-        "description": "Desenvolvemos e testamos cada automação, com validações frequentes junto à sua equipe."
-      },
-      "deployment": {
-        "title": "Ativação & Suporte",
-        "description": "Colocamos em produção, monitoramos os resultados e ajustamos conforme necessário."
-      }
-    },
-    "summary": "5 etapas · total de 6 a 14 semanas",
-    "durations": ["1–2 semanas", "1 semana", "1–2 semanas", "2–8 semanas", "contínuo"],
-    "guarantees": [
-      {
-        "title": "Propriedade total",
-        "description": "Repositório, documentação e infraestrutura entregues a você."
-      },
-      {
-        "title": "Prazos claros",
-        "description": "Automações simples em 2–4 semanas; complexas em 2–3 meses."
-      },
-      {
-        "title": "Suporte contínuo",
-        "description": "Monitoramento em produção; se o processo mudar, ajustamos."
-      }
-    ]
   },
   "marketplace": {
     "title": "Produtos",
@@ -379,53 +203,6 @@
       "description": "Tente ajustar seus filtros de busca"
     }
   },
-  "contact": {
-    "title": "Vamos conversar sobre automação?",
-    "subtitle": "Conte-nos sobre os processos que quer automatizar. Respondemos em até 24h.",
-    "form": {
-      "name": "Nome completo",
-      "email": "E-mail corporativo",
-      "subject": "Assunto",
-      "message": "Descreva os processos que você gostaria de automatizar",
-      "language": "Idioma preferido",
-      "submit": "Enviar mensagem",
-      "sending": "Enviando...",
-      "subjects": {
-        "general": "Quero saber mais",
-        "budget": "Solicitar orçamento",
-        "support": "Suporte técnico",
-        "partnership": "Parceria"
-      },
-      "errors": {
-        "nameRequired": "Nome é obrigatório",
-        "emailInvalid": "E-mail inválido",
-        "subjectRequired": "Assunto é obrigatório",
-        "languageRequired": "Idioma é obrigatório",
-        "minCharacters": "Mínimo 20 caracteres"
-      },
-      "languages": {
-        "pt": "Português",
-        "en": "English"
-      }
-    },
-    "guaranteedResponse": "Resposta garantida",
-    "responseTime": "Retornamos em até 24 horas úteis",
-    "success": {
-      "title": "Mensagem enviada!",
-      "message": "Recebemos sua mensagem e retornaremos em até 24h úteis."
-    },
-    "error": {
-      "title": "Erro ao enviar",
-      "message": "Tente novamente ou entre em contato pelo WhatsApp."
-    },
-    "info": {
-      "title": "Outras formas de contato",
-      "email": "contato@lecabe.com",
-      "phone": "+55 (11) 99413-2821",
-      "address": "Aguaí, SP — Brasil",
-      "hours": "Seg-Sex: 9h às 18h"
-    }
-  },
   "footer": {
     "description": "Automação inteligente para empresas que querem crescer sem aumentar a complexidade operacional.",
     "services": "Serviços",
@@ -478,6 +255,16 @@
     "phone": "Ligar agora"
   },
   "servicesPages": {
+    "overview": {
+      "hero": {
+        "title": "Serviços da Lecabe",
+        "subtitle": "Automação de processos, integração de sistemas, interfaces e inteligência artificial para empresas.",
+        "cta": "Falar com a Lecabe"
+      },
+      "subtitle": "O que fazemos",
+      "description": "Escolha um serviço para ver os detalhes.",
+      "viewService": "Ver serviço"
+    },
     "software": {
       "meta": {
         "title": "Automação Personalizada",
@@ -1522,90 +1309,5 @@
   "terms": {
     "title": "Termos de Serviço",
     "lastUpdated": "Última atualização: Março 2026"
-  },
-  "console": {
-    "label": "Exemplo ilustrativo de uma automação em execução",
-    "caption": "Exemplo · Faturamento mensal",
-    "status": "Em execução",
-    "cycle": "Ciclo de hoje",
-    "cycleOf": "de {total} notas emitidas",
-    "lastRun": "Última execução",
-    "progress": "Progresso do ciclo",
-    "logTitle": "Registro de atividades",
-    "steps": ["Pedidos lidos", "Validados", "Enviados ao ERP", "Notas emitidas"],
-    "kpis": ["execuções hoje", "sistemas integrados", "intervenção manual"],
-    "events": [
-      {
-        "text": "Pedido #4821 lido do ERP",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "CNPJ validado na Receita",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Nota fiscal 000312 emitida",
-        "tag": "NF-e",
-        "tone": "info"
-      },
-      {
-        "text": "E-mail enviado ao cliente",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Planilha financeira atualizada",
-        "tag": "SYNC",
-        "tone": "info"
-      },
-      {
-        "text": "Pedido #4822 lido do ERP",
-        "tag": "OK",
-        "tone": "ok"
-      },
-      {
-        "text": "Divergência de valor sinalizada",
-        "tag": "REVISÃO",
-        "tone": "warn"
-      },
-      {
-        "text": "Nota fiscal 000313 emitida",
-        "tag": "NF-e",
-        "tone": "info"
-      }
-    ]
-  },
-  "servicesCarousel": {
-    "eyebrow": "O que fazemos",
-    "cardCta": "Ver detalhes",
-    "prev": "Serviço anterior",
-    "next": "Próximo serviço",
-    "bullets": {
-      "software": [
-        "Workflows e aprovações automáticas",
-        "APIs e integrações entre sistemas",
-        "Processamento de dados e relatórios"
-      ],
-      "cloud": [
-        "ERPs, CRMs e planilhas conectados",
-        "Monitoramento 24/7 e alertas",
-        "Migração incremental, sem parar a operação"
-      ],
-      "ux": ["Dashboards operacionais", "Testes com usuários reais", "Acessibilidade WCAG AA"],
-      "ai": [
-        "Priorização pelo seu caso, não por modismo",
-        "Chatbots e processamento de linguagem",
-        "Modelos em produção com monitoramento"
-      ]
-    }
-  },
-  "contactHome": {
-    "eyebrow": "Contato",
-    "whatsappTitle": "Falar agora pelo WhatsApp",
-    "whatsappSubtitle": "+55 (11) 99413-2821 · Seg–Sex, 9h às 18h",
-    "submit": "Enviar pelo WhatsApp",
-    "note": "Sua mensagem abre no WhatsApp já preenchida. Respondemos em até 24 horas úteis."
   }
 }

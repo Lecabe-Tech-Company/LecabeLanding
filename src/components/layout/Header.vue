@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import { useThemeStore } from '@/stores/theme'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
@@ -9,10 +10,8 @@ import MegaMenu from '@/components/MegaMenu.vue'
 
 const { t } = useI18n()
 const router = useRouter()
-const route = useRoute()
 const themeStore = useThemeStore()
 const isMenuOpen = ref(false)
-const activeSection = ref('')
 const isScrolled = ref(false)
 
 /**
@@ -23,23 +22,11 @@ const toggleMenu = (): void => {
 }
 
 /**
- * Navigate to section (handles navigation from other pages)
+ * Close the mobile menu and go to another page
  */
-const scrollToSection = (sectionId: string): void => {
-  // Close mobile menu first
+const navigateTo = (path: string): void => {
   isMenuOpen.value = false
-  
-  // Check if we're on the home page
-  if (router.currentRoute.value.path !== '/') {
-    // Navigate to home page with hash
-    router.push({ path: '/', hash: `#${sectionId}` })
-  } else {
-    // Already on home page, just scroll
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  router.push(path)
 }
 
 /**
@@ -47,7 +34,6 @@ const scrollToSection = (sectionId: string): void => {
  */
 const goHome = (): void => {
   router.push('/')
-  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 /**
@@ -58,63 +44,18 @@ const trackScroll = (): void => {
 }
 
 /**
- * Track active section on scroll
- */
-const trackActiveSection = (): void => {
-  // Track scroll for header styling
-  trackScroll()
-
-  // Only track sections on home page
-  if (route.path !== '/') {
-    activeSection.value = ''
-    return
-  }
-
-  const sections = ['services', 'contact']
-  const scrollPosition = window.scrollY + 150 // Offset for header height
-
-  // Check if at top of page
-  if (window.scrollY < 100) {
-    activeSection.value = ''
-    return
-  }
-
-  // Find current section
-  for (const sectionId of sections) {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      const rect = element.getBoundingClientRect()
-      const elementTop = rect.top + window.scrollY
-      const elementBottom = elementTop + rect.height
-
-      if (scrollPosition >= elementTop && scrollPosition < elementBottom) {
-        activeSection.value = sectionId
-        return
-      }
-    }
-  }
-}
-
-/**
- * Check if a section is active
- */
-const isActive = (sectionId: string): boolean => {
-  return activeSection.value === sectionId
-}
-
-/**
  * Setup scroll listener
  */
 onMounted(() => {
-  window.addEventListener('scroll', trackActiveSection, { passive: true })
-  trackActiveSection() // Initial check
+  window.addEventListener('scroll', trackScroll, { passive: true })
+  trackScroll() // Initial check
 })
 
 /**
  * Cleanup scroll listener
  */
 onUnmounted(() => {
-  window.removeEventListener('scroll', trackActiveSection)
+  window.removeEventListener('scroll', trackScroll)
 })
 </script>
 
@@ -215,26 +156,16 @@ onUnmounted(() => {
       >
         <div class="flex flex-col px-4 py-4 space-y-3">
           <button
-            :class="[
-              'text-left text-gray-700 dark:text-gray-300 hover:text-brand-primary dark:hover:text-brand-light-primary py-2 transition-all font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-light-primary rounded px-2 border-l-4',
-              isActive('services')
-                ? 'border-brand-primary dark:border-brand-light-primary text-brand-primary dark:text-brand-light-primary bg-gray-50 dark:bg-brand-medium-dark-primary'
-                : 'border-transparent'
-            ]"
+            class="text-left text-gray-700 dark:text-gray-300 hover:text-brand-primary dark:hover:text-brand-light-primary py-2 transition-all font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-light-primary rounded px-2"
             :aria-label="`${t('ui.navigateTo')} ${t('nav.services')}`"
-            @click="scrollToSection('services')"
+            @click="navigateTo('/servicos')"
           >
             {{ t('nav.services') }}
           </button>
           <button
-            :class="[
-              'text-left text-gray-700 dark:text-gray-300 hover:text-brand-primary dark:hover:text-brand-light-primary py-2 transition-all font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-light-primary rounded px-2 border-l-4',
-              isActive('contact')
-                ? 'border-brand-primary dark:border-brand-light-primary text-brand-primary dark:text-brand-light-primary bg-gray-50 dark:bg-brand-medium-dark-primary'
-                : 'border-transparent'
-            ]"
+            class="text-left text-gray-700 dark:text-gray-300 hover:text-brand-primary dark:hover:text-brand-light-primary py-2 transition-all font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-light-primary rounded px-2"
             :aria-label="`${t('ui.navigateTo')} ${t('nav.contact')}`"
-            @click="scrollToSection('contact')"
+            @click="navigateTo(sectionLink(sectionIds.contact))"
           >
             {{ t('nav.contact') }}
           </button>

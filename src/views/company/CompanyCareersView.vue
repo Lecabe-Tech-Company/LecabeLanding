@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import TechBackground from '@/components/TechBackground.vue'
 
@@ -67,7 +68,7 @@ const processSteps = computed(() => [
 ])
 
 const handleApply = () => {
-  router.push({ path: '/', hash: '#contact' })
+  router.push(sectionLink(sectionIds.contact))
 }
 </script>
 
