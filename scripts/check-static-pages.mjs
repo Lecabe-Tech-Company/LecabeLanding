@@ -3,11 +3,12 @@
  * its own title never reaches the search engines.
  */
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const site = 'https://www.lecabe.com.br'
-const read = path => readFile(fileURLToPath(new URL(`../dist/${path}`, import.meta.url)), 'utf8')
+const dist = new URL('../dist/', import.meta.url)
+const read = path => readFile(fileURLToPath(new URL(path, dist)), 'utf8')
 
 const MIN_TEXT_LENGTH = 300
 const MAX_DESCRIPTION_LENGTH = 200
@@ -22,6 +23,7 @@ const describePage = html => {
   return {
     title: capture(html, /<title>([^<]*)<\/title>/),
     description: capture(html, /name="description" content="([^"]*)"/),
+    robots: capture(html, /name="robots" content="([^"]*)"/),
     canonical: capture(html, /rel="canonical" href="([^"]*)"/),
     openGraphUrl: capture(html, /property="og:url" content="([^"]*)"/),
     structuredData: capture(html, /<script[^>]*application\/ld\+json"?>(.*?)<\/script>/s),
@@ -45,33 +47,39 @@ const assertUnique = (pages, field) => {
   assert.deepEqual(repeated, [], `Pages share the same ${field}`)
 }
 
+const addressOf = file => `${site}/${file.replace(/\/?index\.html$/, '')}`
+
 const sitemap = await read('sitemap.xml')
-const addresses = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, address]) => address)
-assert.ok(addresses.length > 0, 'The sitemap is empty')
+const listedAddresses = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, address]) => address)
+const files = (await readdir(fileURLToPath(dist), { recursive: true }))
+  .map(file => file.replaceAll('\\', '/'))
+  .filter(file => file.endsWith('.html'))
 
 const pages = await Promise.all(
-  addresses.map(async address => {
-    const file = `${address.slice(site.length + 1)}/index.html`.replace(/^\//, '')
-    return { address, ...describePage(await read(file)) }
+  files.map(async file => {
+    const address = addressOf(file)
+    return { address, isListed: listedAddresses.includes(address), ...describePage(await read(file)) }
   })
 )
+const listedPages = pages.filter(({ isListed }) => isListed)
+const hiddenPages = pages.filter(({ isListed }) => !isListed)
 
-for (const page of pages) {
-  checkContent(page.address, page)
-  assert.equal(page.canonical, page.address, `${page.address}: wrong canonical`)
-  assert.equal(page.openGraphUrl, page.address, `${page.address}: wrong og:url`)
-  assert.ok(JSON.parse(page.structuredData)['@graph'].length > 0, `${page.address}: no structured data`)
-}
+assert.equal(listedPages.length, listedAddresses.length, 'The sitemap lists a page that was not built')
+pages.forEach(page => checkContent(page.address, page))
 assertUnique(pages, 'title')
 assertUnique(pages, 'description')
 
-const notFoundHtml = await read('404.html')
-const notFoundPage = describePage(notFoundHtml)
-checkContent('404.html', notFoundPage)
-assert.match(notFoundHtml, /name="robots" content="noindex"/, '404.html must stay out of the results')
-assert.equal(notFoundPage.canonical, '', '404.html must not have a canonical address')
-
-for (const { address, title, text } of pages) {
-  console.log(`${address} | ${title} | ${text.length} characters of text`)
+for (const page of listedPages) {
+  assert.equal(page.canonical, page.address, `${page.address}: wrong canonical`)
+  assert.equal(page.openGraphUrl, page.address, `${page.address}: wrong og:url`)
+  assert.equal(page.robots, '', `${page.address}: listed in the sitemap but closed to search engines`)
+  assert.ok(JSON.parse(page.structuredData)['@graph'].length > 0, `${page.address}: no structured data`)
 }
-console.log(`Static pages checked: ${pages.length}, plus 404.html.`)
+for (const page of hiddenPages) {
+  assert.equal(page.robots, 'noindex', `${page.address}: out of the sitemap but open to search engines`)
+}
+
+for (const { address, isListed, title, text } of pages) {
+  console.log(`${isListed ? 'listed' : 'hidden'} | ${address} | ${title} | ${text.length} characters`)
+}
+console.log(`Static pages checked: ${listedPages.length} listed, ${hiddenPages.length} hidden.`)

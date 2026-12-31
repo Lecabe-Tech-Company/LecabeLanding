@@ -101,4 +101,9 @@ export const founderHead: PageHeadSource = translate => {
   }
 }
 
+/** Keeps a page on the site but out of search results, e.g. while its text waits for confirmation. */
+export const hiddenFromSearch =
+  (source: PageHeadSource): PageHeadSource =>
+  translate => ({ ...source(translate), path: undefined })
+
 export const notFoundHead: PageHeadSource = translate => describe(translate, 'notFound')

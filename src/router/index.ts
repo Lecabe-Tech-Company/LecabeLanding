@@ -5,6 +5,7 @@ import { homeHead, projectsHead } from '@/data/landing/seo'
 import {
   companyPageHead,
   founderHead,
+  hiddenFromSearch,
   notFoundHead,
   servicePageHead,
   topLevelHead
@@ -130,7 +131,7 @@ export function createSiteRouter(history: RouterHistory): Router {
             component: ServiceView,
             meta: {
               serviceId: 'ux',
-              head: servicePageHead('/servicos/ux-design', 'ux')
+              head: hiddenFromSearch(servicePageHead('/servicos/ux-design', 'ux'))
             }
           },
           {
@@ -158,7 +159,7 @@ export function createSiteRouter(history: RouterHistory): Router {
             path: 'empresa/equipe',
             name: 'company-team',
             component: () => import('../views/company/CompanyTeamView.vue'),
-            meta: { head: companyPageHead('/empresa/equipe', 'team') }
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/equipe', 'team')) }
           },
           {
             path: 'empresa/fundador',
@@ -170,13 +171,13 @@ export function createSiteRouter(history: RouterHistory): Router {
             path: 'empresa/cultura',
             name: 'company-culture',
             component: () => import('../views/company/CompanyCultureView.vue'),
-            meta: { head: companyPageHead('/empresa/cultura', 'culture') }
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/cultura', 'culture')) }
           },
           {
             path: 'empresa/carreiras',
             name: 'company-careers',
             component: () => import('../views/company/CompanyCareersView.vue'),
-            meta: { head: companyPageHead('/empresa/carreiras', 'careers') }
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/carreiras', 'careers')) }
           },
           {
             path: ':pathMatch(.*)*',
