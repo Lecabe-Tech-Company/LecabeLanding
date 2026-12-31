@@ -47,7 +47,7 @@ const sections = [
   {
     number: '08',
     title: 'Retenção de Dados',
-    content: 'Mantemos suas informações apenas pelo tempo necessário para cumprir os propósitos descritos nesta política, a menos que um período maior seja exigido por lei.'
+    content: 'Mantemos suas informações apenas pelo tempo necessário para cumprir os propósitos descritos nesta política, a menos que um período maior seja exigido por lei. Dados do Google Analytics ligados ao seu navegador: até 14 meses depois da sua última visita, para comparar um período com o mesmo período do ano anterior. Depois ficam só números agregados.'
   },
   {
     number: '09',
