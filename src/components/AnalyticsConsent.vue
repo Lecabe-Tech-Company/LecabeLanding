@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAnalyticsConsent } from '@/composables/useAnalyticsConsent'
-import { enableAnalytics } from '@/plugins/analytics'
+import { restoreAnalyticsConsent } from '@/plugins/analytics'
 
 const router = useRouter()
 const banner = ref<HTMLElement | null>(null)
@@ -10,7 +10,7 @@ const { isBannerOpen, opener, currentChoice, openBanner, choose } = useAnalytics
 
 const savedChoice = currentChoice()
 if (savedChoice === null) openBanner()
-if (savedChoice === 'accepted') enableAnalytics(router)
+restoreAnalyticsConsent(router)
 
 // Only when the visitor asked for it: on the first visit the banner does not take the focus.
 watch(

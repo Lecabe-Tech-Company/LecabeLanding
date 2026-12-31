@@ -3,6 +3,7 @@ import { createWebHistory } from 'vue-router'
 import { createSiteApp } from './app'
 import { trackContactClicks } from './plugins/contactTracking'
 import { syncPageHead } from './plugins/pageHead'
+import { rememberEntryPage } from './plugins/pageViews'
 
 const container = document.querySelector<HTMLElement>('#app')!
 /** Route whose HTML the build already wrote inside the container, if any. */
@@ -19,6 +20,8 @@ trackContactClicks()
 void router.isReady().then(() => {
   const isOtherPage = prerenderedRoute !== router.currentRoute.value.name
   if (isOtherPage) container.replaceChildren()
+
+  rememberEntryPage()
 
   app.mount(container)
 })

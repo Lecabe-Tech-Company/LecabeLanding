@@ -1,5 +1,7 @@
 import type { Router } from 'vue-router'
+import { SITE_URL } from '@/utils/pageHead'
 import { clearAnalyticsCookies } from './analyticsCookies'
+import { startingPageView, reportNextPages } from './pageViews'
 
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
@@ -8,6 +10,7 @@ type AnalyticsWindow = Window & {
 
 const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-LG0SBB77X6').trim()
 const consentKey = 'lecabe_analytics_consent'
+const LATE_COOKIE_MS = 3000
 let initialized = false
 
 export type AnalyticsConsent = 'accepted' | 'rejected' | null
@@ -50,19 +53,41 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
     enableAnalytics(router)
   }
 
-  // Last, so the script no longer has permission to write them again.
-  if (!isAccepted) clearAnalyticsCookies()
+  if (!isAccepted) removeAnalyticsCookies()
+}
+
+/** Resumes analytics for a visitor who accepted before; keeps a refusal clean. */
+export function restoreAnalyticsConsent(router: Router): void {
+  const choice = getAnalyticsConsent()
+  if (choice === 'accepted') enableAnalytics(router)
+  if (choice === 'rejected') clearAnalyticsCookies()
+}
+
+/** Clears twice: a page already open with Google's script may still write its last cookie. */
+function removeAnalyticsCookies(): void {
+  clearAnalyticsCookies()
+  window.setTimeout(() => {
+    if (getAnalyticsConsent() === 'rejected') clearAnalyticsCookies()
+  }, LATE_COOKIE_MS)
 }
 
 /** Records something the visitor did. Does nothing without consent. */
-export function trackEvent(name: string, parameters: Record<string, string>): void {
+export function trackEvent(name: string, parameters: Record<string, string> = {}): void {
   if (getAnalyticsConsent() !== 'accepted') return
   ;(window as AnalyticsWindow).gtag?.('event', name, parameters)
 }
 
-/** Initializes GA4 only once after consent; tracks SPA route changes. */
+/** Previews and local copies stay out of the reports. */
+const isPublishedSite = (): boolean => window.location.origin === SITE_URL
+
+const canMeasure = (): boolean =>
+  isPublishedSite() &&
+  getAnalyticsConsent() === 'accepted' &&
+  /^G-[A-Z0-9]+$/i.test(measurementId)
+
+/** Initializes GA4 only once, on the published site and after consent; tracks SPA route changes. */
 export function enableAnalytics(router: Router): void {
-  if (initialized || getAnalyticsConsent() !== 'accepted' || !/^G-[A-Z0-9]+$/i.test(measurementId)) return
+  if (initialized || !canMeasure()) return
 
   initialized = true
   const analyticsWindow = window as AnalyticsWindow
@@ -74,27 +99,20 @@ export function enableAnalytics(router: Router): void {
   }
 
   analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
+  // Google's tag counts the page where it loads by itself, whatever `send_page_view` says.
+  // It only obeys an address set before the start; one given to `config` arrives too late.
+  analyticsWindow.gtag('set', startingPageView(router))
   analyticsWindow.gtag('js', new Date())
-  analyticsWindow.gtag('config', measurementId, { send_page_view: false })
+  analyticsWindow.gtag('config', measurementId)
 
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
   document.head.appendChild(script)
 
-  const trackPageView = (path: string): void =>
-    trackEvent('page_view', {
-      page_location: window.location.origin + path,
-      page_path: path,
-      page_title: document.title
-    })
-
-  router.afterEach((to, from, failure) => {
-    // Moving to a section of the same page is not a new visit.
-    if (!failure && to.path !== from.path) trackPageView(to.fullPath)
+  reportNextPages(router, view => {
+    // Every later event, like a click on a contact link, inherits this address.
+    analyticsWindow.gtag?.('set', view)
+    trackEvent('page_view')
   })
-
-  if (router.currentRoute.value.name) {
-    trackPageView(router.currentRoute.value.fullPath)
-  }
 }
