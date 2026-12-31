@@ -1,7 +1,7 @@
 import type { Router } from 'vue-router'
 
 type AnalyticsWindow = Window & {
-  dataLayer?: unknown[][]
+  dataLayer?: IArguments[]
   gtag?: (...args: unknown[]) => void
 }
 
@@ -51,8 +51,10 @@ export function enableAnalytics(router: Router): void {
   initialized = true
   const analyticsWindow = window as AnalyticsWindow
   analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? []
-  analyticsWindow.gtag = (...args: unknown[]) => {
-    analyticsWindow.dataLayer?.push(args)
+  analyticsWindow.gtag = function () {
+    // Google's script only runs commands stored as an `arguments` object and ignores plain arrays.
+    // eslint-disable-next-line prefer-rest-params
+    analyticsWindow.dataLayer?.push(arguments)
   }
 
   analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
