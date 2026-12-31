@@ -160,8 +160,13 @@ dark: #1e1e2f             /* Escuro */
 - **Componentes**: `src/components/landing/`, um por seção
 - **Textos e números**: `src/data/landing/`, separados dos componentes
 - **Animações**: `src/animations/landing/` (GSAP), ligadas aos componentes por `src/composables/landing/`; com "reduzir movimento" a página aparece pronta
-- **HTML pronto**: `npm run build` grava `/` e `/projetos` já com o conteúdo (`scripts/prerender.mjs`); os outros endereços usam `dist/app.html`
-- **Título e descrição**: `src/data/landing/seo.ts`
+
+### Páginas prontas para os buscadores
+- **HTML de cada página**: `npm run build` grava todas as rotas que têm `meta.head` (`scripts/prerender.mjs`), a página 404 e o `sitemap.xml`
+- **Título e descrição**: na rota, com os textos em `src/locales/` ou em `src/data/landing/seo.ts`; as funções ficam em `src/data/seo/pageHeads.ts`
+- **Fora do Google**: `hiddenFromSearch(...)` na rota põe `noindex` e tira a página do sitemap
+- **Cliques de contato**: eventos `contact_whatsapp` e `contact_email`, com o lugar do clique em `contact_place` (`src/plugins/contactTracking.ts`); basta pôr `data-contact-place` na seção
+- **Conferência**: `npm run test:pages`, que também roda no fim do build
 
 ### Funcionalidades
 - **ServiceCard**: Card com máscara de puzzle piece e border gradient no hover
