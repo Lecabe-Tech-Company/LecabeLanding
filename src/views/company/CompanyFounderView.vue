@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import { useWhatsapp } from '@/composables/useWhatsapp'
-import { useFounderSeo } from '@/composables/useFounderSeo'
 import TechBackground from '@/components/TechBackground.vue'
 
 const { t } = useI18n()
@@ -20,7 +19,6 @@ const PHOTO_URL = ''
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
-const statsSection = useScrollAnimation()
 const storySection = useScrollAnimation()
 const companiesSection = useScrollAnimation()
 const timelineSection = useScrollAnimation()
@@ -28,14 +26,6 @@ const skillsSection = useScrollAnimation()
 const beliefsSection = useScrollAnimation()
 const educationSection = useScrollAnimation()
 const ctaSection = useScrollAnimation()
-
-const stats = computed(() =>
-  (['experience', 'founded', 'companies', 'erp'] as const).map((id) => ({
-    id,
-    value: t(`companyPages.founder.stats.${id}.value`),
-    label: t(`companyPages.founder.stats.${id}.label`)
-  }))
-)
 
 const storyParagraphs = computed(() =>
   (['first', 'second', 'third'] as const).map((id) =>
@@ -143,25 +133,6 @@ const initials = computed(() => {
   const last = parts.length > 1 ? (parts[parts.length - 1]?.charAt(0) ?? '') : ''
   return `${first}${last}`.toUpperCase()
 })
-
-useFounderSeo(
-  computed(() => ({
-    title: t('companyPages.founder.meta.title'),
-    description: t('companyPages.founder.meta.description'),
-    name: t('companyPages.founder.hero.name'),
-    jobTitle: t('companyPages.founder.hero.role'),
-    bio: storyParagraphs.value.join(' '),
-    sameAs: [LINKEDIN_URL],
-    worksFor: companies.value.map(({ company }) => ({ name: company })),
-    alumniOf: education.value.map(({ school }) => ({ name: school })),
-    knowsAbout: skillGroups.value.flatMap(({ items }) => items),
-    breadcrumbLabels: {
-      home: t('breadcrumb.home'),
-      company: t('nav.company'),
-      founder: t('companyPages.founder.hero.role')
-    }
-  }))
-)
 </script>
 
 <template>
@@ -172,6 +143,7 @@ useFounderSeo(
     <!-- Hero -->
     <section
       :ref="heroSection.target"
+      data-contact-place="topo"
       class="relative py-16 md:py-24 overflow-hidden"
       :class="heroSection.isVisible.value ? 'animate-fade-in' : 'opacity-0'"
     >
@@ -257,30 +229,6 @@ useFounderSeo(
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section
-      :ref="statsSection.target"
-      class="pb-8 md:pb-12 px-6 md:px-12"
-      :class="statsSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
-    >
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 bg-white/70 dark:bg-[#1e202d]/70 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-brand-primary/20 p-8">
-          <div
-            v-for="stat in stats"
-            :key="stat.id"
-            class="text-center"
-          >
-            <div class="text-3xl md:text-4xl font-bold text-brand-primary dark:text-brand-light-primary mb-2">
-              {{ stat.value }}
-            </div>
-            <div class="text-sm text-gray-600 dark:text-gray-400 leading-snug">
-              {{ stat.label }}
             </div>
           </div>
         </div>
@@ -582,6 +530,7 @@ useFounderSeo(
     <!-- CTA -->
     <section
       :ref="ctaSection.target"
+      data-contact-place="contato"
       class="py-16 md:py-24 px-6 md:px-12 relative overflow-hidden"
       :class="ctaSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
     >

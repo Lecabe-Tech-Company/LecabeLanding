@@ -19,6 +19,7 @@ useEventListener('keydown', ({ key }) => {
   <header
     class="landing-header wrap"
     :class="{ 'is-open': isOpen }"
+    data-contact-place="menu"
   >
     <RouterLink
       :id="sectionIds.top"

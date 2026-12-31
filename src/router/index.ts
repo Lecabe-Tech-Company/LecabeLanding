@@ -2,7 +2,15 @@ import { createRouter, type Router, type RouterHistory, type RouterScrollBehavio
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { sectionIds } from '@/data/landing/navigation'
 import { homeHead, projectsHead } from '@/data/landing/seo'
-import { applyPageHead, defaultHead, type PageHead } from '@/utils/pageHead'
+import {
+  companyPageHead,
+  founderHead,
+  hiddenFromSearch,
+  notFoundHead,
+  servicePageHead,
+  topLevelHead
+} from '@/data/seo/pageHeads'
+import type { PageHeadSource } from '@/utils/pageHead'
 import type { ServiceId } from '@/types/service'
 
 const ServiceView = () => import('../views/services/ServiceView.vue')
@@ -11,14 +19,17 @@ declare module 'vue-router' {
   interface RouteMeta {
     /** Set on the four service routes; selects the content ServiceView renders. */
     serviceId?: ServiceId
-    /** Pages that describe themselves here are also written as static HTML at build time. */
-    head?: PageHead
+    /** How the page describes itself. Every page with a head is written as HTML at build time. */
+    head?: PageHeadSource
     /** Language of pages that are not translated; the others follow the visitor's choice. */
     lang?: string
     /** Marks the pages that use the landing layout. */
     isLanding?: boolean
   }
 }
+
+/** Answers any address that no other route knows. */
+export const NOT_FOUND_ROUTE = 'not-found'
 
 /** Anchors of the previous home page that may still be linked from outside. */
 const LEGACY_HOME_ANCHORS: Record<string, string> = {
@@ -32,7 +43,7 @@ const SECTION_OFFSET = 24
 const scrollBehavior: RouterScrollBehavior = (to, from, savedPosition) => {
   if (savedPosition) return savedPosition
 
-  const isSamePage = to.path === from.path
+  const isSamePage = to.path === from.path && from.matched.length > 0
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const jumps = prefersReducedMotion || (to.meta.isLanding && !isSamePage)
   const behavior = jumps ? 'instant' : 'smooth'
@@ -58,14 +69,14 @@ export function createSiteRouter(history: RouterHistory): Router {
             path: '',
             name: 'home',
             component: () => import('../views/HomeView.vue'),
-            meta: { head: homeHead },
+            meta: { head: () => homeHead },
             beforeEnter: to => LEGACY_HOME_ANCHORS[to.hash] ?? true
           },
           {
             path: 'projetos',
             name: 'projects',
             component: () => import('../views/ProjectsView.vue'),
-            meta: { head: projectsHead }
+            meta: { head: () => projectsHead }
           }
         ]
       },
@@ -79,17 +90,20 @@ export function createSiteRouter(history: RouterHistory): Router {
           {
             path: 'politica-de-privacidade',
             name: 'privacy-policy',
-            component: () => import('../views/PrivacyPolicyView.vue')
+            component: () => import('../views/PrivacyPolicyView.vue'),
+            meta: { head: topLevelHead('/politica-de-privacidade', 'privacy', 'privacy.title') }
           },
           {
             path: 'termos-de-servico',
             name: 'terms-of-service',
-            component: () => import('../views/TermsOfServiceView.vue')
+            component: () => import('../views/TermsOfServiceView.vue'),
+            meta: { head: topLevelHead('/termos-de-servico', 'terms', 'terms.title') }
           },
           {
             path: 'servicos',
             name: 'services-overview',
-            component: () => import('../views/services/ServicesOverviewView.vue')
+            component: () => import('../views/services/ServicesOverviewView.vue'),
+            meta: { head: topLevelHead('/servicos', 'servicesPages.overview', 'nav.services') }
           },
           // The four service pages share one data-driven view; `meta.serviceId`
           // selects which service's content it renders.
@@ -97,67 +111,84 @@ export function createSiteRouter(history: RouterHistory): Router {
             path: 'servicos/desenvolvimento-software',
             name: 'service-software',
             component: ServiceView,
-            meta: { serviceId: 'software' }
+            meta: {
+              serviceId: 'software',
+              head: servicePageHead('/servicos/desenvolvimento-software', 'software')
+            }
           },
           {
             path: 'servicos/cloud',
             name: 'service-cloud',
             component: ServiceView,
-            meta: { serviceId: 'cloud' }
+            meta: {
+              serviceId: 'cloud',
+              head: servicePageHead('/servicos/cloud', 'cloud')
+            }
           },
           {
             path: 'servicos/ux-design',
             name: 'service-ux',
             component: ServiceView,
-            meta: { serviceId: 'ux' }
+            meta: {
+              serviceId: 'ux',
+              head: hiddenFromSearch(servicePageHead('/servicos/ux-design', 'ux'))
+            }
           },
           {
             path: 'servicos/inteligencia-artificial',
             name: 'service-ai',
             component: ServiceView,
-            meta: { serviceId: 'ai' }
+            meta: {
+              serviceId: 'ai',
+              head: servicePageHead('/servicos/inteligencia-artificial', 'ai')
+            }
           },
           {
             path: 'empresa',
             name: 'company-overview',
-            component: () => import('../views/company/CompanyOverviewView.vue')
+            component: () => import('../views/company/CompanyOverviewView.vue'),
+            meta: { head: topLevelHead('/empresa', 'companyPages.overview', 'nav.company') }
           },
           {
             path: 'empresa/sobre',
             name: 'company-about',
-            component: () => import('../views/company/CompanyAboutView.vue')
+            component: () => import('../views/company/CompanyAboutView.vue'),
+            meta: { head: companyPageHead('/empresa/sobre', 'about') }
           },
           {
             path: 'empresa/equipe',
             name: 'company-team',
-            component: () => import('../views/company/CompanyTeamView.vue')
+            component: () => import('../views/company/CompanyTeamView.vue'),
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/equipe', 'team')) }
           },
           {
             path: 'empresa/fundador',
             name: 'company-founder',
-            component: () => import('../views/company/CompanyFounderView.vue')
+            component: () => import('../views/company/CompanyFounderView.vue'),
+            meta: { head: founderHead }
           },
           {
             path: 'empresa/cultura',
             name: 'company-culture',
-            component: () => import('../views/company/CompanyCultureView.vue')
+            component: () => import('../views/company/CompanyCultureView.vue'),
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/cultura', 'culture')) }
           },
           {
             path: 'empresa/carreiras',
             name: 'company-careers',
-            component: () => import('../views/company/CompanyCareersView.vue')
+            component: () => import('../views/company/CompanyCareersView.vue'),
+            meta: { head: hiddenFromSearch(companyPageHead('/empresa/carreiras', 'careers')) }
+          },
+          {
+            path: ':pathMatch(.*)*',
+            name: NOT_FOUND_ROUTE,
+            component: () => import('../views/NotFoundView.vue'),
+            meta: { head: notFoundHead }
           }
         ]
       }
     ],
     scrollBehavior
-  })
-
-  // Runs before the new page renders, so pages with their own SEO logic still have the last word.
-  router.afterEach((to, from, failure) => {
-    const isSamePage = to.path === from.path && from.matched.length > 0
-    if (failure || isSamePage || typeof document === 'undefined') return
-    applyPageHead(to.meta.head ?? { ...defaultHead, path: to.path })
   })
 
   return router

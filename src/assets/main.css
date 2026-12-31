@@ -44,6 +44,12 @@
   }
 }
 
+/* Sections wait for the scroll to appear; without scripts they have to be visible from the start. */
+html:not(.js) section.opacity-0 {
+  opacity: 1;
+  transform: none;
+}
+
 @layer components {
   /* Gradient text effect */
   .text-gradient {

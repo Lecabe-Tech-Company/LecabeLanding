@@ -1,17 +1,15 @@
 import { createI18n } from 'vue-i18n'
+import type { Translate } from '@/utils/pageHead'
 import pt from '../locales/pt.json'
 import en from '../locales/en.json'
 
-/** The landing is also rendered at build time, where there is no localStorage. */
-const savedLocale = typeof localStorage === 'undefined' ? null : localStorage.getItem('locale')
-
 /**
- * I18n plugin configuration for multi-language support
- * Supports: Portuguese (pt), English (en)
+ * Always starts in Portuguese, the language of the HTML written at build time.
+ * The visitor's saved choice is applied once the page is running (see App.vue).
  */
 const i18n = createI18n({
   legacy: false,
-  locale: savedLocale || 'pt',
+  locale: 'pt',
   fallbackLocale: 'pt',
   messages: {
     pt,
@@ -20,5 +18,7 @@ const i18n = createI18n({
   globalInjection: true
 })
 
-export default i18n
+/** Translation outside components. */
+export const translate: Translate = key => i18n.global.t(key)
 
+export default i18n

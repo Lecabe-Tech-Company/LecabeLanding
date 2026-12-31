@@ -1,72 +1,87 @@
 export const SITE_URL = 'https://www.lecabe.com.br'
+export const SITE_NAME = 'Lecabe'
+
+export type StructuredData = Record<string, unknown>
 
 /** Everything search engines and link previews read about a page. */
 export interface PageHead {
-  path: string
+  /** Address that search engines should list. Pages without one ask to stay out of the results. */
+  path?: string
   title: string
   description: string
-  structuredData?: Record<string, unknown>[]
+  type?: 'website' | 'profile'
+  structuredData?: StructuredData[]
 }
+
+export type Translate = (key: string) => string
+
+/** Builds the head of a page in the language given by `translate`. */
+export type PageHeadSource = (translate: Translate) => PageHead
 
 interface HeadTag {
-  tag: 'meta' | 'link'
-  /** Attribute that identifies the tag, so it is updated instead of duplicated. */
-  key: string
+  tag: 'meta' | 'link' | 'script'
   attributes: Record<string, string>
+  content?: string
 }
 
-const STRUCTURED_DATA_ID = 'lecabe-page-jsonld'
+/** Marks the tags that belong to the current page, so they leave together with it. */
+const PAGE_TAG = 'data-page-head'
 
-/** Used by pages that do not describe themselves. */
-export const defaultHead: Omit<PageHead, 'path'> = {
-  title: 'Lecabe - Criando Produtos Exclusivos para Sua Empresa',
-  description:
-    'Empresa de software especializada em criar produtos exclusivos e personalizados para sua empresa. Desenvolvimento customizado, Soluções em nuvem, IA e muito mais.'
-}
+export const pageUrl = (path: string): string => `${SITE_URL}${path}`
 
 const meta = (key: 'name' | 'property', name: string, content: string): HeadTag => ({
   tag: 'meta',
-  key,
   attributes: { [key]: name, content }
 })
 
-const headTags = ({ path, title, description }: PageHead): HeadTag[] => {
-  const url = `${SITE_URL}${path}`
-  return [
-    meta('name', 'description', description),
-    { tag: 'link', key: 'rel', attributes: { rel: 'canonical', href: url } },
-    meta('property', 'og:type', 'website'),
-    meta('property', 'og:url', url),
-    meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
-    meta('name', 'twitter:card', 'summary_large_image'),
-    meta('name', 'twitter:title', title),
-    meta('name', 'twitter:description', description)
-  ]
-}
+const addressTags = (path: string | undefined): HeadTag[] =>
+  path === undefined
+    ? [meta('name', 'robots', 'noindex')]
+    : [
+        { tag: 'link', attributes: { rel: 'canonical', href: pageUrl(path) } },
+        meta('property', 'og:url', pageUrl(path))
+      ]
 
-const serializeStructuredData = (graph: Record<string, unknown>[]): string =>
-  JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+const structuredDataTags = (graph: StructuredData[] | undefined): HeadTag[] =>
+  graph
+    ? [
+        {
+          tag: 'script',
+          attributes: { type: 'application/ld+json' },
+          content: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+            /</g,
+            '\\u003c'
+          )
+        }
+      ]
+    : []
 
-/** Keeps the head of the open document in sync with the current page. */
+const headTags = ({ path, title, description, type, structuredData }: PageHead): HeadTag[] => [
+  meta('name', 'description', description),
+  ...addressTags(path),
+  meta('property', 'og:site_name', SITE_NAME),
+  meta('property', 'og:type', type ?? 'website'),
+  meta('property', 'og:title', title),
+  meta('property', 'og:description', description),
+  meta('name', 'twitter:card', 'summary_large_image'),
+  meta('name', 'twitter:title', title),
+  meta('name', 'twitter:description', description),
+  ...structuredDataTags(structuredData)
+]
+
+/** Replaces the head of the open document with the one of the current page. */
 export const applyPageHead = (head: PageHead): void => {
   document.title = head.title
+  document.head.querySelectorAll(`[${PAGE_TAG}]`).forEach(element => element.remove())
 
-  headTags(head).forEach(({ tag, key, attributes }) => {
-    const selector = `${tag}[${key}="${attributes[key]}"]`
-    const element =
-      document.head.querySelector(selector) ??
-      document.head.appendChild(document.createElement(tag))
+  const elements = headTags(head).map(({ tag, attributes, content }) => {
+    const element = document.createElement(tag)
+    element.setAttribute(PAGE_TAG, '')
     Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value))
+    if (content) element.textContent = content
+    return element
   })
-
-  document.getElementById(STRUCTURED_DATA_ID)?.remove()
-  if (!head.structuredData) return
-  const script = document.createElement('script')
-  script.id = STRUCTURED_DATA_ID
-  script.type = 'application/ld+json'
-  script.textContent = serializeStructuredData(head.structuredData)
-  document.head.appendChild(script)
+  document.head.append(...elements)
 }
 
 const escapeHtml = (value: string): string =>
@@ -74,14 +89,10 @@ const escapeHtml = (value: string): string =>
 
 /** The same head as HTML, for pages written at build time. */
 export const renderPageHead = (head: PageHead): string => {
-  const tags = headTags(head).map(({ tag, attributes }) => {
+  const tags = headTags(head).map(({ tag, attributes, content }) => {
     const pairs = Object.entries(attributes).map(([name, value]) => `${name}="${escapeHtml(value)}"`)
-    return `<${tag} ${pairs.join(' ')}>`
+    const opening = `<${tag} ${PAGE_TAG} ${pairs.join(' ')}>`
+    return content ? `${opening}${content}</${tag}>` : opening
   })
-  const structuredData = head.structuredData
-    ? [
-        `<script id="${STRUCTURED_DATA_ID}" type="application/ld+json">${serializeStructuredData(head.structuredData)}</script>`
-      ]
-    : []
-  return [`<title>${escapeHtml(head.title)}</title>`, ...tags, ...structuredData].join('\n    ')
+  return [`<title>${escapeHtml(head.title)}</title>`, ...tags].join('\n    ')
 }

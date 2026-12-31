@@ -19,6 +19,7 @@ const { isBannerOpen } = useAnalyticsConsent()
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Conversar pelo WhatsApp"
+    data-contact-place="botao_flutuante"
   >
     <svg
       viewBox="0 0 24 24"

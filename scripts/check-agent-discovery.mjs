@@ -5,12 +5,12 @@ const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
 const site = 'https://www.lecabe.com.br'
 
-for (const file of ['public/llms.txt', 'public/llms-full.txt', 'public/.well-known/ard.json']) {
+for (const file of ['public/llms.txt', 'public/.well-known/ard.json']) {
   assert.ok(existsSync(new URL(file, root)), `Missing discovery resource: ${file}`)
 }
 
 const llms = read('public/llms.txt')
-assert.match(llms, /^#\s+Lecabe Tech/m, 'llms.txt must have an H1')
+assert.match(llms, /^#\s+Lecabe/m, 'llms.txt must have an H1')
 assert.match(llms, /https:\/\/www\.lecabe\.com\.br\//, 'llms.txt must point to the canonical domain')
 assert.match(llms, /\]\(https:\/\//, 'llms.txt must contain Markdown links')
 

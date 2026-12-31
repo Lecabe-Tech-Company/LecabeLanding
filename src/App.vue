@@ -4,16 +4,19 @@ import { useMounted } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { RouterView, useRoute } from 'vue-router'
 import AnalyticsConsent from './components/AnalyticsConsent.vue'
+import { useLocaleStore } from './stores/locale'
 import { useThemeStore } from './stores/theme'
 
 const themeStore = useThemeStore()
+const localeStore = useLocaleStore()
 const route = useRoute()
 const { locale } = useI18n()
 const isMounted = useMounted()
 
 onMounted(() => {
   themeStore.initTheme()
-  locale.value = localStorage.getItem('locale') || 'pt'
+  localeStore.initLocale()
+  locale.value = localeStore.currentLocale
 
   watch(
     () => route.meta.lang ?? locale.value,

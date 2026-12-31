@@ -8,7 +8,10 @@ const { openBanner } = useAnalyticsConsent()
 </script>
 
 <template>
-  <footer class="landing-footer">
+  <footer
+    class="landing-footer"
+    data-contact-place="rodape"
+  >
     <div class="wrap">
       <BrandLogo
         word-color="#f4f6ff"

@@ -6,7 +6,10 @@ import WhatsappCta from './WhatsappCta.vue'
 </script>
 
 <template>
-  <section class="wrap intro">
+  <section
+    class="wrap intro"
+    data-contact-place="topo"
+  >
     <div class="intro__copy">
       <h1>Tire sua operação da planilha, um processo por vez</h1>
       <p>

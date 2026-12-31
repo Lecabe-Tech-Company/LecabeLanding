@@ -11,7 +11,6 @@ const heroSection = useScrollAnimation({}, true)
 const introSection = useScrollAnimation()
 const pillarsSection = useScrollAnimation()
 const benefitsSection = useScrollAnimation()
-const testimonialsSection = useScrollAnimation()
 
 const pillars = computed(() => [
   {
@@ -78,11 +77,6 @@ const benefits = computed(() => [
     description: t('companyPages.culture.benefits.items.bonus.description')
   }
 ])
-
-const testimonials = computed(() => {
-  const testimonialsArray: Array<{ quote: string; author: string; role: string }> = t('companyPages.culture.workingHere.testimonials', { returnObjects: true }) as unknown as Array<{ quote: string; author: string; role: string }>
-  return Array.isArray(testimonialsArray) ? testimonialsArray : []
-})
 </script>
 
 <template>
@@ -313,54 +307,6 @@ const testimonials = computed(() => {
                 <p class="text-sm text-gray-600 dark:text-gray-400">
                   {{ benefit.description }}
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section
-      v-if="testimonials.length > 0"
-      :ref="testimonialsSection.target"
-      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#1e202d]/90/30"
-      :class="testimonialsSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
-    >
-      <div class="max-w-7xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
-          {{ t('companyPages.culture.workingHere.title') }}
-        </h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <div
-            v-for="(testimonial, index) in testimonials"
-            :key="index"
-            class="bg-white dark:bg-[#1e202d]/90 p-8 rounded-2xl border border-gray-100 dark:border-brand-medium-dark-primary"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="32"
-              height="32"
-              fill="currentColor"
-              viewBox="0 0 256 256"
-              class="text-purple-500/20 mb-4"
-            >
-              <path d="M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60Zm116-80H156a16,16,0,0,0-16,16v88a48.05,48.05,0,0,0,48,48,8,8,0,0,0,0-16,32,32,0,0,1-32-32v-8h60a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z" />
-            </svg>
-            <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed italic">
-              "{{ testimonial.quote }}"
-            </p>
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center font-bold text-purple-500">
-                {{ testimonial.author.charAt(0) }}
-              </div>
-              <div>
-                <div class="font-bold text-gray-900 dark:text-white">
-                  {{ testimonial.author }}
-                </div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">
-                  {{ testimonial.role }}
-                </div>
               </div>
             </div>
           </div>

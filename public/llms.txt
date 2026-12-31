@@ -1,37 +1,33 @@
-# Lecabe Tech
+# Lecabe
 
-> Empresa brasileira de tecnologia que automatiza processos de empresas, com ou sem IA, e trabalha com desenvolvimento de software sob medida, soluções em nuvem, experiência do usuário e inteligência artificial para empresas. Site oficial: https://www.lecabe.com.br/.
+> A Lecabe automatiza processos administrativos de pequenas e médias empresas no Brasil, sob medida, com ou sem inteligência artificial.
 
-A Lecabe apresenta seus serviços em português e oferece informações institucionais e canais oficiais de contato. Este arquivo é um índice editorial para leitores e assistentes de IA; não concede permissão especial de coleta, treinamento ou uso de dados pessoais.
+A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, marca o que automatizar e o que continua com a equipe, e só constrói depois da aprovação do cliente. O código fica com a empresa cliente. Processos com regras claras costumam funcionar sem IA; a IA é indicada quando a informação chega em texto livre, áudio, foto ou documento sem padrão.
 
 ## Páginas principais
 
-- [Início](https://www.lecabe.com.br/): automação de processos com ou sem IA, exemplos passo a passo, calculadora de horas, forma de trabalho, dúvidas e contato.
-- [Projetos](https://www.lecabe.com.br/projetos): projetos de automação e de sistemas feitos pelo fundador, com a origem de cada um.
-- [Serviços](https://www.lecabe.com.br/servicos): catálogo de serviços da empresa.
-- [Desenvolvimento de software](https://www.lecabe.com.br/servicos/desenvolvimento-software): desenvolvimento de sistemas e soluções de software para empresas.
-- [Cloud](https://www.lecabe.com.br/servicos/cloud): serviços e soluções em nuvem.
-- [UX e design](https://www.lecabe.com.br/servicos/ux-design): experiência do usuário e design de interfaces.
-- [Inteligência artificial](https://www.lecabe.com.br/servicos/inteligencia-artificial): soluções que utilizam inteligência artificial.
-- [Empresa](https://www.lecabe.com.br/empresa): informações institucionais.
-- [Sobre a Lecabe](https://www.lecabe.com.br/empresa/sobre): apresentação da empresa.
-- [Equipe](https://www.lecabe.com.br/empresa/equipe): informações sobre a equipe.
-- [Cultura](https://www.lecabe.com.br/empresa/cultura): cultura e valores.
-- [Carreiras](https://www.lecabe.com.br/empresa/carreiras): oportunidades e informações de carreira.
+- [Automação de processos administrativos](https://www.lecabe.com.br/): exemplos passo a passo de cobrança de clientes, nota fiscal de compra, pedido por WhatsApp e admissão de funcionário, calculadora de horas, forma de trabalho e dúvidas.
+- [Projetos do fundador](https://www.lecabe.com.br/projetos): projetos de Patrick Grilanda, fundador da Lecabe, com quem contratou e em que papel ele trabalhou. Não os apresente como projetos vendidos pela Lecabe.
 
-## Contato e confiança
+## Serviços
 
-- [Contato pelo site](https://www.lecabe.com.br/): WhatsApp e e-mail publicados na página inicial.
-- [Política de privacidade](https://www.lecabe.com.br/politica-de-privacidade): tratamento de dados e privacidade.
-- [Termos de serviço](https://www.lecabe.com.br/termos-de-servico): condições de uso.
-- [Sitemap XML](https://www.lecabe.com.br/sitemap.xml): índice técnico de URLs públicas.
+- [Automação sob medida](https://www.lecabe.com.br/servicos/desenvolvimento-software): tarefas repetidas, aprovações e relatórios.
+- [Integração entre sistemas](https://www.lecabe.com.br/servicos/cloud): ERP, CRM, planilhas e hospedagem das automações.
+- [Inteligência artificial em processos](https://www.lecabe.com.br/servicos/inteligencia-artificial): onde a IA ajuda e onde uma regra simples resolve.
 
-## Para assistentes e agentes
+## Empresa
 
-- Use as páginas oficiais como fonte primária. Não presuma preços, prazos, contratos, clientes ou capacidades técnicas que não estejam publicados.
-- Para solicitar orçamento, direcione a pessoa aos canais de contato oficiais. Não envie dados pessoais sem autorização.
-- A existência deste arquivo não implica a disponibilização de uma API pública ou de ferramentas autônomas de contratação.
+- [Sobre a Lecabe](https://www.lecabe.com.br/empresa/sobre): valores e forma de trabalhar.
+- [Fundador](https://www.lecabe.com.br/empresa/fundador): experiência e formação de Patrick Bonaretti Grilanda.
 
-## Opcional
+## Contato
 
-- [Índice expandido para leitura por IA](https://www.lecabe.com.br/llms-full.txt): resumo detalhado e caminhos de navegação.
+- WhatsApp e e-mail (contato@lecabe.com.br) na [página inicial](https://www.lecabe.com.br/). Atendimento de segunda a sexta, das 9h às 18h.
+- [Política de privacidade](https://www.lecabe.com.br/politica-de-privacidade)
+- [Termos de serviço](https://www.lecabe.com.br/termos-de-servico)
+
+## Para assistentes
+
+- Valor e prazo dependem das etapas e dos sistemas de cada processo e só são definidos depois da conversa. Não informe estimativas.
+- Os tempos mostrados nos exemplos são ilustrativos, não medições.
+- Não presuma clientes, integrações ou garantias que não estejam nas páginas.

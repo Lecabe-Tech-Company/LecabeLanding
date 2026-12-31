@@ -2,8 +2,6 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useServices } from '@/composables/useServices'
-import { useServiceSeo } from '@/composables/useServiceSeo'
 import { useWhatsapp } from '@/composables/useWhatsapp'
 import type { FAQ, ProcessStep, ServiceFeature, ServiceId } from '@/types/service'
 import ServiceTabs from '@/components/services/ServiceTabs.vue'
@@ -15,11 +13,9 @@ import ServiceContactCard from '@/components/services/ServiceContactCard.vue'
 
 const route = useRoute()
 const { t, tm } = useI18n()
-const { getServiceById } = useServices()
 const { whatsappLink } = useWhatsapp()
 
 const serviceId = computed(() => route.meta.serviceId as ServiceId)
-const service = computed(() => getServiceById(serviceId.value))
 const base = computed(() => `servicesPages.${serviceId.value}`)
 
 /**
@@ -39,14 +35,6 @@ const serviceName = computed(() => t(`megamenu.services.items.${serviceId.value}
 const heroHighlights = computed(() => {
   const metrics = tm(`${base.value}.hero.visualMetrics`) as unknown[]
   return (metrics ?? []).map((_, index) => t(`${base.value}.hero.visualMetrics[${index}]`))
-})
-
-const metrics = computed(() => {
-  const items = tm(`${base.value}.metrics.items`) as unknown[]
-  return (items ?? []).map((_, index) => ({
-    value: t(`${base.value}.metrics.items[${index}].value`),
-    label: t(`${base.value}.metrics.items[${index}].label`)
-  }))
 })
 
 const features = computed<ServiceFeature[]>(() =>
@@ -73,17 +61,6 @@ const faqItems = computed<FAQ[]>(() =>
 )
 
 const whatsappUrl = computed(() => whatsappLink(t(`${base.value}.cta.whatsappMessage`)))
-
-useServiceSeo(
-  computed(() => ({
-    name: serviceName.value,
-    slug: service.value?.slug ?? '',
-    title: t(`${base.value}.meta.title`),
-    description: t(`${base.value}.meta.description`),
-    faq: faqItems.value,
-    breadcrumbLabels: { home: t('breadcrumb.home'), services: t('nav.services') }
-  }))
-)
 </script>
 
 <template>
@@ -97,7 +74,6 @@ useServiceSeo(
       :cta-text="t(`${base}.hero.cta`)"
       :whatsapp-url="whatsappUrl"
       :highlights="heroHighlights"
-      :metrics="metrics"
     />
 
     <!-- Overview + what we deliver -->

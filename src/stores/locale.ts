@@ -1,12 +1,14 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
+const STORAGE_KEY = 'locale'
+
 /**
  * Store for language/locale management
  * Supports: Portuguese (pt), English (en)
  */
 export const useLocaleStore = defineStore('locale', () => {
-  const currentLocale = ref(localStorage.getItem('locale') || 'pt')
+  const currentLocale = ref('pt')
 
   /**
    * Available languages
@@ -16,21 +18,29 @@ export const useLocaleStore = defineStore('locale', () => {
     { code: 'en', name: 'English', flag: '🇺🇸' }
   ]
 
+  const isAvailable = (locale: string): boolean =>
+    availableLocales.some(({ code }) => code === locale)
+
+  /**
+   * Restore the language chosen in a previous visit. Runs only in the browser.
+   */
+  const initLocale = (): void => {
+    const savedLocale = localStorage.getItem(STORAGE_KEY)
+    if (savedLocale && isAvailable(savedLocale)) currentLocale.value = savedLocale
+  }
+
   /**
    * Set the current locale
    * @param locale - Language code (pt, en)
    */
   const setLocale = (locale: string): void => {
-    if (!availableLocales.find(l => l.code === locale)) {
+    if (!isAvailable(locale)) {
       console.warn(`Locale ${locale} not available`)
       return
     }
-    
+
     currentLocale.value = locale
-    localStorage.setItem('locale', locale)
-    
-    // Update document language attribute
-    document.documentElement.lang = locale
+    localStorage.setItem(STORAGE_KEY, locale)
   }
 
   /**
@@ -43,8 +53,8 @@ export const useLocaleStore = defineStore('locale', () => {
   return {
     currentLocale,
     availableLocales,
+    initLocale,
     setLocale,
     getCurrentLocaleInfo
   }
 })
-

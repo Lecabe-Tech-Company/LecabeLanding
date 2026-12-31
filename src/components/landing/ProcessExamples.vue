@@ -28,6 +28,7 @@ const moveFocus = async (offset: number): Promise<void> => {
 <template>
   <section
     class="wrap examples"
+    data-contact-place="exemplos"
     aria-labelledby="exemplos"
   >
     <h2

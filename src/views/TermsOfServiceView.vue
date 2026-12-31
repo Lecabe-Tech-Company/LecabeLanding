@@ -1,18 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import TechBackground from '@/components/TechBackground.vue'
 
 const { t } = useI18n()
-const router = useRouter()
 
 const heroSection = useScrollAnimation({}, true)
 const contentSection = useScrollAnimation()
-
-const goBack = () => {
-  router.push('/')
-}
 
 const sections = [
   {
@@ -81,10 +75,10 @@ const sections = [
     >
       <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
         <div class="max-w-4xl mx-auto text-center">
-          <!-- Back Button -->
-          <button
+          <!-- Back link -->
+          <RouterLink
+            to="/"
             class="inline-flex items-center gap-2 text-brand-primary dark:text-brand-light-primary hover:underline mb-8 text-sm"
-            @click="goBack"
           >
             <svg
               class="w-4 h-4"
@@ -100,13 +94,13 @@ const sections = [
               />
             </svg>
             <span>{{ t('common.backToHome') }}</span>
-          </button>
+          </RouterLink>
 
           <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
             {{ t('terms.title') }}
           </h1>
           <p class="text-lg text-gray-500 dark:text-gray-400">
-            {{ t('terms.lastUpdated') }}: Janeiro de 2025
+            {{ t('terms.lastUpdated') }}
           </p>
         </div>
       </div>
