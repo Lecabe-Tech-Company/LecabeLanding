@@ -12,6 +12,9 @@ interface EffectContext {
   isWide: boolean
 }
 
+/** Faint enough to notice the change, with the contrast that small text needs. */
+const READABLE_DIM = 0.7
+
 type SectionEffect = (context: EffectContext) => void
 
 const onceVisible = (trigger: Element, start = 'top 85%'): ScrollTrigger.Vars => ({
@@ -133,8 +136,8 @@ const markProcessMap: SectionEffect = ({ upcoming, isWide }) => {
       )
       .fromTo(
         entry.querySelector('em'),
-        { scale: 1.25, opacity: 0.4, transformOrigin: isWide ? '100% 50%' : '0% 50%' },
-        { scale: 1, opacity: 1, duration: 0.26, ease: 'power3.in' },
+        { scale: 1.25, transformOrigin: isWide ? '100% 50%' : '0% 50%' },
+        { scale: 1, duration: 0.26, ease: 'power3.in' },
         0.35
       )
   })
@@ -149,7 +152,7 @@ const lightUpCommitments: SectionEffect = ({ upcoming }) => {
     )
     gsap.fromTo(
       item.children,
-      { opacity: 0.4 },
+      { opacity: READABLE_DIM },
       {
         opacity: 1,
         ease: 'none',

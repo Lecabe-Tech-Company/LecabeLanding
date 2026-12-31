@@ -45,7 +45,7 @@ const readParts = (scene: Element): SceneParts => {
     stationLabels: all('.station-label'),
     tokens: all('.token'),
     resultCards: all('.result__content'),
-    automatedBar: scene.querySelector('.comparison__automated')!
+    automatedBar: scene.querySelector('.comparison__automated i')!
   }
 }
 
@@ -54,7 +54,7 @@ const resetScene = (timeline: Timeline, scene: Element, parts: SceneParts, clock
     .set(parts.resultCards, { opacity: 0 }, 0)
     .set(parts.wires, { drawSVG: '0%' }, 0)
     .set(parts.stationShapes, { opacity: 0.38 }, 0)
-    .set(parts.stationLabels, { opacity: 0.5 }, 0)
+    .set(parts.stationLabels, { opacity: 0.9 }, 0)
     .set(
       scene.querySelectorAll('.row__status, .row .row__time, .row__waiting, .row__action'),
       { opacity: 0 },
@@ -194,7 +194,7 @@ const playAutomation = (
 
     timeline
       .set(token, { x: 34, y: rowCentre(index) + 6, opacity: 1 }, cursor)
-      .to(parts.rows[index], { opacity: 0.6, duration: 0.3 }, cursor)
+      .to(parts.rows[index], { opacity: 0.8, duration: 0.3 }, cursor)
 
     move({ y: 318 }, 0.4, 'power1.in')
     move({ x: STATION_X[0] }, 0.12, 'none')

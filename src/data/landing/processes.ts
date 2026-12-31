@@ -1,3 +1,5 @@
+import { guides } from '@/data/guides'
+import type { PageLink } from '@/types/content'
 import type { GlyphName } from './glyphs'
 
 /** Who carries out a step: a fixed rule, AI, AI only if it pays off, or a person. */
@@ -24,6 +26,8 @@ export interface ProcessExample {
   today: string
   verdict: { headline: string; reason: string }
   steps: ProcessStep[]
+  /** Page that goes deeper into the process. */
+  link?: PageLink
 }
 
 export const actorLabels: Record<StepActor, string> = {
@@ -47,11 +51,12 @@ export const processExamples: ProcessExample[] = [
     },
     steps: [
       { actor: 'rule', icon: 'spreadsheet', text: 'Lê a planilha ou o sistema e separa o que vence' },
-      { actor: 'rule', icon: 'invoice', text: 'Envia o boleto e o lembrete na data certa' },
-      { actor: 'rule', icon: 'receipt', text: 'Confere quais pagamentos entraram' },
-      { actor: 'person', icon: 'conversation', text: 'Decide como falar com quem não pagou' },
+      { actor: 'rule', icon: 'receipt', text: 'Confere quais pagamentos já entraram e dá baixa' },
+      { actor: 'rule', icon: 'invoice', text: 'Envia o boleto e o lembrete a quem ainda não pagou' },
+      { actor: 'person', icon: 'conversation', text: 'Decide como falar com quem passou do prazo' },
       { actor: 'rule', icon: 'notify', text: 'Atualiza a planilha e avisa o financeiro' }
-    ]
+    ],
+    link: { label: 'Cobrança passo a passo', to: guides.customerBilling.path }
   },
   {
     id: 'nota',

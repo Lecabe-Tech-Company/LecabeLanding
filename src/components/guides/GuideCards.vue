@@ -51,6 +51,13 @@ defineProps<{ cards: TitledText[]; isNumbered?: boolean }>()
   color: var(--muted);
 }
 
+/* Four side by side only fit on a computer. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .guide-cards:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 699px) {
   .guide-cards {
     grid-template-columns: 1fr;
