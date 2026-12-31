@@ -1,6 +1,6 @@
 import type { Router } from 'vue-router'
 import { NOT_FOUND_ROUTE } from '@/router'
-import { measuredAddress } from '@/utils/measuredAddress'
+import { measuredAddress, withCampaignOf } from '@/utils/measuredAddress'
 
 /** What Google Analytics receives about the page on the screen. */
 export interface PageView {
@@ -9,57 +9,49 @@ export interface PageView {
   page_referrer: string
 }
 
-interface OpenPage {
-  url: URL
-  title: string
-}
-
 /** Unknown addresses share this one, since the visitor may have typed anything there. */
 const NOT_FOUND_PATH = '/404'
 
-let entryPage: OpenPage | null = null
+let entryAddress: URL | null = null
 
-const currentPage = (): OpenPage => ({
-  url: new URL(window.location.href),
-  title: document.title
-})
+const currentAddress = (): URL => new URL(window.location.href)
 
-/** Keeps the page the visit began on, for visitors who accept the measurement some pages later. */
+/** Keeps where the visit began, for visitors who accept the measurement some pages later. */
 export const rememberEntryPage = (): void => {
-  entryPage = currentPage()
+  entryAddress = currentAddress()
 }
 
-/**
- * Reports the page the visit began on, the current one when it is another, and
- * each page opened from then on. The first carries the campaign tags.
- */
-export const reportPageViews = (router: Router, report: (view: PageView) => void): void => {
-  const addressOf = (url: URL): string => {
-    const isKnown = router.resolve(url.pathname).name !== NOT_FOUND_ROUTE
-    return measuredAddress(isKnown ? url : new URL(NOT_FOUND_PATH, url))
+/** Turns the page on the screen into what may be reported about it. */
+const pageViewAt = (router: Router, url: URL): PageView => {
+  const addressOf = (page: URL): string => {
+    const isKnown = router.resolve(page.pathname).name !== NOT_FOUND_ROUTE
+    return measuredAddress(isKnown ? page : new URL(NOT_FOUND_PATH + page.search, page))
   }
 
   /** Another page of this site may have been the previous one, when the browser reloads. */
   const referrerAddress = (): string => {
     if (!document.referrer) return ''
-    const url = new URL(document.referrer)
-    return url.origin === window.location.origin ? addressOf(url) : document.referrer
+    const referrer = new URL(document.referrer)
+    return referrer.origin === window.location.origin ? addressOf(referrer) : document.referrer
   }
 
-  const reportPage = ({ url, title }: OpenPage): void =>
-    report({
-      page_location: addressOf(url),
-      page_title: title,
-      page_referrer: referrerAddress()
-    })
+  return {
+    page_location: addressOf(url),
+    page_title: document.title,
+    page_referrer: referrerAddress()
+  }
+}
 
-  const current = currentPage()
-  const entry = entryPage ?? current
-  reportPage(entry)
-  if (entry.url.pathname !== current.url.pathname) reportPage(current)
+/** The page where the measurement starts, with the campaign tags the visit arrived with. */
+export const startingPageView = (router: Router): PageView => {
+  const current = currentAddress()
+  return pageViewAt(router, entryAddress ? withCampaignOf(entryAddress, current) : current)
+}
 
+/** Reports each page opened from now on. */
+export const reportNextPages = (router: Router, report: (view: PageView) => void): void => {
   router.afterEach((to, from, failure) => {
     // Moving to a section of the same page is not a new visit.
-    if (!failure && to.path !== from.path) reportPage(currentPage())
+    if (!failure && to.path !== from.path) report(pageViewAt(router, currentAddress()))
   })
 }

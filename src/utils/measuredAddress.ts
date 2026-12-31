@@ -20,3 +20,13 @@ export const measuredAddress = ({ origin, pathname, searchParams }: URL): string
   })
   return address.href
 }
+
+/** The same page, carrying the campaign tags of the address the visit began on. */
+export const withCampaignOf = (entry: URL, page: URL): URL => {
+  const tagged = new URL(page)
+  CAMPAIGN_PARAMETERS.forEach(name => {
+    const value = entry.searchParams.get(name)
+    if (value && !tagged.searchParams.has(name)) tagged.searchParams.set(name, value)
+  })
+  return tagged
+}

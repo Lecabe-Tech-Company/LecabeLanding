@@ -1,7 +1,7 @@
 import type { Router } from 'vue-router'
 import { SITE_URL } from '@/utils/pageHead'
 import { clearAnalyticsCookies } from './analyticsCookies'
-import { reportPageViews } from './pageViews'
+import { startingPageView, reportNextPages } from './pageViews'
 
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
@@ -99,9 +99,10 @@ export function enableAnalytics(router: Router): void {
   }
 
   analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
+  // Google's tag counts the page where it loads by itself, whatever `send_page_view` says.
+  // It only obeys an address set before the start; one given to `config` arrives too late.
+  analyticsWindow.gtag('set', startingPageView(router))
   analyticsWindow.gtag('js', new Date())
-  // Google's tag counts the page where it loads, whatever `send_page_view` says.
-  // Only the route changes that follow are counted here.
   analyticsWindow.gtag('config', measurementId)
 
   const script = document.createElement('script')
@@ -109,7 +110,7 @@ export function enableAnalytics(router: Router): void {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
   document.head.appendChild(script)
 
-  reportPageViews(router, view => {
+  reportNextPages(router, view => {
     // Every later event, like a click on a contact link, inherits this address.
     analyticsWindow.gtag?.('set', view)
     trackEvent('page_view')
