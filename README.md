@@ -168,6 +168,11 @@ dark: #1e1e2f             /* Escuro */
 - **Cliques de contato**: eventos `contact_whatsapp` e `contact_email`, com o lugar do clique em `contact_place` (`src/plugins/contactTracking.ts`); basta pôr `data-contact-place` na seção
 - **Conferência**: `npm run test:pages`, que também roda no fim do build
 
+### Guias (páginas para uma busca específica)
+- **Texto**: um arquivo por guia em `src/data/guides/`, no formato de `src/types/guide.ts`; endereço, título e descrição ficam em `src/data/guides/index.ts`
+- **Aparência**: `src/components/guides/`, com as peças da página inicial
+- **Guia novo**: o texto, uma view em `src/views/guides/` e uma rota; o HTML e o sitemap saem no build
+
 ### Funcionalidades
 - **ServiceCard**: Card com máscara de puzzle piece e border gradient no hover
 - **ContactForm**: Formulário com validação e seleção de idioma

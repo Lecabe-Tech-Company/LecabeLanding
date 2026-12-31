@@ -1,11 +1,7 @@
+import type { TitledText } from '@/types/content'
 import type { GlyphName } from './glyphs'
 
-export interface WorkStage {
-  title: string
-  text: string
-}
-
-export const workStages: WorkStage[] = [
+export const workStages: TitledText[] = [
   {
     title: 'Conversa de 30 minutos',
     text: 'Você conta como o trabalho é feito hoje, e escolhemos juntos um processo para olhar de perto.'

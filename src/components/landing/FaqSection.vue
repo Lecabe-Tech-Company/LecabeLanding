@@ -2,9 +2,14 @@
 import { ref } from 'vue'
 import { useIsPhone } from '@/composables/landing/useIsPhone'
 import { whatsappLinks } from '@/data/landing/contact'
-import { landingFaq } from '@/data/landing/faq'
+import { landingFaq, type Question } from '@/data/landing/faq'
 import { sectionIds } from '@/data/landing/navigation'
 import NoWrapEmail from './NoWrapEmail'
+
+withDefaults(defineProps<{ title?: string; questions?: Question[] }>(), {
+  title: 'Dúvidas comuns',
+  questions: () => landingFaq
+})
 
 const isPhone = useIsPhone()
 const items = ref<HTMLDetailsElement[]>([])
@@ -27,7 +32,7 @@ const closeOthers = (event: Event): void => {
   >
     <div class="wrap two-columns">
       <div class="faq__aside">
-        <h2>Dúvidas comuns</h2>
+        <h2>{{ title }}</h2>
         <p>
           Não achou a sua?
           <a
@@ -39,7 +44,7 @@ const closeOthers = (event: Event): void => {
       </div>
       <div>
         <details
-          v-for="item in landingFaq"
+          v-for="item in questions"
           :key="item.question"
           ref="items"
           class="drawn-line"
@@ -47,9 +52,9 @@ const closeOthers = (event: Event): void => {
         >
           <summary>
             <span class="desktop-only"><NoWrapEmail :text="item.question" /></span>
-            <span class="mobile-only">{{ item.short.question }}</span>
+            <span class="mobile-only">{{ item.short?.question ?? item.question }}</span>
           </summary>
-          <template v-if="item.short.answer">
+          <template v-if="item.short?.answer">
             <p class="desktop-only">
               {{ item.answer }}
             </p>
@@ -59,6 +64,12 @@ const closeOthers = (event: Event): void => {
           </template>
           <p v-else>
             {{ item.answer }}
+            <RouterLink
+              v-if="item.link"
+              :to="item.link.to"
+            >
+              {{ item.link.label }}
+            </RouterLink>
           </p>
         </details>
       </div>
@@ -67,7 +78,7 @@ const closeOthers = (event: Event): void => {
 </template>
 
 <style scoped>
-.faq__aside a {
+.faq a {
   color: var(--indigo-dark);
   font-weight: 600;
   text-underline-offset: 4px;

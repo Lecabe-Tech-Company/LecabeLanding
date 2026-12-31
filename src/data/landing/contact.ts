@@ -11,6 +11,10 @@ export const contact = {
   companyInstagram: 'https://www.instagram.com/_lecabe/'
 } as const
 
+/** Opens an e-mail to the company, with the subject already written when there is one. */
+export const mailLink = (subject?: string): string =>
+  `mailto:${contact.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
+
 /** WhatsApp conversations the landing opens, each with its first message already written. */
 export const whatsappLinks = {
   general: whatsappLink('Olá! Quero conversar sobre um processo da minha empresa.'),

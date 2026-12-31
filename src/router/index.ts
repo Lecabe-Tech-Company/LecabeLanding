@@ -1,10 +1,12 @@
 import { createRouter, type Router, type RouterHistory, type RouterScrollBehavior } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { guides } from '@/data/guides'
 import { sectionIds } from '@/data/landing/navigation'
 import { homeHead, projectsHead } from '@/data/landing/seo'
 import {
   companyPageHead,
   founderHead,
+  guideHead,
   hiddenFromSearch,
   notFoundHead,
   servicePageHead,
@@ -77,6 +79,12 @@ export function createSiteRouter(history: RouterHistory): Router {
             name: 'projects',
             component: () => import('../views/ProjectsView.vue'),
             meta: { head: () => projectsHead }
+          },
+          {
+            path: guides.replaceSpreadsheet.path,
+            name: 'guide-replace-spreadsheet',
+            component: () => import('../views/guides/ReplaceSpreadsheetView.vue'),
+            meta: { head: guideHead(guides.replaceSpreadsheet) }
           }
         ]
       },
