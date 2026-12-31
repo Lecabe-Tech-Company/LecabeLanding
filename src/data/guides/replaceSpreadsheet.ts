@@ -171,7 +171,7 @@ export const replaceSpreadsheet: Guide = {
         },
         {
           title: 'O código é da sua empresa',
-          text: 'Se trocar de fornecedor, você leva.'
+          text: 'Depois da quitação, ele é seu. Se trocar de fornecedor, outra equipe continua.'
         }
       ]
     },

@@ -19,7 +19,7 @@
     "highlights": "Destaques",
     "responseTime": "Atendimento de segunda a sexta, das 9h às 18h",
     "contactCardLabel": "Fale conosco",
-    "contactDisclaimer": "O código fica com a sua empresa, e o prazo sai depois que entendemos o seu processo."
+    "contactDisclaimer": "O que desenvolvemos é da sua empresa depois da quitação, e o prazo sai depois que entendemos o seu processo."
   },
   "megamenu": {
     "services": {
@@ -328,7 +328,7 @@
         },
         "q4": {
           "question": "Tenho propriedade do código?",
-          "answer": "Sim. O código desenvolvido é da sua empresa. Entregamos o repositório, a documentação e o acesso à infraestrutura."
+          "answer": "Sim. Depois da quitação, tudo o que desenvolvemos para o seu projeto é da sua empresa, com a documentação. Bibliotecas de código aberto e serviços de terceiros seguem as próprias licenças."
         }
       },
       "cta": {
@@ -1065,7 +1065,7 @@
       "description": "Condições dos serviços da Lecabe: propriedade do código, pagamentos, confidencialidade, garantias, rescisão e lei aplicável."
     },
     "title": "Termos de Serviço",
-    "lastUpdated": "Última atualização: março de 2026"
+    "lastUpdated": "Última atualização: dezembro de 2026"
   },
   "common": {
     "backToHome": "Voltar ao início"

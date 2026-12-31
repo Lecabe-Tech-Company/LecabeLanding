@@ -19,7 +19,7 @@
     "highlights": "Highlights",
     "responseTime": "Monday to Friday, 9 am to 6 pm (Brasília time)",
     "contactCardLabel": "Talk to us",
-    "contactDisclaimer": "The code belongs to your company, and the schedule is set after we understand your process."
+    "contactDisclaimer": "What we develop belongs to your company after full payment, and the schedule is set after we understand your process."
   },
   "megamenu": {
     "services": {
@@ -328,7 +328,7 @@
         },
         "q4": {
           "question": "Do I own the code?",
-          "answer": "Yes. The code we develop belongs to your company. We deliver the repository, the documentation and access to the infrastructure."
+          "answer": "Yes. After full payment, everything we develop for your project belongs to your company, with the documentation. Open-source libraries and third-party services follow their own licences."
         }
       },
       "cta": {
@@ -1065,7 +1065,7 @@
       "description": "Conditions of Lecabe services: code ownership, payments, confidentiality, warranties, termination and governing law."
     },
     "title": "Terms of Service",
-    "lastUpdated": "Last updated: March 2026"
+    "lastUpdated": "Last updated: December 2026"
   },
   "common": {
     "backToHome": "Back to home"

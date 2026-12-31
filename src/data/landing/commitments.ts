@@ -8,10 +8,10 @@ export interface Commitment {
 export const commitments: Commitment[] = [
   {
     title: 'A automação é da sua empresa',
-    text: 'O código e a documentação ficam com você.',
+    text: 'Depois da quitação, o que desenvolvemos para você é seu, com a documentação.',
     closing: {
-      full: 'Se um dia trocar de fornecedor, leva tudo e outra equipe continua.',
-      short: 'Se trocar de fornecedor, leva tudo.'
+      full: 'Se um dia trocar de fornecedor, outra equipe continua.',
+      short: 'Se trocar de fornecedor, outra equipe continua.'
     }
   },
   {
