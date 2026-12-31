@@ -39,8 +39,8 @@ export const exceptionAction = 'Combinar novo prazo'
 
 export const stations: Station[] = [
   { label: 'Consulta', icon: 'spreadsheet', isPerson: false },
-  { label: 'Avisa', icon: 'send', isPerson: false },
   { label: 'Confere', icon: 'receipt', isPerson: false },
+  { label: 'Avisa', icon: 'send', isPerson: false },
   { label: 'Decide', icon: 'conversation', isPerson: true }
 ]
 
@@ -50,4 +50,4 @@ export const manualMinutes = minutesPerRow * billingRows.length
 export const automatedMinutes = minutesPerRow * billingRows.filter(row => row.isException).length
 
 export const sceneDescription =
-  'Uma planilha com quatro cobranças. À mão, cada linha pede consultar o cliente, perguntar ao financeiro, enviar o e-mail, aguardar a resposta e marcar como pago. Automatizado, as linhas passam por consultar, avisar e conferir, e só a do Cliente C para em uma pessoa, que decide.'
+  'Uma planilha com quatro cobranças. À mão, cada linha pede consultar o cliente, perguntar ao financeiro, enviar o e-mail, aguardar a resposta e marcar como pago. Automatizado, as linhas passam por consultar, conferir e avisar, e só a do Cliente C para em uma pessoa, que decide.'

@@ -93,7 +93,8 @@ export const replaceSpreadsheet: Guide = {
         { actor: 'rule', icon: 'notify', text: 'Atualiza a lista e avisa quem pediu' }
       ],
       closing:
-        'Exemplo ilustrativo. Aqui a lista pode continuar sendo a sua planilha, porque o que mudou foi o caminho até ela.'
+        'Exemplo ilustrativo. Aqui a lista pode continuar sendo a sua planilha, porque o que mudou foi o caminho até ela.',
+      link: { label: 'Outro exemplo: cobrança de clientes', to: guides.customerBilling.path }
     },
     {
       kind: 'stages',
