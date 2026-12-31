@@ -1,7 +1,22 @@
 <script setup lang="ts">
-import { contact } from '@/data/landing/contact'
+import { contact, mailLink, whatsappLinks } from '@/data/landing/contact'
 import { sectionIds } from '@/data/landing/navigation'
 import WhatsappCta from './WhatsappCta.vue'
+
+withDefaults(
+  defineProps<{
+    title?: string
+    prompt?: string
+    whatsappUrl?: string
+    mailUrl?: string
+  }>(),
+  {
+    title: 'Qual processo mais cansa a sua equipe?',
+    prompt: 'Conte em uma mensagem como o trabalho é feito hoje.',
+    whatsappUrl: whatsappLinks.general,
+    mailUrl: mailLink()
+  }
+)
 </script>
 
 <template>
@@ -11,17 +26,20 @@ import WhatsappCta from './WhatsappCta.vue'
     data-contact-place="contato"
   >
     <div class="wrap">
-      <h2>Qual processo mais cansa a sua equipe?</h2>
+      <h2>{{ title }}</h2>
       <p class="closing__prompt">
-        Conte em uma mensagem como o trabalho é feito hoje.
+        {{ prompt }}
       </p>
       <div class="actions">
-        <WhatsappCta variant="outlined">
+        <WhatsappCta
+          :href="whatsappUrl"
+          variant="outlined"
+        >
           Conversar pelo WhatsApp
         </WhatsappCta>
         <a
           class="mail-link"
-          :href="`mailto:${contact.email}`"
+          :href="mailUrl"
         >Prefiro escrever por e-mail</a>
       </div>
       <p class="closing__hours">

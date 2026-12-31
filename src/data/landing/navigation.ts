@@ -1,7 +1,4 @@
-export interface NavigationLink {
-  label: string
-  to: string
-}
+import type { PageLink } from '@/types/content'
 
 /** Anchors of the landing sections. Changing one here changes the menu, the links and the section id. */
 export const sectionIds = {
@@ -17,14 +14,14 @@ export const sectionIds = {
 
 export const sectionLink = (id: string): string => `/#${id}`
 
-export const mainNavigation: NavigationLink[] = [
+export const mainNavigation: PageLink[] = [
   { label: 'Cases', to: sectionLink(sectionIds.cases) },
   { label: 'Calculadora de horas', to: sectionLink(sectionIds.calculator) },
   { label: 'Como trabalhamos', to: sectionLink(sectionIds.howWeWork) },
   { label: 'Dúvidas', to: sectionLink(sectionIds.faq) }
 ]
 
-export const footerNavigation: NavigationLink[] = [
+export const footerNavigation: PageLink[] = [
   { label: 'Serviços', to: '/servicos' },
   { label: 'Empresa', to: '/empresa' },
   { label: 'Política de privacidade', to: '/politica-de-privacidade' },

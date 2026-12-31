@@ -9,6 +9,8 @@ export interface ProcessStep {
   actor: StepActor
   icon: GlyphName
   text: string
+  /** What the person is doing while the path waits; "decidindo" when missing. */
+  activity?: string
 }
 
 export interface ProcessExample {

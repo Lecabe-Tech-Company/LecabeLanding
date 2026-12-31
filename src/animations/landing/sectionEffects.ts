@@ -109,7 +109,7 @@ const revealWork: SectionEffect = ({ upcoming }) => {
 }
 
 const connectWorkStages: SectionEffect = ({ upcoming }) => {
-  upcoming('.how-we-work__steps li').forEach((stage, index, stages) => {
+  upcoming('.stages li').forEach((stage, index, stages) => {
     gsap.fromTo(
       stage,
       { '--step-color': '#a4a9ec' },

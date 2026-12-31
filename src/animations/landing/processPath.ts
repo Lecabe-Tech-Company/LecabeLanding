@@ -75,7 +75,7 @@ export function createProcessPathTimeline(
 ): gsap.core.Timeline {
   const path = panel.querySelector('.path')!
   const token = panel.querySelector('.path__token')!
-  const verdict = panel.querySelector('.process-panel__verdict')!
+  const verdict = panel.querySelector('.walkthrough__verdict')!
   const steps = readSteps(path)
   const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' }, onComplete })
 

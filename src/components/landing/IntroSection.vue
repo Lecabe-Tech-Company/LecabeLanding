@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contact } from '@/data/landing/contact'
+import { mailLink } from '@/data/landing/contact'
 import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import BillingScene from './BillingScene.vue'
 import WhatsappCta from './WhatsappCta.vue'
@@ -22,7 +22,7 @@ import WhatsappCta from './WhatsappCta.vue'
         </WhatsappCta>
         <a
           class="mail-link"
-          :href="`mailto:${contact.email}`"
+          :href="mailLink()"
         >ou escreva por e-mail</a>
       </div>
     </div>

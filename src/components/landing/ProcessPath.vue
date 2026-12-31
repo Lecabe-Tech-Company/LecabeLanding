@@ -53,7 +53,7 @@ const actorClasses: Record<StepActor, string> = {
           <em
             v-if="step.actor === 'person'"
             aria-hidden="true"
-          >decidindo</em>
+          >{{ step.activity ?? 'decidindo' }}</em>
           <p><NoWrapEmail :text="step.text" /></p>
         </div>
       </li>

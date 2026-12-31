@@ -1,11 +1,16 @@
-export interface LandingQuestion {
+import { guides } from '@/data/guides'
+import type { PageLink } from '@/types/content'
+
+export interface Question {
   question: string
   answer: string
   /** Shorter wording for phones, where every section has to fit on one screen. */
-  short: { question: string; answer?: string }
+  short?: { question: string; answer?: string }
+  /** Page that goes deeper into the answer. */
+  link?: PageLink
 }
 
-export const landingFaq: LandingQuestion[] = [
+export const landingFaq: Question[] = [
   {
     question: 'Preciso usar inteligência artificial?',
     answer:
@@ -26,7 +31,8 @@ export const landingFaq: LandingQuestion[] = [
     question: 'Só uso planilha, formulário e e-mail. Serve?',
     answer:
       'Serve. A automação pode ler e preencher a sua planilha, receber o formulário e enviar o e-mail. Você não precisa comprar um sistema para começar.',
-    short: { question: 'Só uso planilha. Serve?' }
+    short: { question: 'Só uso planilha. Serve?' },
+    link: { label: 'Veja como substituir a planilha sem parar a rotina', to: guides.replaceSpreadsheet.path }
   },
   {
     question: 'Como vocês definem o valor e o prazo?',

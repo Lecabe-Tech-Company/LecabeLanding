@@ -117,3 +117,15 @@ export const dividers = {
 }
 
 export type DividerName = keyof typeof dividers
+
+/** Background of a section. */
+export type Tone = 'indigo' | 'white' | 'ice' | 'night'
+
+const isDividerName = (name: string): name is DividerName => name in dividers
+
+/** Divider between two backgrounds. Fails the build when nobody has drawn that one yet. */
+export const dividerBetween = (from: Tone, to: Tone): DividerName => {
+  const name = `${from}To${to[0].toUpperCase()}${to.slice(1)}`
+  if (!isDividerName(name)) throw new Error(`There is no divider from ${from} to ${to}`)
+  return name
+}
