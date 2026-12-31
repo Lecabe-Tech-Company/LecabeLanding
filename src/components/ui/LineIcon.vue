@@ -43,6 +43,9 @@ const ICONS: Record<string, string[]> = {
   user: ['M12 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z', 'M4.5 21c0-4 3.4-6.2 7.5-6.2S19.5 17 19.5 21'],
   catalog: ['M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13a2 2 0 0 0-2-2H4z', 'M20 4.5h-6.5A2.5 2.5 0 0 0 11 7v13a2 2 0 0 1 2-2h7z'],
 
+  // Accessibility symbol of the footers: a person with open arms inside a circle
+  universalAccess: ['M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19z', 'M12 6.7h.01', 'M7 9.8l5 1.2 5-1.2', 'M12 11v2.8', 'M9.2 18l2.8-4.2 2.8 4.2'],
+
   // Shared / fallback
   settings: ['M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z', 'M12 2.5l1.4 2.6 2.9-.5 1 2.8 2.6 1.4-1 2.8 1 2.8-2.6 1.4-1 2.8-2.9-.5L12 21.5l-1.4-2.6-2.9.5-1-2.8-2.6-1.4 1-2.8-1-2.8 2.6-1.4 1-2.8 2.9.5z']
 }

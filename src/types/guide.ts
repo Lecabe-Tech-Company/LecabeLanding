@@ -2,16 +2,7 @@ import type { Tone } from '@/data/landing/dividers'
 import type { Question } from '@/data/landing/faq'
 import type { GlyphName } from '@/data/landing/glyphs'
 import type { ProcessStep } from '@/data/landing/processes'
-import type { PageLink, TitledText } from './content'
-
-/** What links, breadcrumbs and search engines need to know about a guide. */
-export interface GuideSummary {
-  path: string
-  /** Short name used in the breadcrumb. */
-  name: string
-  title: string
-  description: string
-}
+import type { PageLink, PageSummary, TitledText } from './content'
 
 /** Each section fits on one phone screen, so keep the texts short. */
 interface SectionFrame {
@@ -61,7 +52,7 @@ export type GuideSection =
 
 /** A page that answers one search in depth and ends with an invitation to talk. */
 export interface Guide {
-  summary: GuideSummary
+  summary: PageSummary
   heading: string
   intro: string
   sections: GuideSection[]

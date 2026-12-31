@@ -21,5 +21,6 @@ export const whatsappLinks = {
   otherProcess: whatsappLink(
     'Olá! Quero conversar sobre um processo que não está nos exemplos do site.'
   ),
-  question: whatsappLink('Olá! Tenho uma dúvida sobre automação de processos.')
+  question: whatsappLink('Olá! Tenho uma dúvida sobre automação de processos.'),
+  accessibility: whatsappLink('Olá! Encontrei uma barreira de acessibilidade no site.')
 } as const

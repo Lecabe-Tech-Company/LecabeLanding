@@ -113,6 +113,7 @@ export const dividers = {
   nightToIce,
   iceToIndigo,
   indigoToFooter: intoFooter(colors.indigo, colors.indigoDark, colors.navy),
+  whiteToFooter: intoFooter(colors.white, '#c6caff', colors.indigoDark),
   iceToFooter: intoFooter(colors.ice, '#c6caff', colors.indigoDark)
 }
 

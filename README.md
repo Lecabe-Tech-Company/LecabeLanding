@@ -173,6 +173,15 @@ dark: #1e1e2f             /* Escuro */
 - **Aparência**: `src/components/guides/`, com as peças da página inicial
 - **Guia novo**: o texto, uma view em `src/views/guides/` e uma rota; o HTML e o sitemap saem no build
 
+### Páginas de texto
+- **Texto**: um arquivo por página em `src/data/texts/`, no formato de `src/types/textPage.ts`; endereço, título e descrição ficam em `src/data/texts/index.ts`
+- **Aparência**: `src/components/text/`, com o cabeçalho e o rodapé da página inicial
+- **Acessibilidade** (`/acessibilidade`): conte só o que foi testado e atualize a data quando testar de novo
+
+### Consentimento de cookies
+- **Aviso**: `src/components/AnalyticsConsent.vue`, com Aceitar e Recusar iguais; os dois rodapés têm "Preferências de cookies" para mudar a escolha
+- **Recusa**: para o envio ao Google Analytics e apaga os cookies `_ga` (`src/plugins/analyticsCookies.ts`)
+
 ### Funcionalidades
 - **ServiceCard**: Card com máscara de puzzle piece e border gradient no hover
 - **ContactForm**: Formulário com validação e seleção de idioma

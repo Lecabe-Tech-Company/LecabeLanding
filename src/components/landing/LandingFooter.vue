@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useAnalyticsConsent } from '@/composables/useAnalyticsConsent'
 import { contact } from '@/data/landing/contact'
-import { footerNavigation } from '@/data/landing/navigation'
+import LineIcon from '@/components/ui/LineIcon.vue'
+import { accessibilityLink, footerNavigation } from '@/data/landing/navigation'
 import BrandLogo from './BrandLogo.vue'
 
-const { openBanner } = useAnalyticsConsent()
+const { reopenBanner } = useAnalyticsConsent()
 </script>
 
 <template>
@@ -51,10 +52,20 @@ const { openBanner } = useAnalyticsConsent()
         </RouterLink>
         <button
           type="button"
-          @click="openBanner"
+          @click="reopenBanner"
         >
           Preferências de cookies
         </button>
+        <RouterLink
+          class="landing-footer__accessibility"
+          :to="accessibilityLink.to"
+        >
+          <LineIcon
+            name="universalAccess"
+            :size="26"
+          />
+          {{ accessibilityLink.label }}
+        </RouterLink>
       </nav>
     </div>
   </footer>
@@ -122,6 +133,12 @@ const { openBanner } = useAnalyticsConsent()
   gap: 0 24px;
   padding-top: 20px;
   border-top: 1px solid #4a4d68;
+}
+
+.landing-footer .landing-footer__accessibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .landing-footer__pages button {

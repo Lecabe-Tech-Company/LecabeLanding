@@ -6,12 +6,13 @@ import { homeHead, projectsHead } from '@/data/landing/seo'
 import {
   companyPageHead,
   founderHead,
-  guideHead,
   hiddenFromSearch,
   notFoundHead,
+  portuguesePageHead,
   servicePageHead,
   topLevelHead
 } from '@/data/seo/pageHeads'
+import { textPages } from '@/data/texts'
 import type { PageHeadSource } from '@/utils/pageHead'
 import type { ServiceId } from '@/types/service'
 
@@ -84,7 +85,13 @@ export function createSiteRouter(history: RouterHistory): Router {
             path: guides.replaceSpreadsheet.path,
             name: 'guide-replace-spreadsheet',
             component: () => import('../views/guides/ReplaceSpreadsheetView.vue'),
-            meta: { head: guideHead(guides.replaceSpreadsheet) }
+            meta: { head: portuguesePageHead(guides.replaceSpreadsheet) }
+          },
+          {
+            path: 'acessibilidade',
+            name: 'accessibility',
+            component: () => import('../views/AccessibilityView.vue'),
+            meta: { head: portuguesePageHead(textPages.accessibility) }
           }
         ]
       },

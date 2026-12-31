@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import LineIcon from '@/components/ui/LineIcon.vue'
+import { useAnalyticsConsent } from '@/composables/useAnalyticsConsent'
+import { textPages } from '@/data/texts'
 import { useThemeStore } from '@/stores/theme'
 
 const { t } = useI18n()
 const themeStore = useThemeStore()
+const { reopenBanner } = useAnalyticsConsent()
 const currentYear = new Date().getFullYear()
 </script>
 
@@ -86,6 +90,23 @@ const currentYear = new Date().getFullYear()
               class="text-gray-600 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-light-primary transition-colors duration-200 text-base font-medium"
             >
               {{ t('footer.termsOfService') }}
+            </router-link>
+            <button
+              type="button"
+              class="self-start text-gray-600 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-light-primary transition-colors duration-200 text-base font-medium"
+              @click="reopenBanner"
+            >
+              {{ t('footer.cookiePreferences') }}
+            </button>
+            <router-link
+              :to="textPages.accessibility.path"
+              class="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-light-primary transition-colors duration-200 text-base font-medium"
+            >
+              <LineIcon
+                name="universalAccess"
+                :size="26"
+              />
+              {{ t('footer.accessibility') }}
             </router-link>
           </div>
 

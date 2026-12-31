@@ -1,3 +1,4 @@
+import { textPages } from '@/data/texts'
 import type { PageLink } from '@/types/content'
 
 /** Anchors of the landing sections. Changing one here changes the menu, the links and the section id. */
@@ -20,6 +21,12 @@ export const mainNavigation: PageLink[] = [
   { label: 'Como trabalhamos', to: sectionLink(sectionIds.howWeWork) },
   { label: 'Dúvidas', to: sectionLink(sectionIds.faq) }
 ]
+
+/** Shown with the accessibility symbol, so it stays apart from the other footer links. */
+export const accessibilityLink: PageLink = {
+  label: textPages.accessibility.name,
+  to: textPages.accessibility.path
+}
 
 export const footerNavigation: PageLink[] = [
   { label: 'Serviços', to: '/servicos' },
