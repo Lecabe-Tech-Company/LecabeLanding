@@ -85,12 +85,12 @@ export const replaceSpreadsheet: Guide = {
         },
         {
           actor: 'rule',
-          icon: 'inbox',
+          icon: 'spreadsheet',
           text: 'Coloca o pedido na lista, com data e responsável'
         },
-        { actor: 'rule', icon: 'notify', text: 'Avisa quem aprova' },
+        { actor: 'rule', icon: 'send', text: 'Avisa quem aprova' },
         { actor: 'person', icon: 'decide', text: 'Aprova, recusa ou pede ajuste' },
-        { actor: 'rule', icon: 'spreadsheet', text: 'Atualiza a lista e avisa quem pediu' }
+        { actor: 'rule', icon: 'notify', text: 'Atualiza a lista e avisa quem pediu' }
       ],
       closing:
         'Exemplo ilustrativo. Aqui a lista pode continuar sendo a sua planilha, porque o que mudou foi o caminho até ela.'
