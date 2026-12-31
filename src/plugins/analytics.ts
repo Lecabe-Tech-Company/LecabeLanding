@@ -1,6 +1,6 @@
 import type { Router } from 'vue-router'
 import { SITE_URL } from '@/utils/pageHead'
-import { clearAnalyticsCookies } from './analyticsCookies'
+import { clearAdCookies, clearAnalyticsCookies } from './analyticsCookies'
 import { startingPageView, reportNextPages } from './pageViews'
 
 type AnalyticsWindow = Window & {
@@ -58,6 +58,7 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
 
 /** Resumes analytics for a visitor who accepted before; keeps a refusal clean. */
 export function restoreAnalyticsConsent(router: Router): void {
+  clearAdCookies()
   const choice = getAnalyticsConsent()
   if (choice === 'accepted') enableAnalytics(router)
   if (choice === 'rejected') clearAnalyticsCookies()
@@ -98,7 +99,13 @@ export function enableAnalytics(router: Router): void {
     analyticsWindow.dataLayer?.push(arguments)
   }
 
-  analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
+  // The visitor only agrees to the measurement. The site has no ads, so that part stays off.
+  analyticsWindow.gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  })
   // Google's tag counts the page where it loads by itself, whatever `send_page_view` says.
   // It only obeys an address set before the start; one given to `config` arrives too late.
   analyticsWindow.gtag('set', startingPageView(router))
