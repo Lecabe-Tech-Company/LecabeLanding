@@ -17,9 +17,9 @@
     "processEyebrow": "Como trabalhamos",
     "faqAnchor": "Perguntas frequentes",
     "highlights": "Destaques",
-    "responseTime": "Resposta em até 24h úteis",
+    "responseTime": "Atendimento de segunda a sexta, das 9h às 18h",
     "contactCardLabel": "Fale conosco",
-    "contactDisclaimer": "Sem compromisso. Código 100% seu e cronograma definido após o diagnóstico."
+    "contactDisclaimer": "O código fica com a sua empresa, e o prazo sai depois que entendemos o seu processo."
   },
   "megamenu": {
     "services": {
@@ -277,30 +277,8 @@
       "hero": {
         "title": "Elimine processos manuais com automação sob medida",
         "subtitle": "Transformamos fluxos repetitivos em sistemas automatizados que economizam tempo, reduzem erros e liberam sua equipe para o que realmente importa.",
-        "cta": "Agendar diagnóstico gratuito",
+        "cta": "Conversar pelo WhatsApp",
         "visualMetrics": ["Sob medida", "Integrações", "Workflows", "Dashboards"]
-      },
-      "metrics": {
-        "title": "Resultados das nossas automações",
-        "subtitle": "Impacto real nas operações dos nossos clientes",
-        "items": [
-          {
-            "value": "30+",
-            "label": "Automações entregues"
-          },
-          {
-            "value": "100%",
-            "label": "Código entregue ao cliente"
-          },
-          {
-            "value": "24h",
-            "label": "Prazo de resposta"
-          },
-          {
-            "value": "Grátis",
-            "label": "Diagnóstico inicial"
-          }
-        ]
       },
       "overview": {
         "title": "Automação que se adapta ao seu negócio",
@@ -356,35 +334,6 @@
         "title": "Tecnologias que usamos",
         "description": "Ferramentas modernas para automações robustas e escaláveis"
       },
-      "packages": {
-        "title": "Planos de Automação",
-        "mvp": {
-          "name": "Automação Pontual",
-          "description": "Ideal para automatizar um fluxo específico e validar resultados rapidamente.",
-          "features": [
-            "1 processo automatizado",
-            "Integração com até 3 sistemas",
-            "Dashboard de acompanhamento",
-            "30 dias de suporte pós-entrega",
-            "Documentação completa",
-            "Treinamento da equipe"
-          ]
-        },
-        "complete": {
-          "name": "Automação Completa",
-          "description": "Para empresas que querem automatizar múltiplos processos de forma integrada.",
-          "features": [
-            "Até 5 processos automatizados",
-            "Integrações ilimitadas",
-            "Painel de controle centralizado",
-            "90 dias de suporte dedicado",
-            "Relatórios de performance",
-            "Treinamento completo + documentação",
-            "Monitoramento de automações",
-            "Ajustes e evoluções inclusos"
-          ]
-        }
-      },
       "faq": {
         "title": "Perguntas sobre Automação",
         "q1": {
@@ -401,14 +350,14 @@
         },
         "q4": {
           "question": "Tenho propriedade do código?",
-          "answer": "Sim. Todo código desenvolvido é 100% seu. Entregamos o repositório, documentação e acesso completo à infraestrutura."
+          "answer": "Sim. O código desenvolvido é da sua empresa. Entregamos o repositório, a documentação e o acesso à infraestrutura."
         }
       },
       "cta": {
         "title": "Pronto para eliminar processos manuais?",
-        "description": "Agende um diagnóstico gratuito. Vamos mapear seus fluxos e mostrar o que pode ser automatizado.",
-        "button": "Agendar diagnóstico gratuito",
-        "whatsappMessage": "Olá! Tenho interesse em automação personalizada. Gostaria de agendar um diagnóstico gratuito."
+        "description": "Conte como o trabalho é feito hoje. Mostramos o que pode ser automatizado.",
+        "button": "Conversar pelo WhatsApp",
+        "whatsappMessage": "Olá! Tenho interesse em automação de processos. Quero contar como o trabalho é feito hoje."
       }
     },
     "cloud": {
@@ -418,31 +367,9 @@
       },
       "hero": {
         "title": "Seus sistemas conectados em uma infraestrutura que escala",
-        "subtitle": "Integramos ERPs, CRMs, APIs e ferramentas do dia a dia para que seus dados fluam automaticamente — com segurança, monitoramento e alta disponibilidade.",
-        "cta": "Solicitar mapeamento gratuito",
+        "subtitle": "Integramos ERPs, CRMs, APIs e ferramentas do dia a dia para que os dados passem de um sistema ao outro sem digitação.",
+        "cta": "Conversar pelo WhatsApp",
         "visualMetrics": ["AWS", "Integrações", "Docker", "n8n"]
-      },
-      "metrics": {
-        "title": "Infraestrutura que conecta tudo",
-        "subtitle": "Sistemas integrados rodando com segurança e escala",
-        "items": [
-          {
-            "value": "20+",
-            "label": "Integrações implementadas"
-          },
-          {
-            "value": "24/7",
-            "label": "Monitoramento"
-          },
-          {
-            "value": "100%",
-            "label": "Código entregue ao cliente"
-          },
-          {
-            "value": "24h",
-            "label": "Prazo de resposta"
-          }
-        ]
       },
       "overview": {
         "title": "Integração e infraestrutura para automações",
@@ -486,40 +413,13 @@
           "description": "Ajustamos performance, custos e escalabilidade para que tudo rode de forma eficiente."
         },
         "support": {
-          "title": "Monitoramento & Suporte",
-          "description": "Monitoramos a saúde das integrações 24/7 e atuamos proativamente antes de qualquer problema."
+          "title": "Acompanhamento",
+          "description": "Depois da entrega, acompanhamos as integrações conforme o que for combinado no projeto."
         }
       },
       "techStack": {
         "title": "Tecnologias de infraestrutura",
         "description": "Ferramentas que usamos para hospedar e integrar sistemas"
-      },
-      "packages": {
-        "title": "Planos de Infraestrutura",
-        "migration": {
-          "name": "Integração Pontual",
-          "description": "Conectar sistemas específicos ou migrar para a nuvem.",
-          "features": [
-            "Até 3 integrações de sistemas",
-            "Configuração de ambiente cloud",
-            "Migração de dados assistida",
-            "Testes de conectividade",
-            "Documentação técnica",
-            "30 dias de suporte"
-          ]
-        },
-        "managed": {
-          "name": "Infraestrutura Gerenciada",
-          "description": "Cuidamos da sua infraestrutura para que você foque no negócio.",
-          "features": [
-            "Integrações contínuas",
-            "Monitoramento e alertas",
-            "Backup automático",
-            "Suporte prioritário",
-            "Relatórios mensais",
-            "SLA 99.5% garantido"
-          ]
-        }
       },
       "faq": {
         "title": "Perguntas sobre Infraestrutura",
@@ -529,7 +429,7 @@
         },
         "q2": {
           "question": "A migração vai parar minha operação?",
-          "answer": "Não. Fazemos migrações incrementais: seu sistema antigo continua funcionando durante toda a transição, com rollback garantido em caso de qualquer problema."
+          "answer": "Não. Fazemos a migração por etapas: o sistema antigo continua funcionando durante a transição, com um plano para voltar a ele se algo der errado."
         },
         "q3": {
           "question": "Como vocês avaliam se a migração compensa?",
@@ -543,8 +443,8 @@
       "cta": {
         "title": "Seus sistemas precisam conversar melhor?",
         "description": "Vamos mapear suas integrações e montar um plano para conectar toda sua operação.",
-        "button": "Solicitar mapeamento gratuito",
-        "whatsappMessage": "Olá! Tenho interesse em integração e infraestrutura cloud. Gostaria de solicitar um mapeamento gratuito."
+        "button": "Conversar pelo WhatsApp",
+        "whatsappMessage": "Olá! Tenho interesse em integrar os sistemas da minha empresa."
       }
     },
     "ux": {
@@ -557,28 +457,6 @@
         "subtitle": "Projetamos dashboards, painéis de controle e interfaces de operação que tornam suas automações visíveis, acessíveis e fáceis de gerenciar.",
         "cta": "Solicitar auditoria de UX",
         "visualMetrics": ["Dashboards", "Painéis", "WCAG AA", "Testado com usuários"]
-      },
-      "metrics": {
-        "title": "Interfaces que sua equipe adota",
-        "subtitle": "Resultados comprovados em usabilidade e adoção de ferramentas",
-        "items": [
-          {
-            "value": "100%",
-            "label": "Testado com usuários reais"
-          },
-          {
-            "value": "Figma",
-            "label": "Protótipos navegáveis"
-          },
-          {
-            "value": "WCAG AA",
-            "label": "Acessibilidade"
-          },
-          {
-            "value": "24h",
-            "label": "Prazo de resposta"
-          }
-        ]
       },
       "overview": {
         "title": "Design focado em operação",
@@ -634,35 +512,6 @@
         "title": "Ferramentas de design",
         "description": "Ferramentas que usamos para prototipar e validar interfaces"
       },
-      "packages": {
-        "title": "Planos de Design",
-        "audit": {
-          "name": "Auditoria UX",
-          "description": "Avaliação completa das interfaces atuais com recomendações de melhoria.",
-          "features": [
-            "Análise heurística completa",
-            "Teste com 5 usuários reais",
-            "Relatório com priorização",
-            "Recomendações de melhoria",
-            "Benchmarking de concorrentes",
-            "Apresentação executiva"
-          ]
-        },
-        "redesign": {
-          "name": "Design de Interface",
-          "description": "Projeto completo de dashboards e interfaces para suas automações.",
-          "features": [
-            "Pesquisa com usuários",
-            "Wireframes e protótipos",
-            "Design visual completo",
-            "Design system documentado",
-            "Testes de usabilidade",
-            "Handoff para desenvolvimento",
-            "2 rodadas de revisão",
-            "Acompanhamento na implementação"
-          ]
-        }
-      },
       "faq": {
         "title": "Perguntas sobre Design",
         "q1": {
@@ -699,28 +548,6 @@
         "subtitle": "Não vendemos IA por modismo. Analisamos sua operação, identificamos onde a inteligência artificial faz diferença e implementamos apenas o que se sustenta no seu contexto.",
         "cta": "Agendar consultoria em IA",
         "visualMetrics": ["OpenAI", "LangChain", "Chatbots", "Automação IA"]
-      },
-      "metrics": {
-        "title": "IA que gera retorno real",
-        "subtitle": "Resultados comprovados de consultoria e implementação de IA",
-        "items": [
-          {
-            "value": "10+",
-            "label": "Implementações de IA realizadas"
-          },
-          {
-            "value": "100%",
-            "label": "Código entregue ao cliente"
-          },
-          {
-            "value": "24h",
-            "label": "Prazo de resposta"
-          },
-          {
-            "value": "Grátis",
-            "label": "Consultoria inicial"
-          }
-        ]
       },
       "overview": {
         "title": "IA que resolve problemas reais",
@@ -768,35 +595,6 @@
         "title": "Tecnologias de IA",
         "description": "Ferramentas que usamos para implementar soluções de IA"
       },
-      "packages": {
-        "title": "Planos de Consultoria em IA",
-        "poc": {
-          "name": "Diagnóstico & POC",
-          "description": "Avaliação completa + prova de conceito para validar uma oportunidade de IA.",
-          "features": [
-            "Diagnóstico de oportunidades de IA",
-            "Avaliação de qualidade dos dados",
-            "1 prova de conceito implementada",
-            "Relatório com ROI estimado",
-            "Recomendações de próximos passos",
-            "Apresentação executiva"
-          ]
-        },
-        "implementation": {
-          "name": "Implementação",
-          "description": "Desenvolvimento completo de uma solução de IA para produção.",
-          "features": [
-            "Modelo treinado e otimizado",
-            "API de inferência em produção",
-            "Integração com seus sistemas",
-            "Monitoramento de performance",
-            "Dashboard de resultados",
-            "90 dias de acompanhamento",
-            "Retreinamento automatizado",
-            "Documentação e treinamento"
-          ]
-        }
-      },
       "faq": {
         "title": "Perguntas sobre IA",
         "q1": {
@@ -818,7 +616,7 @@
       },
       "cta": {
         "title": "Descubra onde IA faz sentido no seu negócio",
-        "description": "Agende uma consultoria gratuita. Vamos analisar sua operação e mostrar as oportunidades de IA com maior potencial de retorno.",
+        "description": "Conte como a sua operação funciona. Mostramos onde a IA ajuda e onde uma regra simples resolve.",
         "button": "Agendar consultoria em IA",
         "whatsappMessage": "Olá! Tenho interesse em consultoria de IA. Gostaria de agendar uma conversa sobre como aplicar inteligência artificial no meu negócio."
       }
@@ -833,24 +631,6 @@
       "hero": {
         "title": "Automação inteligente para empresas que querem crescer",
         "subtitle": "Somos a Lecabe — uma empresa de tecnologia especializada em transformar processos manuais em operações automatizadas, com ou sem inteligência artificial."
-      },
-      "stats": {
-        "founded": {
-          "value": "2019",
-          "label": "Fundação"
-        },
-        "team": {
-          "value": "8+",
-          "label": "Especialistas"
-        },
-        "projects": {
-          "value": "30+",
-          "label": "Automações entregues"
-        },
-        "satisfaction": {
-          "value": "100%",
-          "label": "Satisfação"
-        }
       },
       "mission": {
         "title": "Nossa Missão",
@@ -877,7 +657,7 @@
       },
       "story": {
         "title": "Nossa História",
-        "content": "A Lecabe nasceu em 2019 da frustração de ver empresas gastando horas em processos que poderiam ser automatizados em minutos. Começamos como uma empresa de desenvolvimento de software e, ao longo dos anos, percebemos que o maior valor que entregávamos não era código — era tempo de volta para nossos clientes.\n\nHoje somos especialistas em automação de processos e consultoria em IA. Ajudamos empresas de todos os portes a identificar o que pode ser automatizado, implementar soluções sob medida e colher resultados mensuráveis.\n\nNosso diferencial é simples: não vendemos tecnologia por vender. Partimos do problema de negócio, entendemos a operação e só então propomos a solução certa — seja uma integração simples ou um modelo de inteligência artificial."
+        "content": "A Lecabe nasceu da frustração de ver empresas gastando horas em processos que poderiam ser automatizados em minutos. Começamos como uma empresa de desenvolvimento de software e percebemos que o maior valor que entregávamos não era código — era tempo de volta para nossos clientes.\n\nHoje somos especialistas em automação de processos e consultoria em IA. Ajudamos empresas de todos os portes a identificar o que pode ser automatizado, implementar soluções sob medida e colher resultados mensuráveis.\n\nNosso diferencial é simples: não vendemos tecnologia por vender. Partimos do problema de negócio, entendemos a operação e só então propomos a solução certa — seja uma integração simples ou um modelo de inteligência artificial."
       },
       "values": {
         "title": "Nossos Valores",
@@ -967,7 +747,7 @@
       "founder": {
         "name": "Patrick Bonaretti Grilanda",
         "role": "Fundador e Engenheiro de Software",
-        "description": "Engenheiro de software com passagens por NTT DATA Brasil, Zé Delivery e BEES (AB InBev) e GAG Reciclagem de Eletrônicos. Fundou a Lecabe em 2024 para levar esse repertório a empresas sem time de engenharia interno.",
+        "description": "Engenheiro de software com passagens por NTT DATA Brasil, Zé Delivery e BEES (AB InBev) e GAG Reciclagem de Eletrônicos. Fundou a Lecabe para levar esse repertório a empresas sem time de engenharia interno.",
         "button": "Conhecer o fundador"
       }
     },
@@ -986,28 +766,10 @@
         "contact": "Falar com o Patrick",
         "photoAlt": "Patrick Bonaretti Grilanda, fundador da Lecabe"
       },
-      "stats": {
-        "experience": {
-          "value": "6+",
-          "label": "anos construindo software"
-        },
-        "founded": {
-          "value": "2024",
-          "label": "ano em que a Lecabe nasceu"
-        },
-        "companies": {
-          "value": "4",
-          "label": "operações que me formaram"
-        },
-        "erp": {
-          "value": "1 ERP",
-          "label": "completo, do zero ao suporte"
-        }
-      },
       "story": {
         "title": "Uma empresa começa com uma pessoa",
         "paragraphs": {
-          "first": "Sou engenheiro de software e fundei a Lecabe em 2024, depois de anos trabalhando dentro de operações reais: consultoria de tecnologia em ambiente enterprise na NTT DATA Brasil, automações no Zé Delivery e documentação técnica no BEES, ambos do grupo AB InBev, e uma recicladora de eletrônicos onde construí o sistema que roda a empresa inteira.",
+          "first": "Sou engenheiro de software e fundei a Lecabe depois de anos trabalhando dentro de operações reais: consultoria de tecnologia em ambiente enterprise na NTT DATA Brasil, automações no Zé Delivery e documentação técnica no BEES, ambos do grupo AB InBev, e uma recicladora de eletrônicos onde construí o sistema que roda a empresa inteira.",
           "second": "Em todas elas aprendi a mesma lição: o gargalo raramente é a tecnologia. É o processo que ninguém parou para desenhar, o dado que chega tarde, a planilha que virou sistema crítico sem ninguém decidir isso. Por isso a primeira etapa de qualquer projeto meu é entender o problema de negócio — só depois vem o código.",
           "third": "Minha formação é em Engenharia da Computação pela Anhanguera e estou concluindo a pós-graduação em Gestão Estratégica e Liderança na FIAP. Hoje trabalho com LLMs, arquiteturas RAG, protocolo MCP e orquestração multiagente, além de automação de fluxos corporativos — sempre com o mesmo objetivo: eliminar gargalos e devolver tempo para quem toma decisão."
         }
@@ -1229,21 +991,6 @@
             "description": "Participação nos resultados vinculada ao impacto das entregas."
           }
         }
-      },
-      "workingHere": {
-        "title": "Depoimentos do Time",
-        "testimonials": [
-          {
-            "quote": "O que mais gosto da Lecabe é ver o impacto direto do meu trabalho. Quando automatizo um processo que economiza horas de uma equipe inteira, a motivação é outra.",
-            "author": "Desenvolvedora Sênior",
-            "role": "Time de Automação"
-          },
-          {
-            "quote": "A autonomia e a confiança que recebo aqui me permitem fazer o melhor trabalho da minha carreira. E o melhor: de casa, no meu ritmo.",
-            "author": "Consultor de IA",
-            "role": "Time de Inteligência Artificial"
-          }
-        ]
       }
     },
     "careers": {

@@ -37,14 +37,6 @@ const heroHighlights = computed(() => {
   return (metrics ?? []).map((_, index) => t(`${base.value}.hero.visualMetrics[${index}]`))
 })
 
-const metrics = computed(() => {
-  const items = tm(`${base.value}.metrics.items`) as unknown[]
-  return (items ?? []).map((_, index) => ({
-    value: t(`${base.value}.metrics.items[${index}].value`),
-    label: t(`${base.value}.metrics.items[${index}].label`)
-  }))
-})
-
 const features = computed<ServiceFeature[]>(() =>
   itemKeys('features').map(id => ({
     id,
@@ -82,7 +74,6 @@ const whatsappUrl = computed(() => whatsappLink(t(`${base.value}.cta.whatsappMes
       :cta-text="t(`${base}.hero.cta`)"
       :whatsapp-url="whatsappUrl"
       :highlights="heroHighlights"
-      :metrics="metrics"
     />
 
     <!-- Overview + what we deliver -->

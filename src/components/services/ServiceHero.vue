@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import ServiceBreadcrumb from '@/components/services/ServiceBreadcrumb.vue'
-import ServiceMetrics from '@/components/services/ServiceMetrics.vue'
-
-interface Metric {
-  value: string
-  label: string
-}
 
 defineProps<{
   serviceName: string
@@ -15,7 +9,6 @@ defineProps<{
   ctaText: string
   whatsappUrl: string
   highlights: string[]
-  metrics: Metric[]
 }>()
 
 const { t } = useI18n()
@@ -33,8 +26,8 @@ const { t } = useI18n()
       aria-hidden="true"
     />
 
-    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-12 pt-16 md:px-12 lg:grid-cols-2">
-      <div class="flex flex-col gap-5">
+    <div class="relative mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-12">
+      <div class="flex max-w-3xl flex-col gap-5">
         <ServiceBreadcrumb
           v-reveal
           :service-name="serviceName"
@@ -103,8 +96,6 @@ const { t } = useI18n()
           </li>
         </ul>
       </div>
-
-      <ServiceMetrics :metrics="metrics" />
     </div>
   </section>
 </template>

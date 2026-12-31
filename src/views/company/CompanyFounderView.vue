@@ -19,7 +19,6 @@ const PHOTO_URL = ''
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
-const statsSection = useScrollAnimation()
 const storySection = useScrollAnimation()
 const companiesSection = useScrollAnimation()
 const timelineSection = useScrollAnimation()
@@ -27,14 +26,6 @@ const skillsSection = useScrollAnimation()
 const beliefsSection = useScrollAnimation()
 const educationSection = useScrollAnimation()
 const ctaSection = useScrollAnimation()
-
-const stats = computed(() =>
-  (['experience', 'founded', 'companies', 'erp'] as const).map((id) => ({
-    id,
-    value: t(`companyPages.founder.stats.${id}.value`),
-    label: t(`companyPages.founder.stats.${id}.label`)
-  }))
-)
 
 const storyParagraphs = computed(() =>
   (['first', 'second', 'third'] as const).map((id) =>
@@ -238,30 +229,6 @@ const initials = computed(() => {
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section
-      :ref="statsSection.target"
-      class="pb-8 md:pb-12 px-6 md:px-12"
-      :class="statsSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
-    >
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 bg-white/70 dark:bg-[#1e202d]/70 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-brand-primary/20 p-8">
-          <div
-            v-for="stat in stats"
-            :key="stat.id"
-            class="text-center"
-          >
-            <div class="text-3xl md:text-4xl font-bold text-brand-primary dark:text-brand-light-primary mb-2">
-              {{ stat.value }}
-            </div>
-            <div class="text-sm text-gray-600 dark:text-gray-400 leading-snug">
-              {{ stat.label }}
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import TechBackground from '@/components/TechBackground.vue'
@@ -8,28 +7,8 @@ const { t } = useI18n()
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
-const statsSection = useScrollAnimation()
 const missionSection = useScrollAnimation()
 const ctaSection = useScrollAnimation()
-
-const stats = computed(() => [
-  {
-    value: t('companyPages.overview.stats.founded.value'),
-    label: t('companyPages.overview.stats.founded.label')
-  },
-  {
-    value: t('companyPages.overview.stats.team.value'),
-    label: t('companyPages.overview.stats.team.label')
-  },
-  {
-    value: t('companyPages.overview.stats.projects.value'),
-    label: t('companyPages.overview.stats.projects.label')
-  },
-  {
-    value: t('companyPages.overview.stats.satisfaction.value'),
-    label: t('companyPages.overview.stats.satisfaction.label')
-  }
-])
 </script>
 
 <template>
@@ -51,30 +30,6 @@ const stats = computed(() => [
           <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed">
             {{ t('companyPages.overview.hero.subtitle') }}
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section
-      :ref="statsSection.target"
-      class="py-16 px-6 md:px-12"
-      :class="statsSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
-    >
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div
-            v-for="(stat, index) in stats"
-            :key="index"
-            class="text-center"
-          >
-            <div class="text-4xl md:text-5xl font-bold text-brand-primary dark:text-brand-light-primary mb-2">
-              {{ stat.value }}
-            </div>
-            <div class="text-sm md:text-base text-gray-600 dark:text-gray-400">
-              {{ stat.label }}
-            </div>
-          </div>
         </div>
       </div>
     </section>

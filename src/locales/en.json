@@ -17,9 +17,9 @@
     "processEyebrow": "How we work",
     "faqAnchor": "Frequently asked questions",
     "highlights": "Highlights",
-    "responseTime": "Reply within 24 business hours",
+    "responseTime": "Monday to Friday, 9 am to 6 pm (Brasília time)",
     "contactCardLabel": "Talk to us",
-    "contactDisclaimer": "No strings attached. The code is 100% yours and the schedule is set after the assessment."
+    "contactDisclaimer": "The code belongs to your company, and the schedule is set after we understand your process."
   },
   "megamenu": {
     "services": {
@@ -277,30 +277,8 @@
       "hero": {
         "title": "Eliminate manual processes with custom automation",
         "subtitle": "We transform repetitive workflows into automated systems that save time, reduce errors and free your team to focus on what truly matters.",
-        "cta": "Schedule a free assessment",
+        "cta": "Talk on WhatsApp",
         "visualMetrics": ["Custom-built", "Integrations", "Workflows", "Dashboards"]
-      },
-      "metrics": {
-        "title": "Results from our automations",
-        "subtitle": "Real impact on our clients' operations",
-        "items": [
-          {
-            "value": "30+",
-            "label": "Automations delivered"
-          },
-          {
-            "value": "100%",
-            "label": "Source code handed over to the client"
-          },
-          {
-            "value": "24h",
-            "label": "Response time"
-          },
-          {
-            "value": "Free",
-            "label": "Initial assessment"
-          }
-        ]
       },
       "overview": {
         "title": "Automation that adapts to your business",
@@ -356,35 +334,6 @@
         "title": "Technologies we use",
         "description": "Modern tools for robust and scalable automations"
       },
-      "packages": {
-        "title": "Automation Plans",
-        "mvp": {
-          "name": "Single Automation",
-          "description": "Ideal for automating one specific workflow and validating results quickly.",
-          "features": [
-            "1 automated process",
-            "Integration with up to 3 systems",
-            "Monitoring dashboard",
-            "30 days of post-delivery support",
-            "Complete documentation",
-            "Team training"
-          ]
-        },
-        "complete": {
-          "name": "Full Automation",
-          "description": "For companies that want to automate multiple processes in an integrated way.",
-          "features": [
-            "Up to 5 automated processes",
-            "Unlimited integrations",
-            "Centralized control panel",
-            "90 days of dedicated support",
-            "Performance reports",
-            "Complete training + documentation",
-            "Automation monitoring",
-            "Adjustments and enhancements included"
-          ]
-        }
-      },
       "faq": {
         "title": "Automation FAQs",
         "q1": {
@@ -401,14 +350,14 @@
         },
         "q4": {
           "question": "Do I own the code?",
-          "answer": "Yes. All developed code is 100% yours. We deliver the repository, documentation and full access to the infrastructure."
+          "answer": "Yes. The code we develop belongs to your company. We deliver the repository, the documentation and access to the infrastructure."
         }
       },
       "cta": {
         "title": "Ready to eliminate manual processes?",
-        "description": "Schedule a free assessment. We'll map your workflows and show you what can be automated.",
-        "button": "Schedule a free assessment",
-        "whatsappMessage": "Hi! I'm interested in custom automation. I'd like to schedule a free assessment."
+        "description": "Tell us how the work is done today. We'll show what can be automated.",
+        "button": "Talk on WhatsApp",
+        "whatsappMessage": "Hi! I'm interested in process automation. I'd like to explain how the work is done today."
       }
     },
     "cloud": {
@@ -418,31 +367,9 @@
       },
       "hero": {
         "title": "Your systems connected in an infrastructure that scales",
-        "subtitle": "We integrate ERPs, CRMs, APIs and everyday tools so your data flows automatically — with security, monitoring and high availability.",
-        "cta": "Request a free mapping",
+        "subtitle": "We integrate ERPs, CRMs, APIs and everyday tools so data moves from one system to another without retyping.",
+        "cta": "Talk on WhatsApp",
         "visualMetrics": ["AWS", "Integrations", "Docker", "n8n"]
-      },
-      "metrics": {
-        "title": "Infrastructure that connects everything",
-        "subtitle": "Integrated systems running securely and at scale",
-        "items": [
-          {
-            "value": "20+",
-            "label": "Integrations implemented"
-          },
-          {
-            "value": "24/7",
-            "label": "Monitoring"
-          },
-          {
-            "value": "100%",
-            "label": "Source code handed over to the client"
-          },
-          {
-            "value": "24h",
-            "label": "Response time"
-          }
-        ]
       },
       "overview": {
         "title": "Integration and infrastructure for automations",
@@ -486,40 +413,13 @@
           "description": "We fine-tune performance, costs and scalability so everything runs efficiently."
         },
         "support": {
-          "title": "Monitoring & Support",
-          "description": "We monitor integration health 24/7 and act proactively before any issues arise."
+          "title": "Follow-up",
+          "description": "After delivery, we follow the integrations as agreed in the project."
         }
       },
       "techStack": {
         "title": "Infrastructure technologies",
         "description": "Tools we use to host and integrate systems"
-      },
-      "packages": {
-        "title": "Infrastructure Plans",
-        "migration": {
-          "name": "Single Integration",
-          "description": "Connect specific systems or migrate to the cloud.",
-          "features": [
-            "Up to 3 system integrations",
-            "Cloud environment setup",
-            "Assisted data migration",
-            "Connectivity testing",
-            "Technical documentation",
-            "30 days of support"
-          ]
-        },
-        "managed": {
-          "name": "Managed Infrastructure",
-          "description": "We take care of your infrastructure so you can focus on your business.",
-          "features": [
-            "Ongoing integrations",
-            "Monitoring and alerts",
-            "Automatic backup",
-            "Priority support",
-            "Monthly reports",
-            "99.5% SLA guaranteed"
-          ]
-        }
       },
       "faq": {
         "title": "Infrastructure FAQs",
@@ -529,7 +429,7 @@
         },
         "q2": {
           "question": "Will the migration stop my operations?",
-          "answer": "No. We perform incremental migrations: your old system continues running throughout the transition, with guaranteed rollback in case of any issues."
+          "answer": "No. We migrate in steps: your old system keeps running during the transition, with a plan to go back to it if something goes wrong."
         },
         "q3": {
           "question": "How do you assess whether migrating is worth it?",
@@ -543,8 +443,8 @@
       "cta": {
         "title": "Your systems need to communicate better?",
         "description": "Let's map your integrations and build a plan to connect your entire operation.",
-        "button": "Request a free mapping",
-        "whatsappMessage": "Hi! I'm interested in cloud integration and infrastructure. I'd like to request a free mapping."
+        "button": "Talk on WhatsApp",
+        "whatsappMessage": "Hi! I'm interested in integrating my company's systems."
       }
     },
     "ux": {
@@ -557,28 +457,6 @@
         "subtitle": "We design dashboards, control panels and operation interfaces that make your automations visible, accessible and easy to manage.",
         "cta": "Request a UX audit",
         "visualMetrics": ["Dashboards", "Panels", "WCAG AA", "User-tested"]
-      },
-      "metrics": {
-        "title": "Interfaces your team actually adopts",
-        "subtitle": "Proven results in usability and tool adoption",
-        "items": [
-          {
-            "value": "100%",
-            "label": "Tested with real users"
-          },
-          {
-            "value": "Figma",
-            "label": "Navigable prototypes"
-          },
-          {
-            "value": "WCAG AA",
-            "label": "Accessibility"
-          },
-          {
-            "value": "24h",
-            "label": "Response time"
-          }
-        ]
       },
       "overview": {
         "title": "Design focused on operations",
@@ -634,35 +512,6 @@
         "title": "Design tools",
         "description": "Tools we use to prototype and validate interfaces"
       },
-      "packages": {
-        "title": "Design Plans",
-        "audit": {
-          "name": "UX Audit",
-          "description": "Complete evaluation of current interfaces with improvement recommendations.",
-          "features": [
-            "Complete heuristic analysis",
-            "Testing with 5 real users",
-            "Prioritized report",
-            "Improvement recommendations",
-            "Competitor benchmarking",
-            "Executive presentation"
-          ]
-        },
-        "redesign": {
-          "name": "Interface Design",
-          "description": "Complete dashboard and interface design for your automations.",
-          "features": [
-            "User research",
-            "Wireframes and prototypes",
-            "Complete visual design",
-            "Documented design system",
-            "Usability testing",
-            "Development handoff",
-            "2 revision rounds",
-            "Implementation follow-up"
-          ]
-        }
-      },
       "faq": {
         "title": "Design FAQs",
         "q1": {
@@ -699,28 +548,6 @@
         "subtitle": "We don't sell AI as a trend. We analyze your operations, identify where artificial intelligence makes a difference and implement only what holds up in your context.",
         "cta": "Schedule AI consulting",
         "visualMetrics": ["OpenAI", "LangChain", "Chatbots", "AI Automation"]
-      },
-      "metrics": {
-        "title": "AI that generates real returns",
-        "subtitle": "Proven results from AI consulting and implementation",
-        "items": [
-          {
-            "value": "10+",
-            "label": "AI implementations delivered"
-          },
-          {
-            "value": "100%",
-            "label": "Source code handed over to the client"
-          },
-          {
-            "value": "24h",
-            "label": "Response time"
-          },
-          {
-            "value": "Free",
-            "label": "Initial consultation"
-          }
-        ]
       },
       "overview": {
         "title": "AI that solves real problems",
@@ -768,35 +595,6 @@
         "title": "AI technologies",
         "description": "Tools we use to implement AI solutions"
       },
-      "packages": {
-        "title": "AI Consulting Plans",
-        "poc": {
-          "name": "Assessment & POC",
-          "description": "Complete evaluation + proof of concept to validate an AI opportunity.",
-          "features": [
-            "AI opportunity assessment",
-            "Data quality evaluation",
-            "1 proof of concept implemented",
-            "Report with estimated ROI",
-            "Next steps recommendations",
-            "Executive presentation"
-          ]
-        },
-        "implementation": {
-          "name": "Implementation",
-          "description": "Complete development of a production-ready AI solution.",
-          "features": [
-            "Trained and optimized model",
-            "Production inference API",
-            "Integration with your systems",
-            "Performance monitoring",
-            "Results dashboard",
-            "90 days of follow-up",
-            "Automated retraining",
-            "Documentation and training"
-          ]
-        }
-      },
       "faq": {
         "title": "AI FAQs",
         "q1": {
@@ -818,7 +616,7 @@
       },
       "cta": {
         "title": "Discover where AI makes sense in your business",
-        "description": "Schedule a free consultation. We'll analyze your operations and show the AI opportunities with the highest return potential.",
+        "description": "Tell us how your operation works. We'll show where AI helps and where a simple rule is enough.",
         "button": "Schedule an AI consultation",
         "whatsappMessage": "Hi! I'm interested in AI consulting. I'd like to schedule a conversation about applying artificial intelligence to my business."
       }
@@ -833,24 +631,6 @@
       "hero": {
         "title": "Intelligent automation for companies that want to grow",
         "subtitle": "We are Lecabe — a technology company specialized in turning manual processes into automated operations, with or without artificial intelligence."
-      },
-      "stats": {
-        "founded": {
-          "value": "2019",
-          "label": "Founded"
-        },
-        "team": {
-          "value": "8+",
-          "label": "Specialists"
-        },
-        "projects": {
-          "value": "30+",
-          "label": "Automations delivered"
-        },
-        "satisfaction": {
-          "value": "100%",
-          "label": "Satisfaction"
-        }
       },
       "mission": {
         "title": "Our Mission",
@@ -877,7 +657,7 @@
       },
       "story": {
         "title": "Our Story",
-        "content": "Lecabe was born in 2019 from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and, over the years, realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies of all sizes identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
+        "content": "Lecabe was born from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies of all sizes identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
       },
       "values": {
         "title": "Our Values",
@@ -967,7 +747,7 @@
       "founder": {
         "name": "Patrick Bonaretti Grilanda",
         "role": "Founder and Software Engineer",
-        "description": "Software engineer with experience at NTT DATA Brazil, Zé Delivery and BEES (AB InBev) and GAG Electronics Recycling. He founded Lecabe in 2024 to bring that experience to companies without an in-house engineering team.",
+        "description": "Software engineer with experience at NTT DATA Brazil, Zé Delivery and BEES (AB InBev) and GAG Electronics Recycling. Founded Lecabe to bring that experience to companies without an in-house engineering team.",
         "button": "Meet the founder"
       }
     },
@@ -986,28 +766,10 @@
         "contact": "Talk to Patrick",
         "photoAlt": "Patrick Bonaretti Grilanda, founder of Lecabe"
       },
-      "stats": {
-        "experience": {
-          "value": "6+",
-          "label": "years building software"
-        },
-        "founded": {
-          "value": "2024",
-          "label": "the year Lecabe started"
-        },
-        "companies": {
-          "value": "4",
-          "label": "operations that shaped me"
-        },
-        "erp": {
-          "value": "1 ERP",
-          "label": "built from scratch to support"
-        }
-      },
       "story": {
         "title": "A company starts with a person",
         "paragraphs": {
-          "first": "I am a software engineer and I founded Lecabe in 2024, after years working inside real operations: enterprise technology consulting at NTT DATA Brazil, automation work at Zé Delivery and technical documentation at BEES, both part of the AB InBev group, and an electronics recycler where I built the system that runs the whole company.",
+          "first": "I am a software engineer and I founded Lecabe after years working inside real operations: enterprise technology consulting at NTT DATA Brazil, automation work at Zé Delivery and technical documentation at BEES, both part of the AB InBev group, and an electronics recycler where I built the system that runs the whole company.",
           "second": "All of them taught me the same lesson: the bottleneck is rarely the technology. It is the process nobody stopped to design, the data that arrives late, the spreadsheet that became a critical system without anyone deciding it should. That is why every project of mine starts by understanding the business problem — the code comes after.",
           "third": "I hold a Computer Engineering degree from Anhanguera and I am finishing a postgraduate program in Strategic Management and Leadership at FIAP. Today I work with LLMs, RAG architectures, the MCP protocol and multi-agent orchestration, plus corporate workflow automation — always with the same goal: remove bottlenecks and give time back to the people making decisions."
         }
@@ -1229,21 +991,6 @@
             "description": "Profit sharing tied to delivery impact."
           }
         }
-      },
-      "workingHere": {
-        "title": "Team Testimonials",
-        "testimonials": [
-          {
-            "quote": "What I love most about Lecabe is seeing the direct impact of my work. When I automate a process that saves hours for an entire team, the motivation is on another level.",
-            "author": "Senior Developer",
-            "role": "Automation Team"
-          },
-          {
-            "quote": "The autonomy and trust I receive here allow me to do the best work of my career. And the best part: from home, at my own pace.",
-            "author": "AI Consultant",
-            "role": "Artificial Intelligence Team"
-          }
-        ]
       }
     },
     "careers": {
