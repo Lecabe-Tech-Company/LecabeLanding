@@ -20,10 +20,12 @@ export const customerBilling: Guide = {
         { title: 'Avisar', text: 'Quem vai vencer.' },
         { title: 'Separar', text: 'Quem não pagou, para uma pessoa cuidar.' }
       ],
-      link: {
-        label: 'Calcule as horas que a cobrança toma',
-        to: sectionLink(sectionIds.calculator)
-      }
+      links: [
+        {
+          label: 'Calcule as horas que a cobrança toma',
+          to: sectionLink(sectionIds.calculator)
+        }
+      ]
     },
     {
       kind: 'process',
@@ -74,10 +76,12 @@ export const customerBilling: Guide = {
         }
       ],
       closing: 'Se a lista ainda está espalhada, comece por ela.',
-      link: {
-        label: 'Veja como organizar a troca da planilha',
-        to: guides.replaceSpreadsheet.path
-      }
+      links: [
+        {
+          label: 'Veja como organizar a troca da planilha',
+          to: guides.replaceSpreadsheet.path
+        }
+      ]
     },
     {
       kind: 'cards',

@@ -11,12 +11,12 @@ interface SectionFrame {
   title: string
   lead?: string
   closing?: string
-  link?: PageLink
+  links?: PageLink[]
 }
 
-/** Only the lead, the closing and the link. */
 export interface TextSection extends SectionFrame {
   kind: 'text'
+  paragraphs: string[]
 }
 
 export interface ListSection extends SectionFrame {

@@ -65,10 +65,12 @@ export const replaceSpreadsheet: Guide = {
         }
       ],
       closing: 'A que ganhar em duas das três é a primeira.',
-      link: {
-        label: 'Calcule as horas que essa tarefa toma',
-        to: sectionLink(sectionIds.calculator)
-      }
+      links: [
+        {
+          label: 'Calcule as horas que essa tarefa toma',
+          to: sectionLink(sectionIds.calculator)
+        }
+      ]
     },
     {
       kind: 'process',
@@ -94,7 +96,10 @@ export const replaceSpreadsheet: Guide = {
       ],
       closing:
         'Exemplo ilustrativo. Aqui a lista pode continuar sendo a sua planilha, porque o que mudou foi o caminho até ela.',
-      link: { label: 'Outro exemplo: cobrança de clientes', to: guides.customerBilling.path }
+      links: [
+        { label: 'Outro exemplo: cobrança de clientes', to: guides.customerBilling.path },
+        { label: 'Próximo passo: a nota fiscal de entrada', to: guides.purchaseInvoice.path }
+      ]
     },
     {
       kind: 'stages',

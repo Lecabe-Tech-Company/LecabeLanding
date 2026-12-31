@@ -35,8 +35,17 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
           {{ section.closing }}
         </ProcessWalkthrough>
         <template v-else>
+          <template v-if="section.kind === 'text'">
+            <p
+              v-for="paragraph in section.paragraphs"
+              :key="paragraph"
+              class="guide-section__paragraph"
+            >
+              {{ paragraph }}
+            </p>
+          </template>
           <GuideList
-            v-if="section.kind === 'list'"
+            v-else-if="section.kind === 'list'"
             :items="section.items"
           />
           <GuideCards
@@ -56,11 +65,12 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
           </p>
         </template>
         <RouterLink
-          v-if="section.link"
+          v-for="link in section.links"
+          :key="link.to"
           class="more-link"
-          :to="section.link.to"
+          :to="link.to"
         >
-          {{ section.link.label }}
+          {{ link.label }}
         </RouterLink>
       </div>
     </div>
@@ -111,11 +121,29 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
   margin-bottom: 28px;
 }
 
+.guide-section__paragraph {
+  font-size: 20px;
+  max-width: 62ch;
+}
+
+.guide-section__paragraph + .guide-section__paragraph {
+  margin-top: 20px;
+}
+
 .guide-section__closing {
   margin-top: 28px;
   font-size: 20px;
   font-weight: 500;
   max-width: 62ch;
+}
+
+.guide-section .more-link {
+  display: block;
+  width: fit-content;
+}
+
+.guide-section .more-link + .more-link {
+  margin-top: 0;
 }
 
 /* Leaves room for the item that lands on the first step. */
@@ -130,8 +158,13 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
     gap: 14px;
   }
 
-  .guide-section__lead {
+  .guide-section__lead,
+  .guide-section__paragraph {
     font-size: 17px;
+  }
+
+  .guide-section__paragraph + .guide-section__paragraph {
+    margin-top: 12px;
   }
 
   .guide-section--wide .guide-section__lead {

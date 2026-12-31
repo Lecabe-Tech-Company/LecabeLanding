@@ -79,7 +79,8 @@ export const processExamples: ProcessExample[] = [
       { actor: 'rule', icon: 'sort', text: 'Separa as notas que batem das que têm diferença' },
       { actor: 'person', icon: 'decide', text: 'Decide o que fazer com cada diferença' },
       { actor: 'rule', icon: 'system', text: 'Lança a nota no sistema e avisa o financeiro' }
-    ]
+    ],
+    link: { label: 'Nota de entrada passo a passo', to: guides.purchaseInvoice.path }
   },
   {
     id: 'pedido',
