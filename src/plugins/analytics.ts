@@ -21,6 +21,14 @@ export function getAnalyticsConsent(): AnalyticsConsent {
   }
 }
 
+/**
+ * Google's own switch for this property. While it is on, gtag.js sends nothing;
+ * denying consent alone would still send anonymous pings.
+ */
+function setCollectionBlocked(isBlocked: boolean): void {
+  Object.assign(window, { [`ga-disable-${measurementId}`]: isBlocked })
+}
+
 /** Saves user choice, enabling tracking only for explicit acceptance. */
 export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, router: Router): void {
   try {
@@ -29,18 +37,17 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
     // If storage is blocked, acceptance applies only for this session.
   }
 
-  if (choice === 'accepted') {
-    if (initialized) {
-      ;(window as AnalyticsWindow).gtag?.('consent', 'update', { analytics_storage: 'granted' })
-    } else {
-      enableAnalytics(router)
-    }
-  } else if (initialized) {
-    // Prevent further collection. An existing script cannot be unloaded safely;
-    // users should also be directed to browser controls to clear existing cookies.
+  const isAccepted = choice === 'accepted'
+  setCollectionBlocked(!isAccepted)
+
+  if (initialized) {
+    // An existing script cannot be unloaded safely; users should also be directed
+    // to browser controls to clear existing cookies.
     ;(window as AnalyticsWindow).gtag?.('consent', 'update', {
-      analytics_storage: 'denied'
+      analytics_storage: isAccepted ? 'granted' : 'denied'
     })
+  } else if (isAccepted) {
+    enableAnalytics(router)
   }
 }
 
