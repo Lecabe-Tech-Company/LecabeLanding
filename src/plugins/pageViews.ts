@@ -29,37 +29,35 @@ export const rememberEntryPage = (): void => {
   entryPage = currentPage()
 }
 
-/**
- * Reports the page the visit began on, the current one when it is another, and
- * each page opened from then on. The first carries the campaign tags.
- */
-export const reportPageViews = (router: Router, report: (view: PageView) => void): void => {
-  const addressOf = (url: URL): string => {
-    const isKnown = router.resolve(url.pathname).name !== NOT_FOUND_ROUTE
-    return measuredAddress(isKnown ? url : new URL(NOT_FOUND_PATH, url))
+/** Turns pages into what may be reported about them. */
+const pageViewOf = (router: Router, { url, title }: OpenPage): PageView => {
+  const addressOf = (page: URL): string => {
+    const isKnown = router.resolve(page.pathname).name !== NOT_FOUND_ROUTE
+    return measuredAddress(isKnown ? page : new URL(NOT_FOUND_PATH, page))
   }
 
   /** Another page of this site may have been the previous one, when the browser reloads. */
   const referrerAddress = (): string => {
     if (!document.referrer) return ''
-    const url = new URL(document.referrer)
-    return url.origin === window.location.origin ? addressOf(url) : document.referrer
+    const referrer = new URL(document.referrer)
+    return referrer.origin === window.location.origin ? addressOf(referrer) : document.referrer
   }
 
-  const reportPage = ({ url, title }: OpenPage): void =>
-    report({
-      page_location: addressOf(url),
-      page_title: title,
-      page_referrer: referrerAddress()
-    })
+  return { page_location: addressOf(url), page_title: title, page_referrer: referrerAddress() }
+}
 
-  const current = currentPage()
-  const entry = entryPage ?? current
-  reportPage(entry)
-  if (entry.url.pathname !== current.url.pathname) reportPage(current)
+/** The page the visit began on, which carries the campaign tags. */
+export const entryPageView = (router: Router): PageView =>
+  pageViewOf(router, entryPage ?? currentPage())
+
+/** Reports the current page, when it is no longer the entry one, and each page opened from then on. */
+export const reportNextPages = (router: Router, report: (view: PageView) => void): void => {
+  const reportCurrentPage = (): void => report(pageViewOf(router, currentPage()))
+
+  if (entryPage && entryPage.url.pathname !== window.location.pathname) reportCurrentPage()
 
   router.afterEach((to, from, failure) => {
     // Moving to a section of the same page is not a new visit.
-    if (!failure && to.path !== from.path) reportPage(currentPage())
+    if (!failure && to.path !== from.path) reportCurrentPage()
   })
 }

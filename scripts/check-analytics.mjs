@@ -91,11 +91,21 @@ const openSite = async options => {
   }
 }
 
-const reportedPages = () =>
-  readCommands()
-    .filter(([name]) => name === 'set')
-    .map(([, view]) => view.page_location)
 const events = () => readCommands().filter(([name]) => name === 'event')
+
+/**
+ * Pages that Google ends up counting: the one set when its tag starts, which the
+ * tag counts by itself, and the one set before each `page_view` event.
+ */
+const countedPages = () => {
+  const pages = []
+  let address
+  readCommands().forEach(([command, value]) => {
+    if (command === 'set') address = value.page_location
+    if (command === 'js' || (command === 'event' && value === 'page_view')) pages.push(address)
+  })
+  return pages
+}
 
 const cases = {
   'sends nothing before consent': async () => {
@@ -116,28 +126,28 @@ const cases = {
       address: `${SITE}/projetos?utm_source=linkedin&email=ana@exemplo.com&utm_campaign=perfil&q=texto#cases`,
       consent: 'accepted'
     })
-    assert.deepEqual(reportedPages(), [`${SITE}/projetos?utm_source=linkedin&utm_campaign=perfil`])
+    assert.deepEqual(countedPages(), [`${SITE}/projetos?utm_source=linkedin&utm_campaign=perfil`])
   },
   'reports the entry page when consent comes on another one': async () => {
     const site = await openSite({ address: `${SITE}/?utm_source=instagram` })
     site.navigate('/projetos')
     site.accept()
     site.navigate('/servicos')
-    assert.deepEqual(reportedPages(), [
+    assert.deepEqual(countedPages(), [
       `${SITE}/?utm_source=instagram`,
       `${SITE}/projetos`,
       `${SITE}/servicos`
     ])
-    assert.equal(events().length, 3)
+    assert.equal(events().length, 2)
   },
   'does not count a section of the same page as a visit': async () => {
     const site = await openSite({ address: `${SITE}/`, consent: 'accepted' })
     site.navigate('/#duvidas')
-    assert.deepEqual(reportedPages(), [`${SITE}/`])
+    assert.deepEqual(countedPages(), [`${SITE}/`])
   },
   'hides what was typed in an unknown address': async () => {
     await openSite({ address: `${SITE}/ana@exemplo.com`, consent: 'accepted' })
-    assert.deepEqual(reportedPages(), [`${SITE}/404`])
+    assert.deepEqual(countedPages(), [`${SITE}/404`])
   },
   'cleans the previous address when it is from this site': async () => {
     await openSite({
@@ -152,7 +162,7 @@ const cases = {
     const site = await openSite({ address: `${SITE}/`, consent: 'accepted' })
     site.clickOn(contactLink(WHATSAPP_LINK))
     site.clickOn(contactLink('mailto:contato@lecabe.com.br?subject=texto'))
-    assert.deepEqual(events().slice(1), [
+    assert.deepEqual(events(), [
       ['event', 'contact_whatsapp', { contact_place: 'contato' }],
       ['event', 'contact_email', { contact_place: 'contato' }]
     ])
