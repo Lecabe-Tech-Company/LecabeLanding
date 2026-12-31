@@ -16,6 +16,7 @@ A Lecabe apresenta seus serviços em português e oferece informações instituc
 - [Empresa](https://www.lecabe.com.br/empresa): informações institucionais.
 - [Sobre a Lecabe](https://www.lecabe.com.br/empresa/sobre): apresentação da empresa.
 - [Equipe](https://www.lecabe.com.br/empresa/equipe): informações sobre a equipe.
+- [Fundador](https://www.lecabe.com.br/empresa/fundador): quem fundou a Lecabe, experiência e formação.
 - [Cultura](https://www.lecabe.com.br/empresa/cultura): cultura e valores.
 - [Carreiras](https://www.lecabe.com.br/empresa/carreiras): oportunidades e informações de carreira.
 

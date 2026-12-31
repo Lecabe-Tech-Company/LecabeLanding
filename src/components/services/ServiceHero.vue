@@ -25,6 +25,7 @@ const { t } = useI18n()
   <section
     aria-labelledby="service-title"
     class="relative overflow-hidden"
+    data-contact-place="topo"
   >
     <!-- Soft brand glow anchored to the top-right corner, as in the design -->
     <div

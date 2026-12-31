@@ -30,13 +30,6 @@ const navigateTo = (path: string): void => {
 }
 
 /**
- * Navigate to home page
- */
-const goHome = (): void => {
-  router.push('/')
-}
-
-/**
  * Track scroll position for header background
  */
 const trackScroll = (): void => {
@@ -62,6 +55,7 @@ onUnmounted(() => {
 <template>
   <header
     role="banner"
+    data-contact-place="menu"
     class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-10 py-3 transition-all duration-500"
     :class="[
       isScrolled
@@ -71,10 +65,10 @@ onUnmounted(() => {
   >
     <!-- Logo -->
     <div class="flex items-center gap-4 text-gray-900 dark:text-white">
-      <button
+      <RouterLink
+        to="/"
         class="flex items-center gap-2 hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-light-primary rounded-lg"
         :aria-label="t('nav.goHome')"
-        @click="goHome"
       >
         <img
           v-if="themeStore.isDark"
@@ -88,7 +82,7 @@ onUnmounted(() => {
           alt="Lecabe Logo"
           class="h-8 md:h-10 w-auto"
         >
-      </button>
+      </RouterLink>
     </div>
 
     <!-- Desktop Navigation - Minimal -->

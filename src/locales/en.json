@@ -256,6 +256,10 @@
   },
   "servicesPages": {
     "overview": {
+      "meta": {
+        "title": "Automation, system integration, interfaces and AI",
+        "description": "Lecabe services: process automation, system integration in the cloud, interfaces and dashboards, and artificial intelligence for companies."
+      },
       "hero": {
         "title": "Lecabe services",
         "subtitle": "Process automation, system integration, interfaces and artificial intelligence for companies.",
@@ -267,8 +271,8 @@
     },
     "software": {
       "meta": {
-        "title": "Custom Automation",
-        "description": "We build tailored automations to eliminate manual processes and accelerate your operations."
+        "title": "Custom process automation for companies",
+        "description": "Custom automation for the repetitive tasks of your company, from invoicing to reports and approvals, connected to the systems your team already uses."
       },
       "hero": {
         "title": "Eliminate manual processes with custom automation",
@@ -409,8 +413,8 @@
     },
     "cloud": {
       "meta": {
-        "title": "Infrastructure & Integration",
-        "description": "We connect your systems and build cloud infrastructure for your automations to run securely and at scale."
+        "title": "System integration: ERP, CRM and spreadsheets",
+        "description": "We connect ERP, CRM, spreadsheets and other tools so data moves between systems without retyping, and we host the automations in the cloud."
       },
       "hero": {
         "title": "Your systems connected in an infrastructure that scales",
@@ -545,8 +549,8 @@
     },
     "ux": {
       "meta": {
-        "title": "Interfaces & Dashboards",
-        "description": "We create intuitive interfaces and control panels so your team can operate automations with ease."
+        "title": "Dashboards and interfaces for internal systems",
+        "description": "We create dashboards, control panels and operation screens so your team can follow and use the automations every day."
       },
       "hero": {
         "title": "Interfaces your team will actually use",
@@ -687,8 +691,8 @@
     },
     "ai": {
       "meta": {
-        "title": "AI Consulting",
-        "description": "We analyze your operations and implement artificial intelligence where it truly makes a difference."
+        "title": "Artificial intelligence for business processes",
+        "description": "We study your operation and use artificial intelligence only where it helps. Where a simple rule is enough, we suggest automation without AI."
       },
       "hero": {
         "title": "Artificial intelligence applied to your business",
@@ -822,6 +826,10 @@
   },
   "companyPages": {
     "overview": {
+      "meta": {
+        "title": "The company: process automation with or without AI",
+        "description": "Lecabe is a technology company from Aguaí, Brazil, that turns manual processes into automations, with or without artificial intelligence."
+      },
       "hero": {
         "title": "Intelligent automation for companies that want to grow",
         "subtitle": "We are Lecabe — a technology company specialized in turning manual processes into automated operations, with or without artificial intelligence."
@@ -859,6 +867,10 @@
       }
     },
     "about": {
+      "meta": {
+        "title": "About the company: values and way of working",
+        "description": "How Lecabe works: understand the operation before proposing, validate each step with the client and choose the simplest solution that solves the problem."
+      },
       "hero": {
         "title": "About Lecabe",
         "subtitle": "From software developers to automation specialists: our journey is guided by results."
@@ -919,6 +931,10 @@
       }
     },
     "team": {
+      "meta": {
+        "title": "Team and founder",
+        "description": "Meet the person leading Lecabe: Patrick Bonaretti Grilanda, founder and software engineer."
+      },
       "hero": {
         "title": "Our Team",
         "subtitle": "Developers, analysts and consultants dedicated to solving your automation challenges."
@@ -957,7 +973,7 @@
     },
     "founder": {
       "meta": {
-        "title": "The founder of Lecabe — Patrick Bonaretti Grilanda",
+        "title": "Patrick Bonaretti Grilanda, founder and software engineer",
         "description": "Meet Patrick Bonaretti Grilanda, founder and software engineer at Lecabe, with experience at NTT DATA Brazil, Zé Delivery (AB InBev), BEES (AB InBev) and GAG Electronics Recycling."
       },
       "hero": {
@@ -1144,6 +1160,10 @@
       }
     },
     "culture": {
+      "meta": {
+        "title": "Work culture",
+        "description": "What guides the work at Lecabe: autonomy with responsibility, continuous learning, transparency and focus on solving real problems."
+      },
       "hero": {
         "title": "Our Culture",
         "subtitle": "An environment where solving real problems is the main motivation."
@@ -1227,6 +1247,10 @@
       }
     },
     "careers": {
+      "meta": {
+        "title": "Careers and open applications",
+        "description": "See how the Lecabe selection process works and send your resume for future opportunities in automation and software development."
+      },
       "hero": {
         "title": "Careers at Lecabe",
         "subtitle": "Join a team that's transforming how companies operate."
@@ -1303,11 +1327,32 @@
     }
   },
   "privacy": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Which data the Lecabe website collects, what it is for, how Google Analytics consent works and how to exercise your rights under Brazilian law."
+    },
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: March 2026"
+    "lastUpdated": "Last updated: November 2026"
   },
   "terms": {
+    "meta": {
+      "title": "Terms of Service",
+      "description": "Conditions of Lecabe services: code ownership, payments, confidentiality, warranties, termination and governing law."
+    },
     "title": "Terms of Service",
     "lastUpdated": "Last updated: March 2026"
+  },
+  "common": {
+    "backToHome": "Back to home"
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page not found",
+      "description": "This address does not exist on the Lecabe website."
+    },
+    "title": "Page not found",
+    "description": "This address does not exist or has moved. Go back to the home page or see the services.",
+    "home": "Go to the home page",
+    "services": "See the services"
   }
 }

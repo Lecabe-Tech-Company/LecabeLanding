@@ -256,6 +256,10 @@
   },
   "servicesPages": {
     "overview": {
+      "meta": {
+        "title": "Automação, integração de sistemas, interfaces e IA",
+        "description": "Conheça os serviços da Lecabe: automação de processos, integração de sistemas na nuvem, interfaces e dashboards, e inteligência artificial para empresas."
+      },
       "hero": {
         "title": "Serviços da Lecabe",
         "subtitle": "Automação de processos, integração de sistemas, interfaces e inteligência artificial para empresas.",
@@ -267,8 +271,8 @@
     },
     "software": {
       "meta": {
-        "title": "Automação Personalizada",
-        "description": "Desenvolvemos automações sob medida para eliminar processos manuais e acelerar sua operação."
+        "title": "Automação de processos sob medida para empresas",
+        "description": "Automação sob medida para tarefas repetidas da empresa, de faturamento a relatórios e aprovações, ligada aos sistemas que a sua equipe já usa."
       },
       "hero": {
         "title": "Elimine processos manuais com automação sob medida",
@@ -409,8 +413,8 @@
     },
     "cloud": {
       "meta": {
-        "title": "Infraestrutura & Integração",
-        "description": "Conectamos seus sistemas e construímos a infraestrutura cloud para suas automações rodarem com segurança e escala."
+        "title": "Integração de sistemas: ERP, CRM e planilhas",
+        "description": "Ligamos ERP, CRM, planilhas e outras ferramentas para os dados passarem de um sistema ao outro sem digitação, e hospedamos as automações na nuvem."
       },
       "hero": {
         "title": "Seus sistemas conectados em uma infraestrutura que escala",
@@ -545,8 +549,8 @@
     },
     "ux": {
       "meta": {
-        "title": "Interfaces & Dashboards",
-        "description": "Criamos interfaces intuitivas e painéis de controle para que sua equipe opere automações com facilidade."
+        "title": "Dashboards e interfaces para sistemas internos",
+        "description": "Criamos dashboards, painéis de controle e telas de operação para a sua equipe acompanhar e usar as automações no dia a dia."
       },
       "hero": {
         "title": "Interfaces que sua equipe realmente vai usar",
@@ -687,8 +691,8 @@
     },
     "ai": {
       "meta": {
-        "title": "Consultoria em IA",
-        "description": "Analisamos sua operação e implementamos inteligência artificial onde ela realmente faz diferença."
+        "title": "Inteligência artificial para processos da empresa",
+        "description": "Analisamos a sua operação e usamos inteligência artificial só onde ela ajuda. Onde uma regra simples resolve, indicamos automação sem IA."
       },
       "hero": {
         "title": "Inteligência artificial aplicada ao seu negócio",
@@ -822,6 +826,10 @@
   },
   "companyPages": {
     "overview": {
+      "meta": {
+        "title": "A empresa: automação de processos com ou sem IA",
+        "description": "A Lecabe é uma empresa de tecnologia de Aguaí, SP, que transforma processos manuais em automações, com ou sem inteligência artificial."
+      },
       "hero": {
         "title": "Automação inteligente para empresas que querem crescer",
         "subtitle": "Somos a Lecabe — uma empresa de tecnologia especializada em transformar processos manuais em operações automatizadas, com ou sem inteligência artificial."
@@ -859,6 +867,10 @@
       }
     },
     "about": {
+      "meta": {
+        "title": "Sobre a empresa: valores e forma de trabalhar",
+        "description": "Como a Lecabe trabalha: entender a operação antes de propor, validar cada etapa com o cliente e escolher a solução mais simples que resolve o problema."
+      },
       "hero": {
         "title": "Sobre a Lecabe",
         "subtitle": "De desenvolvedores de software a especialistas em automação: nossa jornada é guiada por resultados."
@@ -919,6 +931,10 @@
       }
     },
     "team": {
+      "meta": {
+        "title": "Equipe e fundador",
+        "description": "Conheça quem está à frente da Lecabe: Patrick Bonaretti Grilanda, fundador e engenheiro de software."
+      },
       "hero": {
         "title": "Nossa Equipe",
         "subtitle": "Desenvolvedores, analistas e consultores dedicados a resolver seus desafios de automação."
@@ -957,7 +973,7 @@
     },
     "founder": {
       "meta": {
-        "title": "O fundador da Lecabe — Patrick Bonaretti Grilanda",
+        "title": "Patrick Bonaretti Grilanda, fundador e engenheiro de software",
         "description": "Conheça Patrick Bonaretti Grilanda, fundador e engenheiro de software da Lecabe, com passagens por NTT DATA Brasil, Zé Delivery (AB InBev), BEES (AB InBev) e GAG Reciclagem de Eletrônicos."
       },
       "hero": {
@@ -1144,6 +1160,10 @@
       }
     },
     "culture": {
+      "meta": {
+        "title": "Cultura de trabalho",
+        "description": "O que guia o trabalho na Lecabe: autonomia com responsabilidade, aprendizado contínuo, transparência e foco em resolver problemas reais."
+      },
       "hero": {
         "title": "Nossa Cultura",
         "subtitle": "Um ambiente onde resolver problemas reais é a principal motivação."
@@ -1227,6 +1247,10 @@
       }
     },
     "careers": {
+      "meta": {
+        "title": "Carreiras e candidatura espontânea",
+        "description": "Veja como funciona o processo seletivo da Lecabe e envie o seu currículo para futuras oportunidades em automação e desenvolvimento de software."
+      },
       "hero": {
         "title": "Carreiras na Lecabe",
         "subtitle": "Junte-se a um time que transforma a forma como empresas operam."
@@ -1303,11 +1327,32 @@
     }
   },
   "privacy": {
+    "meta": {
+      "title": "Política de Privacidade",
+      "description": "Quais dados o site da Lecabe coleta, para que servem, como funciona o consentimento do Google Analytics e como exercer os seus direitos pela LGPD."
+    },
     "title": "Política de Privacidade",
-    "lastUpdated": "Última atualização: Março 2026"
+    "lastUpdated": "Última atualização: novembro de 2026"
   },
   "terms": {
+    "meta": {
+      "title": "Termos de Serviço",
+      "description": "Condições dos serviços da Lecabe: propriedade do código, pagamentos, confidencialidade, garantias, rescisão e lei aplicável."
+    },
     "title": "Termos de Serviço",
-    "lastUpdated": "Última atualização: Março 2026"
+    "lastUpdated": "Última atualização: março de 2026"
+  },
+  "common": {
+    "backToHome": "Voltar ao início"
+  },
+  "notFound": {
+    "meta": {
+      "title": "Página não encontrada",
+      "description": "Este endereço não existe no site da Lecabe."
+    },
+    "title": "Página não encontrada",
+    "description": "Este endereço não existe ou mudou de lugar. Volte ao início ou veja os serviços.",
+    "home": "Ir para o início",
+    "services": "Ver os serviços"
   }
 }

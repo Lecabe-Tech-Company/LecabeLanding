@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import TechBackground from '@/components/TechBackground.vue'
 
 const { t } = useI18n()
-const router = useRouter()
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
@@ -32,10 +30,6 @@ const stats = computed(() => [
     label: t('companyPages.overview.stats.satisfaction.label')
   }
 ])
-
-const navigateTo = (path: string) => {
-  router.push(path)
-}
 </script>
 
 <template>
@@ -144,9 +138,9 @@ const navigateTo = (path: string) => {
     <section class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-brand-medium-dark-primary/30">
       <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <button
-            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left"
-            @click="navigateTo('/empresa/sobre')"
+          <RouterLink
+            to="/empresa/sobre"
+            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left flex flex-col justify-center"
           >
             <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
               <svg
@@ -166,11 +160,11 @@ const navigateTo = (path: string) => {
             <p class="text-sm text-gray-600 dark:text-gray-400">
               {{ t('megamenu.company.items.about.description') }}
             </p>
-          </button>
+          </RouterLink>
 
-          <button
-            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left"
-            @click="navigateTo('/empresa/equipe')"
+          <RouterLink
+            to="/empresa/equipe"
+            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left flex flex-col justify-center"
           >
             <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
               <svg
@@ -190,11 +184,11 @@ const navigateTo = (path: string) => {
             <p class="text-sm text-gray-600 dark:text-gray-400">
               {{ t('megamenu.company.items.team.description') }}
             </p>
-          </button>
+          </RouterLink>
 
-          <button
-            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left"
-            @click="navigateTo('/empresa/cultura')"
+          <RouterLink
+            to="/empresa/cultura"
+            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left flex flex-col justify-center"
           >
             <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
               <svg
@@ -214,11 +208,11 @@ const navigateTo = (path: string) => {
             <p class="text-sm text-gray-600 dark:text-gray-400">
               {{ t('megamenu.company.items.culture.description') }}
             </p>
-          </button>
+          </RouterLink>
 
-          <button
-            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left"
-            @click="navigateTo('/empresa/carreiras')"
+          <RouterLink
+            to="/empresa/carreiras"
+            class="bg-white dark:bg-brand-medium-dark-primary p-6 rounded-xl hover:shadow-lg transition-all group text-left flex flex-col justify-center"
           >
             <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
               <svg
@@ -238,7 +232,7 @@ const navigateTo = (path: string) => {
             <p class="text-sm text-gray-600 dark:text-gray-400">
               {{ t('megamenu.company.items.careers.description') }}
             </p>
-          </button>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -259,12 +253,12 @@ const navigateTo = (path: string) => {
         <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
           {{ t('companyPages.overview.cta.description') }}
         </p>
-        <button
+        <RouterLink
+          to="/empresa/carreiras"
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
-          @click="navigateTo('/empresa/carreiras')"
         >
           {{ t('companyPages.overview.cta.button') }}
-        </button>
+        </RouterLink>
       </div>
     </section>
   </div>

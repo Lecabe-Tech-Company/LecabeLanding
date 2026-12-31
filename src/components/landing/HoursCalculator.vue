@@ -19,6 +19,7 @@ const { shownHours, filledHours } = useAnimatedHours(hours, { result, hasOwnNumb
 <template>
   <section
     :id="sectionIds.calculator"
+    data-contact-place="calculadora"
     class="calculator"
   >
     <div class="wrap">

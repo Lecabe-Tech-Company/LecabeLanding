@@ -1,20 +1,14 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import TechBackground from '@/components/TechBackground.vue'
 
 const { t } = useI18n()
-const router = useRouter()
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
 const foundersSection = useScrollAnimation()
 const ctaSection = useScrollAnimation()
-
-const navigateTo = (path: string) => {
-  router.push(path)
-}
 </script>
 
 <template>
@@ -92,9 +86,9 @@ const navigateTo = (path: string) => {
                 <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
                   {{ t('companyPages.team.founder.description') }}
                 </p>
-                <button
+                <RouterLink
+                  to="/empresa/fundador"
                   class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-[1.02] transition-all"
-                  @click="navigateTo('/empresa/fundador')"
                 >
                   {{ t('companyPages.team.founder.button') }}
                   <svg
@@ -106,7 +100,7 @@ const navigateTo = (path: string) => {
                   >
                     <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z" />
                   </svg>
-                </button>
+                </RouterLink>
               </div>
             </div>
           </div>
@@ -199,12 +193,12 @@ const navigateTo = (path: string) => {
         <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
           {{ t('companyPages.team.joinTeam.description') }}
         </p>
-        <button
+        <RouterLink
+          to="/empresa/carreiras"
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
-          @click="navigateTo('/empresa/carreiras')"
         >
           {{ t('companyPages.team.joinTeam.button') }}
-        </button>
+        </RouterLink>
       </div>
     </section>
   </div>

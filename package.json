@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && npm run build:client && npm run build:server && npm run build:pages",
+    "build": "vue-tsc && npm run build:client && npm run build:server && npm run build:pages && npm run test:pages",
     "build:client": "vite build --manifest --ssrManifest",
     "build:server": "vite build --ssr src/entry-server.ts --outDir dist-ssr",
     "build:pages": "node scripts/prerender.mjs",
@@ -13,7 +13,8 @@
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
     "format": "prettier --write src/",
     "test": "echo 'No tests yet' && exit 0",
-    "test:discovery": "node scripts/check-agent-discovery.mjs"
+    "test:discovery": "node scripts/check-agent-discovery.mjs",
+    "test:pages": "node scripts/check-static-pages.mjs"
   },
   "description": "Lecabe Landing Page - Vue 3 + TypeScript + Tailwind CSS",
   "dependencies": {

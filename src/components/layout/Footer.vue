@@ -8,7 +8,10 @@ const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="bg-white dark:bg-brand-dark border-t border-gray-200 dark:border-brand-medium-dark-primary transition-colors duration-300">
+  <footer
+    data-contact-place="rodape"
+    class="bg-white dark:bg-brand-dark border-t border-gray-200 dark:border-brand-medium-dark-primary transition-colors duration-300"
+  >
     <div class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
         <!-- Column 1: Logo and Contact Info -->

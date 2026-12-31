@@ -1,7 +1,7 @@
 import type { Router } from 'vue-router'
 
 type AnalyticsWindow = Window & {
-  dataLayer?: unknown[][]
+  dataLayer?: IArguments[]
   gtag?: (...args: unknown[]) => void
 }
 
@@ -44,6 +44,12 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
   }
 }
 
+/** Records something the visitor did. Does nothing without consent. */
+export function trackEvent(name: string, parameters: Record<string, string>): void {
+  if (getAnalyticsConsent() !== 'accepted') return
+  ;(window as AnalyticsWindow).gtag?.('event', name, parameters)
+}
+
 /** Initializes GA4 only once after consent; tracks SPA route changes. */
 export function enableAnalytics(router: Router): void {
   if (initialized || getAnalyticsConsent() !== 'accepted' || !/^G-[A-Z0-9]+$/i.test(measurementId)) return
@@ -51,8 +57,10 @@ export function enableAnalytics(router: Router): void {
   initialized = true
   const analyticsWindow = window as AnalyticsWindow
   analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? []
-  analyticsWindow.gtag = (...args: unknown[]) => {
-    analyticsWindow.dataLayer?.push(args)
+  analyticsWindow.gtag = function () {
+    // Google's script only runs commands stored as an `arguments` object and ignores plain arrays.
+    // eslint-disable-next-line prefer-rest-params
+    analyticsWindow.dataLayer?.push(arguments)
   }
 
   analyticsWindow.gtag('consent', 'default', { analytics_storage: 'granted' })
@@ -64,17 +72,16 @@ export function enableAnalytics(router: Router): void {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
   document.head.appendChild(script)
 
-  const trackPageView = (path: string): void => {
-    if (getAnalyticsConsent() !== 'accepted') return
-    analyticsWindow.gtag?.('event', 'page_view', {
+  const trackPageView = (path: string): void =>
+    trackEvent('page_view', {
       page_location: window.location.origin + path,
       page_path: path,
       page_title: document.title
     })
-  }
 
-  router.afterEach((to, _from, failure) => {
-    if (!failure) trackPageView(to.fullPath)
+  router.afterEach((to, from, failure) => {
+    // Moving to a section of the same page is not a new visit.
+    if (!failure && to.path !== from.path) trackPageView(to.fullPath)
   })
 
   if (router.currentRoute.value.name) {

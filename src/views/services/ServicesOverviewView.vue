@@ -1,23 +1,17 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import { useServices } from '@/composables/useServices'
 import TechBackground from '@/components/TechBackground.vue'
 
 const { t } = useI18n()
-const router = useRouter()
 const { services } = useServices()
 
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
 const servicesSection = useScrollAnimation()
 const ctaSection = useScrollAnimation()
-
-const navigateToService = (route: string) => {
-  router.push(route)
-}
 </script>
 
 <template>
@@ -38,12 +32,12 @@ const navigateToService = (route: string) => {
         <p class="text-lg md:text-xl mb-8 text-white/90 max-w-3xl mx-auto">
           {{ t('servicesPages.overview.hero.subtitle') }}
         </p>
-        <button
+        <RouterLink
+          :to="sectionLink(sectionIds.contact)"
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-brand-primary rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-xl"
-          @click="router.push(sectionLink(sectionIds.contact))"
         >
           {{ t('servicesPages.overview.hero.cta') }}
-        </button>
+        </RouterLink>
       </div>
     </section>
 
@@ -64,11 +58,11 @@ const navigateToService = (route: string) => {
         </div>
 
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
-          <div
+          <RouterLink
             v-for="service in services"
             :key="service.id"
-            class="group relative bg-white/90 dark:bg-[#1e202d]/90 backdrop-blur-sm rounded-2xl p-8 border border-gray-200 dark:border-brand-primary/20 hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden"
-            @click="navigateToService(service.route)"
+            :to="service.route"
+            class="group relative block bg-white/90 dark:bg-[#1e202d]/90 backdrop-blur-sm rounded-2xl p-8 border border-gray-200 dark:border-brand-primary/20 hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden"
           >
             <!-- Gradient Background on Hover -->
             <div
@@ -145,7 +139,7 @@ const navigateToService = (route: string) => {
                 </svg>
               </div>
             </div>
-          </div>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -163,12 +157,12 @@ const navigateToService = (route: string) => {
         <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
           Entre em contato e vamos encontrar a melhor solução para seu negócio
         </p>
-        <button
+        <RouterLink
+          :to="sectionLink(sectionIds.contact)"
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-primary dark:bg-brand-light-primary text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-lg"
-          @click="router.push(sectionLink(sectionIds.contact))"
         >
           {{ t('nav.contact') }}
-        </button>
+        </RouterLink>
       </div>
     </section>
   </div>

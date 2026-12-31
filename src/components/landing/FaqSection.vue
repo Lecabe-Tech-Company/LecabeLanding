@@ -23,6 +23,7 @@ const closeOthers = (event: Event): void => {
   <section
     :id="sectionIds.faq"
     class="faq"
+    data-contact-place="duvidas"
   >
     <div class="wrap two-columns">
       <div class="faq__aside">

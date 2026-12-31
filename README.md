@@ -82,7 +82,7 @@ npm run lint
 │       ├── fonts/      # Fontes Axiforma
 │       ├── logos/      # Logos da Lecabe
 │       └── images/     # Imagens (puzzle piece SVG)
-├── scripts/            # Páginas estáticas e verificação dos arquivos para buscadores
+├── scripts/            # Páginas estáticas, sitemap e verificações
 ├── src/
 │   ├── animations/     # Animações da página inicial (GSAP)
 │   ├── assets/         # CSS e recursos

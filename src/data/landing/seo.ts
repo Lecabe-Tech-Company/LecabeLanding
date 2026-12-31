@@ -1,27 +1,6 @@
-import type { PageHead } from '@/utils/pageHead'
-import { SITE_URL } from '@/utils/pageHead'
-import { contact } from './contact'
+import { breadcrumbList, organization, ORGANIZATION_ID, service } from '@/data/seo/structuredData'
+import { pageUrl, SITE_NAME, type PageHead } from '@/utils/pageHead'
 import { landingFaq } from './faq'
-
-const ORGANIZATION_ID = `${SITE_URL}/#org`
-
-const organization = {
-  '@type': 'Organization',
-  '@id': ORGANIZATION_ID,
-  name: 'Lecabe Tech',
-  url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/assets/logos/simbolo-gradient.png`,
-  email: contact.email,
-  telephone: '+55-11-99413-2821',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Aguaí',
-    addressRegion: 'SP',
-    addressCountry: 'BR'
-  },
-  areaServed: 'BR',
-  sameAs: [contact.companyLinkedin, contact.companyInstagram]
-}
 
 export const homeHead: PageHead = {
   path: '/',
@@ -32,18 +11,12 @@ export const homeHead: PageHead = {
     organization,
     {
       '@type': 'WebSite',
-      url: `${SITE_URL}/`,
-      name: 'Lecabe',
+      url: pageUrl('/'),
+      name: SITE_NAME,
       inLanguage: 'pt-BR',
       publisher: { '@id': ORGANIZATION_ID }
     },
-    {
-      '@type': 'Service',
-      name: 'Automação de processos administrativos',
-      serviceType: 'Automação de processos administrativos',
-      areaServed: 'BR',
-      provider: { '@id': ORGANIZATION_ID }
-    },
+    service({ name: 'Automação de processos administrativos' }),
     {
       // Mirrors the questions rendered on the page, as search engines require.
       '@type': 'FAQPage',
@@ -63,12 +36,9 @@ export const projectsHead: PageHead = {
     'Projetos de Patrick Grilanda, fundador da Lecabe, em empresas como AB InBev, Instituto Sonho Grande e GAG Reciclagem de Eletrônicos.',
   structuredData: [
     organization,
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Projetos', item: `${SITE_URL}/projetos` }
-      ]
-    }
+    breadcrumbList([
+      { name: 'Início', path: '/' },
+      { name: 'Projetos', path: '/projetos' }
+    ])
   ]
 }

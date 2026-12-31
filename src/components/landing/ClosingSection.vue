@@ -8,6 +8,7 @@ import WhatsappCta from './WhatsappCta.vue'
   <section
     :id="sectionIds.contact"
     class="closing"
+    data-contact-place="contato"
   >
     <div class="wrap">
       <h2>Qual processo mais cansa a sua equipe?</h2>

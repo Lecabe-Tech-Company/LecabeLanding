@@ -15,6 +15,7 @@ const { t } = useI18n()
   <aside
     v-reveal="100"
     :aria-label="t('serviceUi.contactCardLabel')"
+    data-contact-place="contato"
     class="relative flex flex-col gap-4 overflow-hidden rounded-[20px] bg-brand-dark p-[30px] text-brand-light lg:sticky lg:top-32"
   >
     <div

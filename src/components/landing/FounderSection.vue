@@ -4,7 +4,10 @@ import WhatsappCta from './WhatsappCta.vue'
 </script>
 
 <template>
-  <section class="founder">
+  <section
+    class="founder"
+    data-contact-place="fundador"
+  >
     <div class="wrap two-columns">
       <h2>Quem fundou a Lecabe</h2>
       <div class="founder__bio">

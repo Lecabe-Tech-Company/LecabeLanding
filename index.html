@@ -14,18 +14,18 @@
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Lecabe AI content guide">
     <link rel="ard" type="application/json" href="/.well-known/ard.json">
 
-    <!-- Lets the styles know that interactive controls will work -->
-    <script>document.documentElement.classList.add('js')</script>
+    <!-- Before the first paint: tells the styles that scripts work and applies the theme with the rule of stores/theme.ts -->
+    <script>
+      document.documentElement.classList.add('js')
+      try {
+        const theme = localStorage.getItem('theme')
+        const isDark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', isDark)
+      } catch { /* storage blocked: the page starts in the light theme */ }
+    </script>
 
-    <!-- page-head:start (the build replaces this block in the pages it renders) -->
-    <title>Lecabe - Criando Produtos Exclusivos para Sua Empresa</title>
-    <meta name="description" content="Empresa de software especializada em criar produtos exclusivos e personalizados para sua empresa. Desenvolvimento customizado, Soluções em nuvem, IA e muito mais.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Lecabe - Criando Produtos Exclusivos para Sua Empresa">
-    <meta property="og:description" content="Empresa de software especializada em criar produtos exclusivos e personalizados para sua empresa.">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="/assets/fonts/Axiforma-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/Axiforma-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- page-head:start (the build writes title, description and fonts of each page here) -->
+    <title>Lecabe</title>
     <!-- page-head:end -->
   </head>
   <body>
