@@ -82,9 +82,12 @@ npm run lint
 │       ├── fonts/      # Fontes Axiforma
 │       ├── logos/      # Logos da Lecabe
 │       └── images/     # Imagens (puzzle piece SVG)
+├── scripts/            # Páginas estáticas e verificação dos arquivos para buscadores
 ├── src/
+│   ├── animations/     # Animações da página inicial (GSAP)
 │   ├── assets/         # CSS e recursos
 │   │   ├── fonts.css   # Definições de fontes
+│   │   ├── landing/    # Estilos comuns da página inicial
 │   │   └── main.css    # CSS principal com Tailwind
 │   ├── components/     # Componentes reutilizáveis
 │   │   ├── layout/     # Header, Footer
@@ -96,6 +99,8 @@ npm run lint
 │   ├── composables/    # Composition functions
 │   │   ├── useAnimations.ts
 │   │   └── useScrollAnimation.ts
+│   ├── data/           # Conteúdo da página inicial
+│   ├── layouts/        # Molduras das páginas
 │   ├── locales/        # Arquivos de tradução
 │   │   ├── pt.json
 │   │   ├── en.json
@@ -150,13 +155,13 @@ dark: #1e1e2f             /* Escuro */
 - **Footer**: Links sociais, políticas e copyright
 - **FloatingContactButton**: Botão flutuante com opções de contato (WhatsApp, Email, Phone)
 
-### Seções da Home
-- **Hero**: Banner principal com gradient text e CTA
-- **About**: Apresentação da empresa
-- **Services**: 8 cards de serviços com efeito hover gradient
-- **Technologies**: Grade de tecnologias
-- **Timeline**: Processo de desenvolvimento em 5 etapas
-- **Contact**: Formulário de contato completo
+### Página inicial e projetos
+- **Layout**: `src/layouts/LandingLayout.vue`, usado por `/` e `/projetos`; as outras páginas usam `DefaultLayout.vue`
+- **Componentes**: `src/components/landing/`, um por seção
+- **Textos e números**: `src/data/landing/`, separados dos componentes
+- **Animações**: `src/animations/landing/` (GSAP), ligadas aos componentes por `src/composables/landing/`; com "reduzir movimento" a página aparece pronta
+- **HTML pronto**: `npm run build` grava `/` e `/projetos` já com o conteúdo (`scripts/prerender.mjs`); os outros endereços usam `dist/app.html`
+- **Título e descrição**: `src/data/landing/seo.ts`
 
 ### Funcionalidades
 - **ServiceCard**: Card com máscara de puzzle piece e border gradient no hover

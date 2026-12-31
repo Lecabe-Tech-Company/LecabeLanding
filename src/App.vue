@@ -1,39 +1,34 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { RouterView } from 'vue-router'
-import { useThemeStore } from './stores/theme'
+import { onMounted, watch } from 'vue'
+import { useMounted } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
-import Header from './components/layout/Header.vue'
-import Footer from './components/layout/Footer.vue'
+import { RouterView, useRoute } from 'vue-router'
 import AnalyticsConsent from './components/AnalyticsConsent.vue'
+import { useThemeStore } from './stores/theme'
 
 const themeStore = useThemeStore()
-const { t, locale } = useI18n()
+const route = useRoute()
+const { locale } = useI18n()
+const isMounted = useMounted()
 
 onMounted(() => {
   themeStore.initTheme()
+  locale.value = localStorage.getItem('locale') || 'pt'
 
-  const savedLocale = localStorage.getItem('locale') || 'pt'
-  document.documentElement.lang = savedLocale
-  locale.value = savedLocale
+  watch(
+    () => route.meta.lang ?? locale.value,
+    language => {
+      document.documentElement.lang = language
+    },
+    { immediate: true }
+  )
 })
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col transition-colors duration-300">
-    <a href="#main-content" class="skip-to-main">
-      {{ t('accessibility.skipToContent') }}
-    </a>
-
-    <Header />
-    <main id="main-content" class="flex-grow" role="main" tabindex="-1">
-      <RouterView />
-    </main>
-    <Footer />
-    <AnalyticsConsent />
-  </div>
+  <RouterView />
+  <AnalyticsConsent
+    v-if="isMounted"
+    :hide-reopen-button="route.meta.isLanding"
+  />
 </template>
-
-<style scoped>
-/* Component-specific styles if needed */
-</style>

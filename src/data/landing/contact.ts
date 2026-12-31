@@ -1,0 +1,21 @@
+import { useWhatsapp } from '@/composables/useWhatsapp'
+
+const { whatsappLink, whatsappNumber } = useWhatsapp()
+
+export const contact = {
+  email: 'contato@lecabe.com.br',
+  phoneLabel: '+55 11 99413-2821',
+  whatsappUrl: `https://wa.me/${whatsappNumber}`,
+  founderLinkedin: 'https://www.linkedin.com/in/patrick-bonaretti-grilanda',
+  companyLinkedin: 'https://www.linkedin.com/company/lecabe/',
+  companyInstagram: 'https://www.instagram.com/_lecabe/'
+} as const
+
+/** WhatsApp conversations the landing opens, each with its first message already written. */
+export const whatsappLinks = {
+  general: whatsappLink('Olá! Quero conversar sobre um processo da minha empresa.'),
+  otherProcess: whatsappLink(
+    'Olá! Quero conversar sobre um processo que não está nos exemplos do site.'
+  ),
+  question: whatsappLink('Olá! Tenho uma dúvida sobre automação de processos.')
+} as const

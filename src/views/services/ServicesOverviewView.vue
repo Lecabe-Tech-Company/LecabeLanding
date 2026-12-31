@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import { useServices } from '@/composables/useServices'
 import TechBackground from '@/components/TechBackground.vue'
@@ -39,7 +40,7 @@ const navigateToService = (route: string) => {
         </p>
         <button
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-brand-primary rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-xl"
-          @click="router.push({ path: '/', hash: '#contact' })"
+          @click="router.push(sectionLink(sectionIds.contact))"
         >
           {{ t('servicesPages.overview.hero.cta') }}
         </button>
@@ -164,7 +165,7 @@ const navigateToService = (route: string) => {
         </p>
         <button
           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-primary dark:bg-brand-light-primary text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-lg"
-          @click="router.push({ path: '/', hash: '#contact' })"
+          @click="router.push(sectionLink(sectionIds.contact))"
         >
           {{ t('nav.contact') }}
         </button>

@@ -2,9 +2,11 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { sectionIds, sectionLink } from '@/data/landing/navigation'
 
 const { t } = useI18n()
 const router = useRouter()
+const contactLink = sectionLink(sectionIds.contact)
 
 const emit = defineEmits<{
   closeMenu: []
@@ -106,19 +108,7 @@ const navigateTo = (href: string) => {
   activeMenu.value = null
   emit('closeMenu')
 
-  if (href.startsWith('#')) {
-    const currentPath = router.currentRoute.value.path
-    if (currentPath !== '/') {
-      router.push({ path: '/', hash: href })
-    } else {
-      const element = document.getElementById(href.substring(1))
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-  } else {
-    router.push(href)
-  }
+  router.push(href)
 }
 </script>
 
@@ -519,7 +509,7 @@ const navigateTo = (href: string) => {
             <div class="pt-4 border-t border-gray-200 dark:border-brand-medium-dark-primary/50">
               <button
                 class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-purple-500 text-white rounded-xl font-semibold text-sm hover:bg-purple-600 transition-all hover:scale-[1.02]"
-                @click="navigateTo('#contact')"
+                @click="navigateTo(contactLink)"
               >
                 <span>{{ t('megamenu.company.cta') }}</span>
                 <svg
@@ -541,7 +531,7 @@ const navigateTo = (href: string) => {
     <!-- Contact CTA Button -->
     <button
       class="ml-4 px-5 py-2 bg-brand-primary dark:bg-brand-light-primary text-white dark:text-brand-dark rounded-lg font-medium text-sm hover:bg-brand-dark-primary dark:hover:bg-brand-medium-primary transition-colors"
-      @click="navigateTo('#contact')"
+      @click="navigateTo(contactLink)"
     >
       {{ t('nav.contact') }}
     </button>

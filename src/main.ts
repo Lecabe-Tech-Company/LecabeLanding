@@ -1,18 +1,19 @@
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import App from './App.vue'
-import router from './router'
-import i18n from './plugins/i18n'
-import { vReveal } from './directives/reveal'
 import './assets/main.css'
+import { createWebHistory } from 'vue-router'
+import { createSiteApp } from './app'
 
-const app = createApp(App)
+const container = document.querySelector<HTMLElement>('#app')!
+/** Address whose HTML the build already wrote inside the container, if any. */
+const prerenderedPath = container.dataset.page
+const { app, router } = createSiteApp({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  isPrerendered: prerenderedPath !== undefined
+})
 
-const pinia = createPinia()
+// The page chunk must be ready before Vue takes over the HTML that is already there.
+void router.isReady().then(() => {
+  const isOtherPage = prerenderedPath !== router.currentRoute.value.path.replace(/(.)\/$/, '$1')
+  if (isOtherPage) container.replaceChildren()
 
-app.use(pinia)
-app.use(router)
-app.use(i18n)
-app.directive('reveal', vReveal)
-
-app.mount('#app')
+  app.mount(container)
+})

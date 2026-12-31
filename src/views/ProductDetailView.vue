@@ -53,7 +53,7 @@ const scrollToContact = (): void => {
     setPrefilled(subject, message)
   }
   
-  router.push('/#contact')
+  router.push('/#contato')
 }
 
 /**
