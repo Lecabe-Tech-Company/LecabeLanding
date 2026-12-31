@@ -12,7 +12,13 @@ export default [
     }
   },
   {
-    ignores: ['dist', 'node_modules', '.cursor']
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { URL: 'readonly', console: 'readonly' }
+    }
+  },
+  {
+    ignores: ['dist', 'dist-ssr', 'node_modules', '.cursor']
   }
 ]
 
