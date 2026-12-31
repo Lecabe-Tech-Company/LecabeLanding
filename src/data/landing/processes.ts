@@ -47,9 +47,9 @@ export const processExamples: ProcessExample[] = [
     },
     steps: [
       { actor: 'rule', icon: 'spreadsheet', text: 'Lê a planilha ou o sistema e separa o que vence' },
-      { actor: 'rule', icon: 'invoice', text: 'Envia o boleto e o lembrete na data certa' },
-      { actor: 'rule', icon: 'receipt', text: 'Confere quais pagamentos entraram' },
-      { actor: 'person', icon: 'conversation', text: 'Decide como falar com quem não pagou' },
+      { actor: 'rule', icon: 'receipt', text: 'Confere quais pagamentos já entraram e dá baixa' },
+      { actor: 'rule', icon: 'invoice', text: 'Envia o boleto e o lembrete a quem ainda não pagou' },
+      { actor: 'person', icon: 'conversation', text: 'Decide como falar com quem passou do prazo' },
       { actor: 'rule', icon: 'notify', text: 'Atualiza a planilha e avisa o financeiro' }
     ]
   },
