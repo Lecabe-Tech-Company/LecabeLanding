@@ -247,11 +247,11 @@ const initials = computed(() => {
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           <div
             v-for="item in work"
             :key="item.id"
-            class="bg-white dark:bg-[#1e202d]/90 rounded-2xl p-8 border border-gray-100 dark:border-brand-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all"
+            class="bg-white dark:bg-[#1e202d]/90 rounded-2xl p-6 sm:p-8 border border-gray-100 dark:border-brand-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all"
           >
             <div class="flex items-start gap-4 mb-4">
               <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 flex items-center justify-center text-brand-primary dark:text-brand-light-primary">
