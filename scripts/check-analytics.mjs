@@ -121,6 +121,17 @@ const cases = {
       assert.deepEqual(readCommands(), [])
     }
   },
+  'allows the measurement and never the ads': async () => {
+    const site = await openSite({ address: `${SITE}/` })
+    site.accept()
+    const [, , consent] = readCommands().find(([name]) => name === 'consent')
+    assert.deepEqual(consent, {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    })
+  },
   'keeps the campaign tags and drops every other parameter': async () => {
     await openSite({
       address: `${SITE}/empresa?utm_source=linkedin&email=ana@exemplo.com&utm_campaign=perfil&q=texto#lugar`,
