@@ -5,7 +5,6 @@ import type { PageLink } from '@/types/content'
 export const sectionIds = {
   top: 'topo',
   content: 'conteudo',
-  cases: 'cases',
   calculator: 'calculadora',
   result: 'resultado',
   howWeWork: 'como-trabalhamos',
@@ -16,7 +15,6 @@ export const sectionIds = {
 export const sectionLink = (id: string): string => `/#${id}`
 
 export const mainNavigation: PageLink[] = [
-  { label: 'Cases', to: sectionLink(sectionIds.cases) },
   { label: 'Calculadora de horas', to: sectionLink(sectionIds.calculator) },
   { label: 'Como trabalhamos', to: sectionLink(sectionIds.howWeWork) },
   { label: 'Dúvidas', to: sectionLink(sectionIds.faq) }

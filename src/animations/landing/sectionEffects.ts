@@ -82,32 +82,6 @@ const settleDividers: SectionEffect = ({ upcoming }) => {
   )
 }
 
-const revealWork: SectionEffect = ({ upcoming }) => {
-  upcoming('.cases li, .projects li').forEach(item => {
-    const result = item.querySelector('.cases__result, .projects__result')
-    const timeline = gsap.timeline({ scrollTrigger: onceVisible(item) })
-    timeline
-      .fromTo(
-        item,
-        { '--line-scale': 0 },
-        { '--line-scale': 1, duration: 0.8, ease: 'power2.inOut' }
-      )
-      .fromTo(
-        item.querySelector('h3'),
-        { x: -18, opacity: 0.5 },
-        { x: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
-        0.1
-      )
-    if (!result) return
-    timeline.fromTo(
-      result,
-      { scale: 0.86, transformOrigin: '0% 60%' },
-      { scale: 1, duration: 0.55, ease: 'back.out(1.7)', clearProps: 'transform' },
-      0.2
-    )
-  })
-}
-
 const connectWorkStages: SectionEffect = ({ upcoming }) => {
   upcoming('.stages li').forEach((stage, index, stages) => {
     gsap.fromTo(
@@ -228,7 +202,6 @@ const effects: SectionEffect[] = [
   liftExamplesCard,
   straightenTitles,
   settleDividers,
-  revealWork,
   connectWorkStages,
   markProcessMap,
   lightUpCommitments,
