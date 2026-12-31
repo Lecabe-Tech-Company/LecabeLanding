@@ -1,50 +1,46 @@
 export interface Project {
-  client: string
-  period: string
+  title: string
+  /** Kind of company and how the founder worked there, without naming it. */
+  context: string
   work: string
   result?: { headline: string; detail: string }
 }
 
 export const consultancyProjects: Project[] = [
   {
-    client: 'AB InBev, Zé Delivery',
-    period: 'fev a ago de 2026',
-    work: 'Pedido de contratação automatizado, da solicitação à admissão, com um painel para o RH acompanhar cada vaga',
-    result: {
-      headline: 'De 30 para 100',
-      detail:
-        'contratações por mês, no mês seguinte ao lançamento. O total também depende de quantas vagas a empresa abriu.'
-    }
+    title: 'Contratação de funcionários',
+    context: 'Para uma grande empresa',
+    work: 'Pedido de contratação automatizado, da solicitação à admissão, com um painel para o RH acompanhar cada vaga'
   },
   {
-    client: 'Instituto Sonho Grande',
-    period: 'desde nov de 2026',
+    title: 'E-mails de admissão e registro de viagens',
+    context: 'Para outra organização',
     work: 'Automação dos e-mails do time de Gente na admissão e na integração, e do registro de viagens',
-    result: { headline: '70% ou mais', detail: 'dos e-mails enviados de forma automática' }
+    result: { headline: 'Envio automático', detail: 'na maior parte dos e-mails' }
   },
   {
-    client: 'AB InBev, ZBB (orçamento base zero)',
-    period: 'set e out de 2026',
+    title: 'Folha e orçamento',
+    context: 'Para uma grande empresa',
     work: 'Um aplicativo para folha de pagamento, previsão de custos e orçamento, no lugar de planilhas'
   },
   {
-    client: 'AB InBev, BEES',
-    period: 'jun a dez de 2025',
+    title: 'Documentação para desenvolvedores',
+    context: 'Para uma grande empresa',
     work: 'Padrão de documentação para os desenvolvedores e um portal que reúne tudo num só lugar'
   }
 ]
 
 export const inHouseProjects: Project[] = [
   {
-    client: 'GAG Reciclagem de Eletrônicos',
-    period: 'Como funcionário, mai de 2022 a fev de 2024',
-    work: 'Sistema de gestão com cerca de nove módulos, entre eles RH, CRM, vendas e estoque',
-    result: { headline: '100%', detail: 'dos equipamentos rastreáveis' }
+    title: 'Gestão da empresa',
+    context: 'Como funcionário',
+    work: 'Sistema de gestão com vários módulos, entre eles RH, CRM, vendas e estoque',
+    result: { headline: 'Equipamentos rastreáveis', detail: 'dentro do sistema' }
   },
   {
-    client: 'B1, Ecossistema Eduz',
-    period: 'mar de 2024 a mar de 2026',
-    work: 'Desenvolvimento e migração da aplicação do Z2Pay'
+    title: 'Migração de uma aplicação',
+    context: 'Na equipe de outra empresa',
+    work: 'Desenvolvimento e migração de uma aplicação da empresa'
   }
 ]
 

@@ -18,13 +18,13 @@ const { current, isScrollable, goTo } = useSnapList(list)
   >
     <li
       v-for="project in projects"
-      :key="project.client"
+      :key="project.title"
       class="drawn-line"
     >
       <div>
-        <h3>{{ project.client }}</h3>
-        <p class="projects__period">
-          {{ project.period }}
+        <h3>{{ project.title }}</h3>
+        <p class="projects__context">
+          {{ project.context }}
         </p>
       </div>
       <div>
@@ -60,7 +60,7 @@ const { current, isScrollable, goTo } = useSnapList(list)
   padding: 28px 0;
 }
 
-.projects__period {
+.projects__context {
   color: var(--text-muted);
   font-size: 16px;
   margin-top: 6px;

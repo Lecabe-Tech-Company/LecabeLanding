@@ -29,13 +29,13 @@ import { consultancyProjects, inHouseProjects, projectStack } from '@/data/landi
       </div>
       <div class="wrap projects-intro">
         <h1>Os projetos por trás da Lecabe</h1>
-        <p>Cada projeto traz quem contratou e em que papel o fundador trabalhou</p>
+        <p>O que cada projeto resolveu e em que papel o fundador trabalhou, sem citar as empresas</p>
       </div>
     </div>
     <SectionDivider name="indigoToWhite" />
     <section>
       <div class="wrap">
-        <h2>Por meio da NTT Data</h2>
+        <h2>Por meio de uma consultoria</h2>
         <ProjectList :projects="consultancyProjects" />
         <h2 class="projects-page__second-title">
           Direto na equipe da empresa

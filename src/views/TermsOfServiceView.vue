@@ -22,7 +22,7 @@ const sections = [
   {
     number: '03',
     title: 'Propriedade Intelectual',
-    content: 'Depois da quitação, tudo o que desenvolvemos para o projeto é do cliente, com a documentação. Bibliotecas de código aberto e serviços de terceiros seguem as próprias licenças. O conteúdo do site, marca e materiais da Lecabe são de nossa propriedade e protegidos por leis de propriedade intelectual.'
+    content: 'Depois da quitação, tudo o que desenvolvemos para o projeto é do cliente. Bibliotecas de código aberto e serviços de terceiros seguem as próprias licenças. O conteúdo do site, marca e materiais da Lecabe são de nossa propriedade e protegidos por leis de propriedade intelectual.'
   },
   {
     number: '04',

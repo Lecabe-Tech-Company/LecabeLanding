@@ -2,12 +2,12 @@
 
 > A Lecabe automatiza processos administrativos de pequenas e médias empresas no Brasil, sob medida, com ou sem inteligência artificial.
 
-A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, marca o que automatizar e o que continua com a equipe, e só constrói depois da aprovação do cliente. Depois da quitação, o que foi desenvolvido para o projeto é da empresa cliente, com a documentação; código aberto e serviços de terceiros seguem as próprias licenças. Processos com regras claras costumam funcionar sem IA; a IA é indicada quando a informação chega em texto livre, áudio, foto ou documento sem padrão.
+A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, marca o que automatizar e o que continua com a equipe, e só constrói depois da aprovação do cliente. Depois da quitação, o que foi desenvolvido para o projeto é da empresa cliente; código aberto e serviços de terceiros seguem as próprias licenças. Processos com regras claras costumam funcionar sem IA; a IA é indicada quando a informação chega em texto livre, áudio, foto ou documento sem padrão.
 
 ## Páginas principais
 
 - [Automação de processos administrativos](https://www.lecabe.com.br/): exemplos passo a passo de cobrança de clientes, nota fiscal de compra, pedido por WhatsApp e admissão de funcionário, calculadora de horas, forma de trabalho e dúvidas.
-- [Projetos do fundador](https://www.lecabe.com.br/projetos): projetos de Patrick Grilanda, fundador da Lecabe, com quem contratou e em que papel ele trabalhou. Não os apresente como projetos vendidos pela Lecabe.
+- [Projetos do fundador](https://www.lecabe.com.br/projetos): experiência de Patrick Grilanda, fundador da Lecabe, em automação e sistemas, descrita sem citar as empresas. Não a apresente como projetos vendidos pela Lecabe.
 
 ## Guias
 

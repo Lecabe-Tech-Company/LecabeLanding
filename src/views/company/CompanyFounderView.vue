@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import { useWhatsapp } from '@/composables/useWhatsapp'
 import TechBackground from '@/components/TechBackground.vue'
+import LineIcon from '@/components/ui/LineIcon.vue'
 
 const { t } = useI18n()
 const { whatsappLink } = useWhatsapp()
@@ -20,7 +21,7 @@ const PHOTO_URL = ''
 // Scroll animations
 const heroSection = useScrollAnimation({}, true)
 const storySection = useScrollAnimation()
-const companiesSection = useScrollAnimation()
+const workSection = useScrollAnimation()
 const timelineSection = useScrollAnimation()
 const skillsSection = useScrollAnimation()
 const beliefsSection = useScrollAnimation()
@@ -33,54 +34,27 @@ const storyParagraphs = computed(() =>
   )
 )
 
-type CompanyId = 'nttdata' | 'ze' | 'bees' | 'gag'
-
-const COMPANY_IDS: CompanyId[] = ['nttdata', 'ze', 'bees', 'gag']
-
-/**
- * Logo files for the highlighted companies, served from `public/`.
- * Drop each company's logo (SVG, or PNG with a transparent background) at the
- * path below and the card swaps the lettermark for the real logo. Paths left
- * empty on purpose: a missing file would 404 on every page load.
- */
-const COMPANY_LOGOS: Record<CompanyId, string> = {
-  nttdata: '', // '/assets/logos/companies/ntt-data.svg'
-  ze: '', // '/assets/logos/companies/ze-delivery.svg'
-  bees: '', // '/assets/logos/companies/bees.svg'
-  gag: '' // '/assets/logos/companies/gag.svg'
+/** Kinds of work behind the founder's experience, described without naming the companies. */
+const WORK_ICONS = {
+  consultancy: 'channels',
+  automation: 'automation',
+  documentation: 'nlp',
+  erp: 'database'
 }
 
-/** Shown until a logo file exists, so the cards never look unfinished. */
-const COMPANY_LETTERMARKS: Record<CompanyId, string> = {
-  nttdata: 'NTT',
-  ze: 'ZÉ',
-  bees: 'BEES',
-  gag: 'GAG'
-}
-
-/**
- * The four companies the page is built around. `context` carries the group or
- * the segment and `role` the job title — both empty rather than guessed when
- * we cannot back them up, so the cards stay factual.
- */
-const companies = computed(() =>
-  COMPANY_IDS.map((id) => ({
+const work = computed(() =>
+  Object.entries(WORK_ICONS).map(([id, icon]) => ({
     id,
-    logo: COMPANY_LOGOS[id],
-    lettermark: COMPANY_LETTERMARKS[id],
-    company: t(`companyPages.founder.companies.items.${id}.company`),
-    role: t(`companyPages.founder.companies.items.${id}.role`),
-    context: t(`companyPages.founder.companies.items.${id}.context`),
-    description: t(`companyPages.founder.companies.items.${id}.description`),
-    projects: t(`companyPages.founder.companies.items.${id}.projects`)
-      .split('·')
-      .map((project) => project.trim())
-      .filter(Boolean)
+    icon,
+    title: t(`companyPages.founder.work.items.${id}.title`),
+    role: t(`companyPages.founder.work.items.${id}.role`),
+    context: t(`companyPages.founder.work.items.${id}.context`),
+    description: t(`companyPages.founder.work.items.${id}.description`)
   }))
 )
 
 const timeline = computed(() =>
-  (['lecabe', 'proz', 'gagAnalyst', 'gagFullstack', 'gagTech', 'tel'] as const).map((id, index) => ({
+  (['lecabe', 'proz', 'erpAnalyst', 'erpDeveloper', 'technician', 'tel'] as const).map((id, index) => ({
     id,
     isCurrent: index === 0,
     period: t(`companyPages.founder.timeline.items.${id}.period`),
@@ -257,80 +231,53 @@ const initials = computed(() => {
       </div>
     </section>
 
-    <!-- Companies -->
+    <!-- Work -->
     <section
-      :ref="companiesSection.target"
+      :ref="workSection.target"
       class="py-16 md:py-24 px-6 md:px-12 bg-gray-50/80 dark:bg-[#1e202d]/40"
-      :class="companiesSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
+      :class="workSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
     >
       <div class="max-w-7xl mx-auto">
         <div class="max-w-3xl mx-auto text-center mb-12">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {{ t('companyPages.founder.companies.title') }}
+            {{ t('companyPages.founder.work.title') }}
           </h2>
           <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            {{ t('companyPages.founder.companies.subtitle') }}
+            {{ t('companyPages.founder.work.subtitle') }}
           </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6 md:gap-8">
           <div
-            v-for="company in companies"
-            :key="company.id"
+            v-for="item in work"
+            :key="item.id"
             class="bg-white dark:bg-[#1e202d]/90 rounded-2xl p-8 border border-gray-100 dark:border-brand-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all"
           >
             <div class="flex items-start gap-4 mb-4">
-              <!-- Logo, or the lettermark until a logo file is dropped in -->
-              <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 flex items-center justify-center overflow-hidden">
-                <img
-                  v-if="company.logo"
-                  :src="company.logo"
-                  :alt="company.company"
-                  class="w-full h-full object-contain p-2"
-                  loading="lazy"
-                >
-                <span
-                  v-else
-                  class="text-sm font-bold text-brand-primary dark:text-brand-light-primary tracking-tight"
-                >
-                  {{ company.lettermark }}
-                </span>
+              <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 flex items-center justify-center text-brand-primary dark:text-brand-light-primary">
+                <LineIcon
+                  :name="item.icon"
+                  :size="26"
+                />
               </div>
               <div class="min-w-0">
                 <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
-                  {{ company.company }}
+                  {{ item.title }}
                 </h3>
                 <p
-                  v-if="company.role"
+                  v-if="item.role"
                   class="text-brand-primary dark:text-brand-light-primary font-semibold mt-1"
                 >
-                  {{ company.role }}
+                  {{ item.role }}
                 </p>
               </div>
             </div>
             <span class="inline-block px-3 py-1 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
-              {{ company.context }}
+              {{ item.context }}
             </span>
             <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-              {{ company.description }}
+              {{ item.description }}
             </p>
-            <div
-              v-if="company.projects.length"
-              class="mt-5 pt-5 border-t border-gray-100 dark:border-white/10"
-            >
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
-                {{ t('companyPages.founder.companies.projectsLabel') }}
-              </p>
-              <ul class="flex flex-wrap gap-2">
-                <li
-                  v-for="project in company.projects"
-                  :key="project"
-                  class="px-3 py-1.5 rounded-lg bg-brand-alternative/10 text-sm font-medium text-gray-700 dark:text-gray-200"
-                >
-                  {{ project }}
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
