@@ -41,14 +41,14 @@ const fontLinks = PAGE_FONTS.map(
   font => `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>`
 )
 
-const composePage = ({ head, body, modules }) => {
+const composePage = ({ path, head, body, modules }) => {
   if (!HEAD_BLOCK.test(template) || !template.includes(APP_CONTAINER)) {
     throw new Error('index.html no longer has the markers used to write the static pages')
   }
   return template
     .replace(HEAD_BLOCK, () => [head, ...fontLinks].join('\n    '))
     .replace('</head>', () => `  ${assetLinks(modules).join('\n    ')}\n  </head>`)
-    .replace(APP_CONTAINER, () => `<div id="app">${body}</div>`)
+    .replace(APP_CONTAINER, () => `<div id="app" data-page="${path}">${body}</div>`)
 }
 
 const { renderStaticPages } = await import(new URL('dist-ssr/entry-server.js', root).href)
