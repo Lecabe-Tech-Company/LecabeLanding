@@ -94,6 +94,7 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
 
 .guide-section--wide .wrap {
   grid-template-columns: 1fr;
+  row-gap: 36px;
 }
 
 /* Two sections in a row on the same background have no divider between them. */
@@ -117,12 +118,14 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
   max-width: 62ch;
 }
 
+/* Leaves room for the item that lands on the first step. */
 .guide-section :deep(.path) {
-  margin-top: 20px;
+  margin-top: 32px;
 }
 
 @media (max-width: 699px) {
-  .guide-section .wrap {
+  .guide-section .wrap,
+  .guide-section--wide .wrap {
     grid-template-columns: 1fr;
     gap: 14px;
   }
