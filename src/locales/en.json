@@ -323,7 +323,7 @@
         },
         "testing": {
           "title": "Real-World Validation",
-          "description": "We test the automation with real data from your business to ensure it works in all scenarios."
+          "description": "We test the automation with real data from your business before it becomes part of the team routine."
         },
         "launch": {
           "title": "Activation & Monitoring",
@@ -338,11 +338,11 @@
         "title": "Automation FAQs",
         "q1": {
           "question": "How long does it take to automate a process?",
-          "answer": "Simple automations take 2 to 4 weeks. More complex projects with multiple integrations take 2 to 3 months. We provide a detailed timeline after the assessment."
+          "answer": "It depends on the steps and systems of your process. The schedule is set after we understand how the work is done, and nothing is built before you approve it."
         },
         "q2": {
           "question": "Does it work with the systems I already use?",
-          "answer": "Yes. We integrate with any system that has an API or data export capability: ERPs, CRMs, Google Sheets, legacy systems, emails and more."
+          "answer": "It depends on how each system exchanges information: some connect directly, others export a file or spreadsheet. We check this before proposing anything and, if it doesn't work, we tell you."
         },
         "q3": {
           "question": "What if my process changes later?",
@@ -362,7 +362,7 @@
     },
     "cloud": {
       "meta": {
-        "title": "System integration: ERP, CRM and spreadsheets",
+        "title": "Integration between systems, ERP and spreadsheets",
         "description": "We connect ERP, CRM, spreadsheets and other tools so data moves between systems without retyping, and we host the automations in the cloud."
       },
       "hero": {
@@ -406,7 +406,7 @@
         },
         "migration": {
           "title": "Implementation & Migration",
-          "description": "We execute integrations and migrations incrementally, with zero downtime for your operations."
+          "description": "We carry out integrations and migrations in steps, with the current system running during the transition."
         },
         "optimization": {
           "title": "Optimization",
@@ -540,7 +540,7 @@
     },
     "ai": {
       "meta": {
-        "title": "Artificial intelligence for business processes",
+        "title": "Artificial intelligence in business processes",
         "description": "We study your operation and use artificial intelligence only where it helps. Where a simple rule is enough, we suggest automation without AI."
       },
       "hero": {
@@ -584,7 +584,7 @@
         },
         "validation": {
           "title": "Implementation",
-          "description": "We scale the validated solution to production, with performance monitoring and automated retraining."
+          "description": "We bring the validated solution into the company routine and follow the results."
         },
         "deploy": {
           "title": "Continuous Optimization",
@@ -607,7 +607,7 @@
         },
         "q3": {
           "question": "How do I know if AI will work for my case?",
-          "answer": "That's exactly what the POC (proof of concept) phase is for. We test technical feasibility with your real data before any larger investment. If it doesn't work, you don't spend more."
+          "answer": "That is what the proof of concept is for. We test with your data before a larger investment, and the result shows whether it is worth continuing."
         },
         "q4": {
           "question": "What's the difference between automation and AI?",
@@ -642,8 +642,8 @@
       },
       "cta": {
         "title": "Join the team",
-        "description": "We're always looking for people who want to solve real problems with technology.",
-        "button": "View open positions"
+        "description": "Send your resume for future opportunities in automation and software development.",
+        "button": "See careers"
       }
     },
     "about": {
@@ -815,7 +815,7 @@
         "current": "current",
         "items": {
           "lecabe": {
-            "period": "Feb 2024 — present",
+            "period": "today",
             "role": "Founder and Software Engineer",
             "company": "Lecabe",
             "description": "I analyse complex business processes and architect tailored solutions that automate, integrate and optimise operations. In practice: AI agents built with LLMs, RAG architectures and the MCP protocol talking to real business data, multi-agent orchestration with CrewAI, and corporate workflow automation with Power Automate."

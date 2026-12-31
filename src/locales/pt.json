@@ -323,7 +323,7 @@
         },
         "testing": {
           "title": "Validação em Cenário Real",
-          "description": "Testamos a automação com dados reais do seu negócio para garantir que funciona em todos os cenários."
+          "description": "Testamos a automação com dados reais do seu negócio antes de ela entrar na rotina da equipe."
         },
         "launch": {
           "title": "Ativação & Acompanhamento",
@@ -338,11 +338,11 @@
         "title": "Perguntas sobre Automação",
         "q1": {
           "question": "Quanto tempo leva para automatizar um processo?",
-          "answer": "Automações simples levam de 2 a 4 semanas. Projetos mais complexos, com múltiplas integrações, levam de 2 a 3 meses. Entregamos um cronograma detalhado após o diagnóstico."
+          "answer": "Depende das etapas e dos sistemas do seu processo. O prazo sai depois que entendemos como o trabalho é feito, e nada é construído antes de você aprovar."
         },
         "q2": {
           "question": "Funciona com os sistemas que já uso?",
-          "answer": "Sim. Integramos com qualquer sistema que tenha API ou possibilidade de exportação de dados: ERPs, CRMs, Google Sheets, sistemas legados, e-mails e mais."
+          "answer": "Depende de como cada sistema troca informações: alguns se conectam direto, outros exportam arquivo ou planilha. Conferimos isso antes de propor qualquer coisa e, se não der, avisamos."
         },
         "q3": {
           "question": "E se meu processo mudar depois?",
@@ -362,7 +362,7 @@
     },
     "cloud": {
       "meta": {
-        "title": "Integração de sistemas: ERP, CRM e planilhas",
+        "title": "Integração entre sistemas, ERP e planilhas",
         "description": "Ligamos ERP, CRM, planilhas e outras ferramentas para os dados passarem de um sistema ao outro sem digitação, e hospedamos as automações na nuvem."
       },
       "hero": {
@@ -406,7 +406,7 @@
         },
         "migration": {
           "title": "Implementação & Migração",
-          "description": "Executamos as integrações e migrações de forma incremental, sem downtime na sua operação."
+          "description": "Fazemos as integrações e migrações por etapas, com o sistema atual funcionando durante a transição."
         },
         "optimization": {
           "title": "Otimização",
@@ -540,7 +540,7 @@
     },
     "ai": {
       "meta": {
-        "title": "Inteligência artificial para processos da empresa",
+        "title": "Inteligência artificial em processos da empresa",
         "description": "Analisamos a sua operação e usamos inteligência artificial só onde ela ajuda. Onde uma regra simples resolve, indicamos automação sem IA."
       },
       "hero": {
@@ -584,7 +584,7 @@
         },
         "validation": {
           "title": "Implementação",
-          "description": "Escalamos a solução validada para produção, com monitoramento de performance e retreinamento automatizado."
+          "description": "Levamos a solução validada para a rotina da empresa e acompanhamos os resultados."
         },
         "deploy": {
           "title": "Otimização Contínua",
@@ -607,7 +607,7 @@
         },
         "q3": {
           "question": "Como sei se IA vai funcionar para meu caso?",
-          "answer": "É exatamente para isso que existe a fase de POC (prova de conceito). Testamos a viabilidade técnica com seus dados reais antes de qualquer investimento maior. Se não funcionar, você não gasta mais."
+          "answer": "É para isso que existe a prova de conceito. Testamos com os seus dados antes de um investimento maior, e o resultado mostra se vale a pena seguir."
         },
         "q4": {
           "question": "Qual a diferença entre automação e IA?",
@@ -642,8 +642,8 @@
       },
       "cta": {
         "title": "Faça parte do time",
-        "description": "Estamos sempre buscando pessoas que querem resolver problemas reais com tecnologia.",
-        "button": "Ver vagas abertas"
+        "description": "Envie o seu currículo para futuras oportunidades em automação e desenvolvimento de software.",
+        "button": "Ver carreiras"
       }
     },
     "about": {
@@ -815,7 +815,7 @@
         "current": "atual",
         "items": {
           "lecabe": {
-            "period": "fev 2024 — hoje",
+            "period": "hoje",
             "role": "Fundador e Engenheiro de Software",
             "company": "Lecabe",
             "description": "Analiso processos de negócio complexos e arquiteto soluções sob medida que automatizam, integram e otimizam operações. Na prática: agentes de IA com LLMs, arquiteturas RAG e protocolo MCP conversando com dados reais da empresa, orquestração multiagente com CrewAI e automação de fluxos corporativos com Power Automate."
