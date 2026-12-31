@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
     "format": "prettier --write src/",
-    "test": "echo 'No tests yet' && exit 0",
+    "test": "npm run test:discovery && npm run test:analytics",
+    "test:analytics": "node scripts/check-analytics.mjs",
     "test:discovery": "node scripts/check-agent-discovery.mjs",
     "test:pages": "node scripts/check-static-pages.mjs"
   },
