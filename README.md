@@ -60,6 +60,12 @@ Para visualizar o build de produção localmente:
 npm run preview
 ```
 
+## 🚢 Hospedagem
+
+- **Imagem**: o `Dockerfile` gera as páginas com `npm run build` e as entrega com nginx, na porta 80
+- **Regras do servidor**: `hosting/nginx.conf` traz os cabeçalhos, os redirecionamentos, o cache e o 404. Os cabeçalhos também estão em `vercel.json`: mudou um, mude o outro
+- **Endereço de teste**: qualquer endereço diferente de `www.lecabe.com.br` responde com `noindex`
+
 ## 🎨 Formatação e Linting
 
 Formatar código:
