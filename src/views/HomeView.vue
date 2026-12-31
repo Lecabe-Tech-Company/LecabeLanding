@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CasesSection from '@/components/landing/CasesSection.vue'
 import ClosingSection from '@/components/landing/ClosingSection.vue'
 import CommitmentsSection from '@/components/landing/CommitmentsSection.vue'
 import FaqSection from '@/components/landing/FaqSection.vue'
@@ -25,9 +24,7 @@ const calculator = useHoursCalculator()
         <IntroSection />
         <ProcessExamples @select="calculator.selectTask" />
       </div>
-      <SectionDivider name="indigoToWhite" />
-      <CasesSection />
-      <SectionDivider name="whiteToIce" />
+      <SectionDivider name="indigoToIce" />
       <HoursCalculator :calculator="calculator" />
       <SectionDivider name="iceToWhite" />
       <HowWeWorkSection />

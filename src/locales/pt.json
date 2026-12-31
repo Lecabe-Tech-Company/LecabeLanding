@@ -747,39 +747,9 @@
       "story": {
         "title": "Uma empresa começa com uma pessoa",
         "paragraphs": {
-          "first": "Sou engenheiro de software e fundei a Lecabe depois de anos trabalhando dentro de operações reais: automações e documentação técnica para grandes empresas, por meio de uma consultoria de tecnologia, e, como funcionário, o sistema que roda uma empresa inteira.",
-          "second": "Em todas elas aprendi a mesma lição: o gargalo raramente é a tecnologia. É o processo que ninguém parou para desenhar, o dado que chega tarde, a planilha que virou sistema crítico sem ninguém decidir isso. Por isso a primeira etapa de qualquer projeto meu é entender o problema de negócio — só depois vem o código.",
+          "first": "Sou engenheiro de software e fundei a Lecabe depois de anos trabalhando dentro de operações reais, em empresas de tamanhos bem diferentes.",
+          "second": "Em todas aprendi a mesma lição: o gargalo raramente é a tecnologia. É o processo que ninguém parou para desenhar, o dado que chega tarde, a planilha que virou sistema crítico sem ninguém decidir isso. Por isso a primeira etapa de qualquer projeto meu é entender o problema de negócio — só depois vem o código.",
           "third": "Minha formação é em Engenharia da Computação pela Anhanguera e estou concluindo a pós-graduação em Gestão Estratégica e Liderança na FIAP. Hoje trabalho com LLMs, arquiteturas RAG, protocolo MCP e orquestração multiagente, além de automação de fluxos corporativos — sempre com o mesmo objetivo: eliminar gargalos e devolver tempo para quem toma decisão."
-        }
-      },
-      "work": {
-        "title": "O que eu já construí",
-        "subtitle": "Operações muito diferentes entre si. É essa variação que hoje vira repertório nos projetos da Lecabe.",
-        "items": {
-          "consultancy": {
-            "title": "Consultoria de tecnologia",
-            "role": "",
-            "context": "Projetos para grandes empresas",
-            "description": "Ambiente enterprise de verdade: projetos grandes, múltiplos times em paralelo e padrões exigentes de qualidade, segurança e governança."
-          },
-          "automation": {
-            "title": "Automação de processos",
-            "role": "Desenvolvedor de Automações",
-            "context": "Por meio da consultoria",
-            "description": "Automatizei a contratação de uma grande empresa, do pedido de vaga à admissão, e trabalhei em um aplicativo de folha de pagamento e orçamento no lugar de planilhas. Em grande escala, cada processo manual que sobra custa caro, e é exatamente o tipo de gargalo que eu passei a caçar."
-          },
-          "documentation": {
-            "title": "Documentação técnica",
-            "role": "Tech Writer",
-            "context": "Por meio da consultoria",
-            "description": "Criei um padrão de documentação para desenvolvedores e um portal que reúne tudo num só lugar. Escrever a documentação de um sistema grande obriga a entendê-lo por inteiro, e me ensinou que automação sem documentação morre na primeira troca de time."
-          },
-          "erp": {
-            "title": "Sistema de gestão",
-            "role": "Desenvolvedor líder",
-            "context": "Como funcionário da empresa",
-            "description": "Construí um ERP completo do zero: estoque, pedidos, compras, fiscal, RH, logística e rastreamento de produtos, com painel administrativo central e integrações com ERPs de terceiros via API."
-          }
         }
       },
       "timeline": {
@@ -798,24 +768,6 @@
             "role": "Instrutor de Análise e Desenvolvimento de Sistemas",
             "company": "Proz",
             "description": "Ministrei cursos introdutórios de programação: lógica, estruturas condicionais e de controle, fundamentos. Ensinar obriga a traduzir o técnico para português claro — o que uso em toda reunião com cliente até hoje."
-          },
-          "erpAnalyst": {
-            "period": "jan 2023 — fev 2024",
-            "role": "Analista de Desenvolvimento de Sistemas",
-            "company": "Na equipe interna de uma empresa",
-            "description": "Em parceria com a equipe de processos, padronizei e otimizei fluxos operacionais. Desenvolvi o ERP integrado da empresa — estoque, pedidos, cadastro de produtos, RH, compras, fiscal, vendas e logística — e as integrações com ERPs de terceiros via API, garantindo sincronização de dados."
-          },
-          "erpDeveloper": {
-            "period": "mai 2022 — jan 2023",
-            "role": "Desenvolvedor Full Stack",
-            "company": "Na equipe interna de uma empresa",
-            "description": "Sistema completo de gestão de produtos: controle de estoque, pedidos, cadastro e painel administrativo, mais os módulos de recursos humanos. Backend e frontend, com foco em enxugar processo operacional."
-          },
-          "technician": {
-            "period": "dez 2021 — mai 2022",
-            "role": "Técnico de Informática",
-            "company": "Na equipe interna de uma empresa",
-            "description": "Testes de funcionalidade e diagnóstico em equipamentos eletrônicos, identificando falhas. Foi aqui que entendi a operação que depois viraria software."
           },
           "tel": {
             "period": "mar 2020 — dez 2021",

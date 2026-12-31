@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { mailLink } from '@/data/landing/contact'
-import { sectionIds, sectionLink } from '@/data/landing/navigation'
 import BillingScene from './BillingScene.vue'
 import WhatsappCta from './WhatsappCta.vue'
 </script>
@@ -30,9 +29,6 @@ import WhatsappCta from './WhatsappCta.vue'
     <p class="intro__credentials">
       O fundador já fez projetos de <b>contratação</b>, <b>folha de pagamento</b>,
       <b>orçamento</b> e <b>gestão</b> em outras empresas.
-      <RouterLink :to="sectionLink(sectionIds.cases)">
-        Ver os cases
-      </RouterLink>
     </p>
   </section>
 </template>
@@ -67,12 +63,6 @@ section.intro {
   padding-top: 20px;
   border-top: 1px solid #9a9cff;
   max-width: 560px;
-}
-
-.intro__credentials a {
-  white-space: nowrap;
-  text-underline-offset: 4px;
-  font-weight: 600;
 }
 
 @media (min-width: 700px) and (max-width: 1023px) {
@@ -128,12 +118,6 @@ section.intro {
     margin-top: 12px;
     padding-top: 14px;
     line-height: 1.45;
-  }
-}
-
-@media (max-width: 1023px), (pointer: coarse) {
-  .intro__credentials a {
-    padding-block: 12px;
   }
 }
 </style>

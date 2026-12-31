@@ -7,7 +7,6 @@ A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, ma
 ## Páginas principais
 
 - [Automação de processos administrativos](https://www.lecabe.com.br/): exemplos passo a passo de cobrança de clientes, nota fiscal de compra, pedido por WhatsApp e admissão de funcionário, calculadora de horas, forma de trabalho e dúvidas.
-- [Projetos do fundador](https://www.lecabe.com.br/projetos): experiência de Patrick Grilanda, fundador da Lecabe, em automação e sistemas, descrita sem citar as empresas. Não a apresente como projetos vendidos pela Lecabe.
 
 ## Guias
 

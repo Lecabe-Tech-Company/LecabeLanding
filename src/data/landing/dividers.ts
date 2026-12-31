@@ -28,16 +28,16 @@ const colors = {
   night: '#1e1e2f'
 } as const
 
-const indigoToWhite: Divider = {
+const fromIndigo = (to: string): Divider => ({
   from: colors.indigo,
-  to: colors.white,
+  to,
   fit: 'centered',
   shapes: [
     slantedSteps({ color: colors.indigoLight, every: 420, heights: [34, 8, 58], offset: 60, startY: 20, depth: 3 }),
     slantedSteps({ color: colors.lilac, every: 420, heights: [70, 38, 92], offset: 170, startY: 50, depth: 2 }),
-    slantedSteps({ color: colors.white, every: 420, heights: [104, 76, 112], offset: 250, startY: 96, depth: 0 })
+    slantedSteps({ color: to, every: 420, heights: [104, 76, 112], offset: 250, startY: 96, depth: 0 })
   ]
-}
+})
 
 /** White and ice are nearly the same tone: one step and a few loose pieces are enough. */
 const lightDivider = (from: string, to: string, middle: string, offset: number): Divider => ({
@@ -106,7 +106,8 @@ const intoFooter = (from: string, back: string, middle: string): Divider => ({
 })
 
 export const dividers = {
-  indigoToWhite,
+  indigoToWhite: fromIndigo(colors.white),
+  indigoToIce: fromIndigo(colors.ice),
   whiteToIce: lightDivider(colors.white, colors.ice, '#e6e9ff', 40),
   iceToWhite: lightDivider(colors.ice, colors.white, '#e4e7fd', 180),
   whiteToNight,

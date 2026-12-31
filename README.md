@@ -155,8 +155,8 @@ dark: #1e1e2f             /* Escuro */
 - **Footer**: Links sociais, políticas e copyright
 - **FloatingContactButton**: Botão flutuante com opções de contato (WhatsApp, Email, Phone)
 
-### Página inicial e projetos
-- **Layout**: `src/layouts/LandingLayout.vue`, usado por `/` e `/projetos`; as outras páginas usam `DefaultLayout.vue`
+### Página inicial
+- **Layout**: `src/layouts/LandingLayout.vue`, usado por `/`, pelos guias e pelas páginas de texto; as outras usam `DefaultLayout.vue`
 - **Componentes**: `src/components/landing/`, um por seção
 - **Textos e números**: `src/data/landing/`, separados dos componentes
 - **Animações**: `src/animations/landing/` (GSAP), ligadas aos componentes por `src/composables/landing/`; com "reduzir movimento" a página aparece pronta

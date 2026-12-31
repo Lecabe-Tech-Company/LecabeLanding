@@ -448,36 +448,3 @@ html:has(.landing) {
     animation: none !important;
   }
 }
-
-/* Cards that slide sideways on phones, with the edge of the next one in view. */
-@media (max-width: 699px) {
-  .js :where(.landing) ul.snap-list {
-    display: flex;
-    gap: 12px;
-    margin: 14px -20px 0;
-    padding: 0 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    border: 0;
-  }
-
-  .js :where(.landing) .snap-list > li {
-    flex: 0 0 min(86%, 360px);
-    scroll-snap-align: start;
-  }
-
-  .js :where(.landing) .snap-list > li:last-child {
-    scroll-snap-align: end;
-  }
-
-  :where(.landing) .snap-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  :where(.landing) .snap-list:focus-visible {
-    outline-offset: -3px;
-  }
-}
