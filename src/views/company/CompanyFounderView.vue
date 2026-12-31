@@ -151,7 +151,7 @@ const initials = computed(() => {
         <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-12 lg:gap-16 items-center">
           <!-- Identity -->
           <div class="text-center lg:text-left">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 text-purple-500 text-sm font-semibold mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-6">
               <span class="w-1.5 h-1.5 rounded-full bg-purple-500" />
               {{ t('companyPages.founder.hero.eyebrow') }}
             </span>
@@ -308,7 +308,7 @@ const initials = computed(() => {
                 </p>
               </div>
             </div>
-            <span class="inline-block px-3 py-1 rounded-lg bg-purple-500/10 text-purple-500 text-xs font-semibold mb-4">
+            <span class="inline-block px-3 py-1 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
               {{ company.context }}
             </span>
             <p class="text-gray-600 dark:text-gray-300 leading-relaxed">

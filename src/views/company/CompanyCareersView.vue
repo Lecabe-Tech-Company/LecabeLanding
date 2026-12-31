@@ -175,7 +175,7 @@ const handleApply = () => {
     <!-- Open Positions Section -->
     <section
       :ref="openingsSection.target"
-      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#1e202d]/90/30"
+      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#1e202d]/30"
       :class="openingsSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
     >
       <div class="max-w-7xl mx-auto">
@@ -213,7 +213,7 @@ const handleApply = () => {
               {{ t('companyPages.careers.openings.spontaneous.description') }}
             </p>
             <button
-              class="w-full px-6 py-3 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-semibold hover:bg-purple-600 dark:hover:bg-purple-500 transition-all hover:scale-105"
+              class="w-full px-6 py-3 bg-purple-600 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-semibold hover:bg-purple-700 dark:hover:bg-purple-500 transition-all hover:scale-105"
               @click="handleApply"
             >
               {{ t('companyPages.careers.openings.spontaneous.button') }}
@@ -245,7 +245,7 @@ const handleApply = () => {
               class="flex gap-6 relative"
             >
               <div class="flex-shrink-0 z-10">
-                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">
+                <div class="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold">
                   {{ index + 1 }}
                 </div>
               </div>
@@ -280,7 +280,7 @@ const handleApply = () => {
           {{ t('companyPages.careers.cta.description') }}
         </p>
         <button
-          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-600 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-700 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
           @click="handleApply"
         >
           {{ t('companyPages.careers.cta.button') }}
