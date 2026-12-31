@@ -104,30 +104,6 @@
       }
     }
   },
-  "testimonials": {
-    "title": "O que nossos clientes dizem",
-    "subtitle": "Resultados reais de quem automatizou com a Lecabe",
-    "items": [
-      {
-        "quote": "A Lecabe automatizou nosso processo de faturamento que levava 3 dias por mês. Hoje roda em minutos, sem erros. O ROI veio no primeiro mês.",
-        "author": "Carlos Mendes",
-        "role": "Diretor Financeiro",
-        "company": "LogiTech Distribuidora"
-      },
-      {
-        "quote": "Tínhamos planilhas para tudo. A equipe da Lecabe mapeou nossos processos e criou um sistema integrado que economiza 20 horas semanais da equipe.",
-        "author": "Ana Oliveira",
-        "role": "COO",
-        "company": "NovaSaúde Clínicas"
-      },
-      {
-        "quote": "A consultoria em IA nos ajudou a priorizar o que realmente fazia sentido automatizar. Não foi só tecnologia — foi estratégia de negócio.",
-        "author": "Ricardo Santos",
-        "role": "CEO",
-        "company": "BR Supply Chain"
-      }
-    ]
-  },
   "technologies": {
     "title": "Tecnologias que utilizamos",
     "subtitle": "Ferramentas modernas para automações robustas",
@@ -329,7 +305,7 @@
         },
         "launch": {
           "title": "Ativação & Acompanhamento",
-          "description": "Colocamos em produção, treinamos sua equipe e monitoramos os primeiros ciclos para garantir a estabilidade."
+          "description": "Colocamos em produção, treinamos sua equipe e acompanhamos os primeiros ciclos, pelo período combinado."
         }
       },
       "techStack": {
@@ -431,7 +407,7 @@
         },
         "q2": {
           "question": "A migração vai parar minha operação?",
-          "answer": "Não. Fazemos a migração por etapas: o sistema antigo continua funcionando durante a transição, com um plano para voltar a ele se algo der errado."
+          "answer": "O plano é que não pare. Fazemos por etapas, com o sistema antigo ligado e um caminho de volta."
         },
         "q3": {
           "question": "Como vocês avaliam se a migração compensa?",
@@ -476,7 +452,7 @@
         },
         "testing": {
           "title": "Testes de Usabilidade",
-          "description": "Validamos cada interface com usuários reais para garantir que seja intuitiva e eficiente na prática."
+          "description": "Quando o projeto prevê, validamos as telas com quem vai usá-las no dia a dia."
         },
         "design-system": {
           "title": "Design System",
@@ -503,7 +479,7 @@
         },
         "testing": {
           "title": "Validação",
-          "description": "Testamos com usuários reais e iteramos com base nos feedbacks coletados."
+          "description": "Quando o projeto prevê, testamos com quem vai usar a tela e ajustamos conforme o retorno."
         },
         "handoff": {
           "title": "Entrega para Dev",
@@ -526,7 +502,7 @@
         },
         "q3": {
           "question": "Vocês fazem testes com usuários reais?",
-          "answer": "Sempre. Testamos cada interface com os usuários reais que vão operá-la no dia a dia. É a melhor forma de garantir que funciona na prática, não apenas no Figma."
+          "answer": "Quando o projeto prevê, testamos com quem vai usar a tela."
         },
         "q4": {
           "question": "O design funciona no celular também?",
@@ -659,14 +635,14 @@
       },
       "story": {
         "title": "Nossa História",
-        "content": "A Lecabe nasceu da frustração de ver empresas gastando horas em processos que poderiam ser automatizados em minutos. Começamos como uma empresa de desenvolvimento de software e percebemos que o maior valor que entregávamos não era código — era tempo de volta para nossos clientes.\n\nHoje somos especialistas em automação de processos e consultoria em IA. Ajudamos empresas de todos os portes a identificar o que pode ser automatizado, implementar soluções sob medida e colher resultados mensuráveis.\n\nNosso diferencial é simples: não vendemos tecnologia por vender. Partimos do problema de negócio, entendemos a operação e só então propomos a solução certa — seja uma integração simples ou um modelo de inteligência artificial."
+        "content": "A Lecabe nasceu da frustração de ver empresas gastando horas em processos que poderiam ser automatizados em minutos. Começamos como uma empresa de desenvolvimento de software e percebemos que o maior valor que entregávamos não era código — era tempo de volta para nossos clientes.\n\nHoje somos especialistas em automação de processos e consultoria em IA. Ajudamos empresas a identificar o que pode ser automatizado, implementar soluções sob medida e colher resultados mensuráveis.\n\nNosso diferencial é simples: não vendemos tecnologia por vender. Partimos do problema de negócio, entendemos a operação e só então propomos a solução certa — seja uma integração simples ou um modelo de inteligência artificial."
       },
       "values": {
         "title": "Nossos Valores",
         "items": {
           "excellence": {
             "title": "Resultado primeiro",
-            "description": "Toda solução que entregamos precisa gerar impacto mensurável. Se não economiza tempo, dinheiro ou reduz erros, não fazemos."
+            "description": "Toda solução que entregamos precisa gerar impacto mensurável."
           },
           "transparency": {
             "title": "Transparência total",
@@ -706,8 +682,8 @@
             "description": "Cada entrega resolve um problema real e gera valor imediato para sua operação."
           },
           "support": {
-            "title": "Suporte que evolui",
-            "description": "Não abandonamos o projeto após a entrega. Monitoramos, ajustamos e evoluímos junto com você."
+            "title": "Suporte combinado",
+            "description": "Depois da entrega, você pode contratar o acompanhamento ou seguir com outra equipe."
           }
         }
       }
@@ -1081,7 +1057,7 @@
       "description": "Quais dados o site da Lecabe coleta, para que servem, como funciona o consentimento do Google Analytics e como exercer os seus direitos pela LGPD."
     },
     "title": "Política de Privacidade",
-    "lastUpdated": "Última atualização: novembro de 2026"
+    "lastUpdated": "Última atualização: dezembro de 2026"
   },
   "terms": {
     "meta": {

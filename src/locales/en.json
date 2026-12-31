@@ -104,30 +104,6 @@
       }
     }
   },
-  "testimonials": {
-    "title": "What our clients say",
-    "subtitle": "Real results from companies that automated with Lecabe",
-    "items": [
-      {
-        "quote": "Lecabe automated our invoicing process that used to take 3 days per month. Now it runs in minutes, error-free. ROI came in the first month.",
-        "author": "Carlos Mendes",
-        "role": "CFO",
-        "company": "LogiTech Distribution"
-      },
-      {
-        "quote": "We had spreadsheets for everything. Lecabe's team mapped our processes and built an integrated system that saves 20 hours per week.",
-        "author": "Ana Oliveira",
-        "role": "COO",
-        "company": "NovaSaúde Clinics"
-      },
-      {
-        "quote": "Their AI consulting helped us prioritize what actually made sense to automate. It wasn't just technology — it was business strategy.",
-        "author": "Ricardo Santos",
-        "role": "CEO",
-        "company": "BR Supply Chain"
-      }
-    ]
-  },
   "technologies": {
     "title": "Technologies we use",
     "subtitle": "Modern tools for robust automations",
@@ -329,7 +305,7 @@
         },
         "launch": {
           "title": "Activation & Monitoring",
-          "description": "We deploy to production, train your team and monitor the first cycles to ensure stability."
+          "description": "We deploy to production, train your team and follow the first cycles for the agreed period."
         }
       },
       "techStack": {
@@ -431,7 +407,7 @@
         },
         "q2": {
           "question": "Will the migration stop my operations?",
-          "answer": "No. We migrate in steps: your old system keeps running during the transition, with a plan to go back to it if something goes wrong."
+          "answer": "The plan is that it won't. We migrate in steps, with the old system running and a way back."
         },
         "q3": {
           "question": "How do you assess whether migrating is worth it?",
@@ -476,7 +452,7 @@
         },
         "testing": {
           "title": "Usability Testing",
-          "description": "We validate every interface with real users to ensure it's intuitive and efficient in practice."
+          "description": "When the project includes it, we validate the screens with the people who will use them every day."
         },
         "design-system": {
           "title": "Design System",
@@ -503,7 +479,7 @@
         },
         "testing": {
           "title": "Validation",
-          "description": "We test with real users and iterate based on collected feedback."
+          "description": "When the project includes it, we test with the people who will use the screen and adjust based on their feedback."
         },
         "handoff": {
           "title": "Dev Handoff",
@@ -526,7 +502,7 @@
         },
         "q3": {
           "question": "Do you test with real users?",
-          "answer": "Always. We test every interface with the real users who will operate it daily. It's the best way to ensure it works in practice, not just in Figma."
+          "answer": "When the project includes it, we test with the people who will use the screen."
         },
         "q4": {
           "question": "Does the design work on mobile too?",
@@ -659,14 +635,14 @@
       },
       "story": {
         "title": "Our Story",
-        "content": "Lecabe was born from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies of all sizes identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
+        "content": "Lecabe was born from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
       },
       "values": {
         "title": "Our Values",
         "items": {
           "excellence": {
             "title": "Results first",
-            "description": "Every solution we deliver must generate measurable impact. If it doesn't save time, money or reduce errors, we don't do it."
+            "description": "Every solution we deliver must generate measurable impact."
           },
           "transparency": {
             "title": "Total transparency",
@@ -706,8 +682,8 @@
             "description": "Every delivery solves a real problem and generates immediate value for your operations."
           },
           "support": {
-            "title": "Support that evolves",
-            "description": "We don't abandon the project after delivery. We monitor, adjust and evolve alongside you."
+            "title": "Support as agreed",
+            "description": "After delivery, you can hire ongoing support or continue with another team."
           }
         }
       }
@@ -1081,7 +1057,7 @@
       "description": "Which data the Lecabe website collects, what it is for, how Google Analytics consent works and how to exercise your rights under Brazilian law."
     },
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: November 2026"
+    "lastUpdated": "Last updated: December 2026"
   },
   "terms": {
     "meta": {
