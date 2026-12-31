@@ -7,21 +7,7 @@ A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, ma
 ## Páginas principais
 
 - [Automação de processos administrativos](https://www.lecabe.com.br/): exemplos passo a passo de cobrança de clientes, nota fiscal de compra, pedido por WhatsApp e admissão de funcionário, calculadora de horas, forma de trabalho e dúvidas.
-
-## Guias
-
-- [Substituir planilha](https://www.lecabe.com.br/automacao/substituir-planilha): sinais de que a planilha não dá mais conta, quando basta automatizar em volta dela, como trocar por um sistema uma etapa por vez e quando não vale a pena.
-
-## Serviços
-
-- [Automação sob medida](https://www.lecabe.com.br/servicos/desenvolvimento-software): tarefas repetidas, aprovações e relatórios.
-- [Integração entre sistemas](https://www.lecabe.com.br/servicos/cloud): ERP, CRM, planilhas e hospedagem das automações.
-- [Inteligência artificial em processos](https://www.lecabe.com.br/servicos/inteligencia-artificial): onde a IA ajuda e onde uma regra simples resolve.
-
-## Empresa
-
-- [Sobre a Lecabe](https://www.lecabe.com.br/empresa/sobre): valores e forma de trabalhar.
-- [Fundador](https://www.lecabe.com.br/empresa/fundador): experiência e formação de Patrick Bonaretti Grilanda.
+- [Substituir planilha por sistema](https://www.lecabe.com.br/automacao/substituir-planilha): sinais de que a planilha não basta, quando só automatizar em volta dela e como fazer a troca por etapas.
 
 ## Contato
 
