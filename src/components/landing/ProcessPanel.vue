@@ -32,6 +32,13 @@ defineExpose({
       :is-active="isActive"
     >
       <strong>{{ process.verdict.headline }}</strong> {{ process.verdict.reason }}
+      <RouterLink
+        v-if="process.link"
+        class="process-panel__link"
+        :to="process.link.to"
+      >
+        {{ process.link.label }}
+      </RouterLink>
     </ProcessWalkthrough>
   </div>
 </template>
@@ -47,6 +54,12 @@ defineExpose({
 
 .process-panel__today {
   color: var(--text-muted);
+}
+
+.process-panel__link {
+  color: var(--indigo-dark);
+  font-weight: 600;
+  text-underline-offset: 4px;
 }
 
 .process-panel__today span {
