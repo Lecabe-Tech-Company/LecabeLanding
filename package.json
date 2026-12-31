@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "vue-tsc && npm run build:client && npm run build:server && npm run build:pages",
+    "build:client": "vite build --manifest --ssrManifest",
+    "build:server": "vite build --ssr src/entry-server.ts --outDir dist-ssr",
+    "build:pages": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
     "format": "prettier --write src/",
@@ -15,6 +18,7 @@
   "description": "Lecabe Landing Page - Vue 3 + TypeScript + Tailwind CSS",
   "dependencies": {
     "@vueuse/core": "^13.9.0",
+    "gsap": "^3.15.1",
     "pinia": "^3.0.3",
     "swiper": "^12.0.2",
     "vue": "^3.5.22",

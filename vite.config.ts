@@ -11,6 +11,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
+  // GSAP ships browser modules that Node cannot load by itself while rendering the static pages.
+  ssr: {
+    noExternal: ['gsap']
+  },
   server: {
     allowedHosts: [
       '540282d978d0.ngrok-free.app',
