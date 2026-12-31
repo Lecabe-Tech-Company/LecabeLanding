@@ -1,12 +1,13 @@
 # Lecabe Tech
 
-> Empresa brasileira de tecnologia especializada em desenvolvimento de software sob medida, soluções em nuvem, experiência do usuário e inteligência artificial para empresas. Site oficial: https://www.lecabe.com.br/.
+> Empresa brasileira de tecnologia que automatiza processos de empresas, com ou sem IA, e trabalha com desenvolvimento de software sob medida, soluções em nuvem, experiência do usuário e inteligência artificial para empresas. Site oficial: https://www.lecabe.com.br/.
 
 A Lecabe apresenta seus serviços em português e oferece informações institucionais e canais oficiais de contato. Este arquivo é um índice editorial para leitores e assistentes de IA; não concede permissão especial de coleta, treinamento ou uso de dados pessoais.
 
 ## Páginas principais
 
-- [Início](https://www.lecabe.com.br/): visão geral da Lecabe Tech e canais de contato.
+- [Início](https://www.lecabe.com.br/): automação de processos com ou sem IA, exemplos passo a passo, calculadora de horas, forma de trabalho, dúvidas e contato.
+- [Projetos](https://www.lecabe.com.br/projetos): projetos de automação e de sistemas feitos pelo fundador, com a origem de cada um.
 - [Serviços](https://www.lecabe.com.br/servicos): catálogo de serviços da empresa.
 - [Desenvolvimento de software](https://www.lecabe.com.br/servicos/desenvolvimento-software): desenvolvimento de sistemas e soluções de software para empresas.
 - [Cloud](https://www.lecabe.com.br/servicos/cloud): serviços e soluções em nuvem.
@@ -20,7 +21,7 @@ A Lecabe apresenta seus serviços em português e oferece informações instituc
 
 ## Contato e confiança
 
-- [Contato pelo site](https://www.lecabe.com.br/): utilize os canais e formulários exibidos no site.
+- [Contato pelo site](https://www.lecabe.com.br/): WhatsApp e e-mail publicados na página inicial.
 - [Política de privacidade](https://www.lecabe.com.br/politica-de-privacidade): tratamento de dados e privacidade.
 - [Termos de serviço](https://www.lecabe.com.br/termos-de-servico): condições de uso.
 - [Sitemap XML](https://www.lecabe.com.br/sitemap.xml): índice técnico de URLs públicas.

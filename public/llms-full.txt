@@ -6,7 +6,19 @@ Abrangência de atendimento: Brasil, conforme descrito nas páginas de serviços
 
 ## O que é a Lecabe
 
-A Lecabe Tech é uma empresa de software que apresenta serviços de desenvolvimento personalizado, soluções em nuvem, UX/design e inteligência artificial. Para informações atualizadas, consulte o conteúdo oficial das páginas listadas neste documento.
+A Lecabe Tech é uma empresa de software que automatiza processos, com ou sem IA. Também apresenta serviços de desenvolvimento personalizado, soluções em nuvem, UX/design e inteligência artificial. Para informações atualizadas, consulte o conteúdo oficial das páginas listadas neste documento.
+
+## Automação de processos
+
+Página: https://www.lecabe.com.br/
+
+A página inicial mostra quatro processos automatizados passo a passo, uma calculadora de horas gastas em uma tarefa repetida, a forma de trabalho, as dúvidas mais comuns e os canais de contato. Os tempos das cenas são exemplos, não medições.
+
+## Projetos
+
+Página: https://www.lecabe.com.br/projetos
+
+Reúne projetos feitos pelo fundador, com a indicação de onde cada um foi realizado.
 
 ## Serviços
 
