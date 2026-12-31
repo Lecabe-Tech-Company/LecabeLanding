@@ -85,6 +85,11 @@ const toggleTheme = () => {
   box-shadow: inset 8px -4px 0px 0px #fff;
 }
 
+.theme-switch input:focus-visible + .slider {
+  outline: 3px solid #4f52ff;
+  outline-offset: 3px;
+}
+
 .theme-switch input:checked + .slider {
   background-color: #4f52ff;
 }

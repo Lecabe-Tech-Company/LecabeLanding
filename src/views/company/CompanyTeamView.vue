@@ -88,7 +88,7 @@ const ctaSection = useScrollAnimation()
                 </p>
                 <RouterLink
                   to="/empresa/fundador"
-                  class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-[1.02] transition-all"
+                  class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold hover:bg-purple-700 dark:hover:bg-purple-500 hover:scale-[1.02] transition-all"
                 >
                   {{ t('companyPages.team.founder.button') }}
                   <svg
@@ -195,7 +195,7 @@ const ctaSection = useScrollAnimation()
         </p>
         <RouterLink
           to="/empresa/carreiras"
-          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-600 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-700 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
         >
           {{ t('companyPages.team.joinTeam.button') }}
         </RouterLink>

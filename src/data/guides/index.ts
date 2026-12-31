@@ -1,4 +1,4 @@
-import type { GuideSummary } from '@/types/guide'
+import type { PageSummary } from '@/types/content'
 
 /** Kept apart from the texts, so linking to a guide does not load the whole page. */
 export const guides = {
@@ -9,4 +9,4 @@ export const guides = {
     description:
       'Veja quando a planilha deixou de dar conta, quando basta automatizar em volta dela e como fazer a troca uma etapa por vez.'
   }
-} as const satisfies Record<string, GuideSummary>
+} as const satisfies Record<string, PageSummary>

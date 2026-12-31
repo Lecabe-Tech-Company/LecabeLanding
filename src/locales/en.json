@@ -19,7 +19,7 @@
     "highlights": "Highlights",
     "responseTime": "Monday to Friday, 9 am to 6 pm (Brasília time)",
     "contactCardLabel": "Talk to us",
-    "contactDisclaimer": "The code belongs to your company, and the schedule is set after we understand your process."
+    "contactDisclaimer": "What we develop belongs to your company after full payment, and the schedule is set after we understand your process."
   },
   "megamenu": {
     "services": {
@@ -104,30 +104,6 @@
       }
     }
   },
-  "testimonials": {
-    "title": "What our clients say",
-    "subtitle": "Real results from companies that automated with Lecabe",
-    "items": [
-      {
-        "quote": "Lecabe automated our invoicing process that used to take 3 days per month. Now it runs in minutes, error-free. ROI came in the first month.",
-        "author": "Carlos Mendes",
-        "role": "CFO",
-        "company": "LogiTech Distribution"
-      },
-      {
-        "quote": "We had spreadsheets for everything. Lecabe's team mapped our processes and built an integrated system that saves 20 hours per week.",
-        "author": "Ana Oliveira",
-        "role": "COO",
-        "company": "NovaSaúde Clinics"
-      },
-      {
-        "quote": "Their AI consulting helped us prioritize what actually made sense to automate. It wasn't just technology — it was business strategy.",
-        "author": "Ricardo Santos",
-        "role": "CEO",
-        "company": "BR Supply Chain"
-      }
-    ]
-  },
   "technologies": {
     "title": "Technologies we use",
     "subtitle": "Modern tools for robust automations",
@@ -210,6 +186,8 @@
     "legal": "Legal",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
+    "cookiePreferences": "Cookie preferences",
+    "accessibility": "Accessibility",
     "copyright": "Lecabe Tech. All rights reserved.",
     "social": {
       "title": "Social Media"
@@ -327,7 +305,7 @@
         },
         "launch": {
           "title": "Activation & Monitoring",
-          "description": "We deploy to production, train your team and monitor the first cycles to ensure stability."
+          "description": "We deploy to production, train your team and follow the first cycles for the agreed period."
         }
       },
       "techStack": {
@@ -350,7 +328,7 @@
         },
         "q4": {
           "question": "Do I own the code?",
-          "answer": "Yes. The code we develop belongs to your company. We deliver the repository, the documentation and access to the infrastructure."
+          "answer": "Yes. After full payment, everything we develop for your project belongs to your company. Open-source libraries and third-party services follow their own licences."
         }
       },
       "cta": {
@@ -429,7 +407,7 @@
         },
         "q2": {
           "question": "Will the migration stop my operations?",
-          "answer": "No. We migrate in steps: your old system keeps running during the transition, with a plan to go back to it if something goes wrong."
+          "answer": "The plan is that it won't. We migrate in steps, with the old system running and a way back."
         },
         "q3": {
           "question": "How do you assess whether migrating is worth it?",
@@ -474,7 +452,7 @@
         },
         "testing": {
           "title": "Usability Testing",
-          "description": "We validate every interface with real users to ensure it's intuitive and efficient in practice."
+          "description": "When the project includes it, we validate the screens with the people who will use them every day."
         },
         "design-system": {
           "title": "Design System",
@@ -501,7 +479,7 @@
         },
         "testing": {
           "title": "Validation",
-          "description": "We test with real users and iterate based on collected feedback."
+          "description": "When the project includes it, we test with the people who will use the screen and adjust based on their feedback."
         },
         "handoff": {
           "title": "Dev Handoff",
@@ -524,7 +502,7 @@
         },
         "q3": {
           "question": "Do you test with real users?",
-          "answer": "Always. We test every interface with the real users who will operate it daily. It's the best way to ensure it works in practice, not just in Figma."
+          "answer": "When the project includes it, we test with the people who will use the screen."
         },
         "q4": {
           "question": "Does the design work on mobile too?",
@@ -657,14 +635,14 @@
       },
       "story": {
         "title": "Our Story",
-        "content": "Lecabe was born from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies of all sizes identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
+        "content": "Lecabe was born from the frustration of seeing companies spend hours on processes that could be automated in minutes. We started as a software development company and realized that the greatest value we delivered wasn't code — it was time back for our clients.\n\nToday we are specialists in process automation and AI consulting. We help companies identify what can be automated, implement tailored solutions and reap measurable results.\n\nOur differentiator is simple: we don't sell technology for the sake of it. We start from the business problem, understand the operation and only then propose the right solution — whether it's a simple integration or an artificial intelligence model."
       },
       "values": {
         "title": "Our Values",
         "items": {
           "excellence": {
             "title": "Results first",
-            "description": "Every solution we deliver must generate measurable impact. If it doesn't save time, money or reduce errors, we don't do it."
+            "description": "Every solution we deliver must generate measurable impact."
           },
           "transparency": {
             "title": "Total transparency",
@@ -704,8 +682,8 @@
             "description": "Every delivery solves a real problem and generates immediate value for your operations."
           },
           "support": {
-            "title": "Support that evolves",
-            "description": "We don't abandon the project after delivery. We monitor, adjust and evolve alongside you."
+            "title": "Support as agreed",
+            "description": "After delivery, you can hire ongoing support or continue with another team."
           }
         }
       }
@@ -747,20 +725,20 @@
       "founder": {
         "name": "Patrick Bonaretti Grilanda",
         "role": "Founder and Software Engineer",
-        "description": "Software engineer with experience at NTT DATA Brazil, Zé Delivery and BEES (AB InBev) and GAG Electronics Recycling. Founded Lecabe to bring that experience to companies without an in-house engineering team.",
+        "description": "Software engineer with experience in technology consulting, process automation and management systems. Founded Lecabe to bring that experience to companies without an in-house engineering team.",
         "button": "Meet the founder"
       }
     },
     "founder": {
       "meta": {
         "title": "Patrick Bonaretti Grilanda, founder and software engineer",
-        "description": "Meet Patrick Bonaretti Grilanda, founder and software engineer at Lecabe, with experience at NTT DATA Brazil, Zé Delivery (AB InBev), BEES (AB InBev) and GAG Electronics Recycling."
+        "description": "Meet Patrick Bonaretti Grilanda, founder and software engineer at Lecabe, with experience in technology consulting, process automation and management systems."
       },
       "hero": {
         "eyebrow": "The person behind Lecabe",
         "name": "Patrick Bonaretti Grilanda",
         "role": "Founder and Software Engineer",
-        "subtitle": "Software engineering, artificial intelligence and process automation. I have worked inside operations of every size — from an electronics recycler to AB InBev's digital platforms — and that is the experience that goes into every Lecabe project.",
+        "subtitle": "Software engineering, artificial intelligence and process automation. I have worked inside operations of very different sizes, and that is the experience that goes into every Lecabe project.",
         "location": "Brazil · working remotely",
         "linkedin": "View LinkedIn profile",
         "contact": "Talk to Patrick",
@@ -769,43 +747,38 @@
       "story": {
         "title": "A company starts with a person",
         "paragraphs": {
-          "first": "I am a software engineer and I founded Lecabe after years working inside real operations: enterprise technology consulting at NTT DATA Brazil, automation work at Zé Delivery and technical documentation at BEES, both part of the AB InBev group, and an electronics recycler where I built the system that runs the whole company.",
+          "first": "I am a software engineer and I founded Lecabe after years working inside real operations: automations and technical documentation for large companies, through a technology consultancy, and, as an employee, the system that runs a whole company.",
           "second": "All of them taught me the same lesson: the bottleneck is rarely the technology. It is the process nobody stopped to design, the data that arrives late, the spreadsheet that became a critical system without anyone deciding it should. That is why every project of mine starts by understanding the business problem — the code comes after.",
           "third": "I hold a Computer Engineering degree from Anhanguera and I am finishing a postgraduate program in Strategic Management and Leadership at FIAP. Today I work with LLMs, RAG architectures, the MCP protocol and multi-agent orchestration, plus corporate workflow automation — always with the same goal: remove bottlenecks and give time back to the people making decisions."
         }
       },
-      "companies": {
-        "title": "Where I have been",
-        "subtitle": "Very different operations. That range — from enterprise scale to the factory floor — is what turns into experience in every Lecabe project.",
-        "projectsLabel": "Automations I built",
+      "work": {
+        "title": "What I have built",
+        "subtitle": "Very different operations. That range is what turns into experience in every Lecabe project.",
         "items": {
-          "nttdata": {
-            "company": "NTT DATA Brazil",
+          "consultancy": {
+            "title": "Technology consulting",
             "role": "",
-            "projects": "",
-            "context": "Global technology consultancy",
-            "description": "A genuine enterprise environment: large programmes, several teams in parallel, and the quality, security and governance standards expected of one of the world's largest technology consultancies."
+            "context": "Projects for large companies",
+            "description": "A genuine enterprise environment: large programmes, several teams in parallel, and demanding standards of quality, security and governance."
           },
-          "ze": {
-            "company": "Zé Delivery",
+          "automation": {
+            "title": "Process automation",
             "role": "Automation Developer",
-            "projects": "Hiring Request · ZBB Automation",
-            "context": "AB InBev group",
-            "description": "I built automations inside AB InBev's beverage delivery app: a very high volume product operating across thousands of points of sale in Brazil. At that scale every manual step left over is expensive — exactly the kind of bottleneck I learned to hunt for."
+            "context": "Through the consultancy",
+            "description": "I automated hiring for a large company, from the job request to the admission, and worked on a payroll and budgeting app that took the place of spreadsheets. At a large scale every manual step left over is expensive, exactly the kind of bottleneck I learned to hunt for."
           },
-          "bees": {
-            "company": "BEES",
+          "documentation": {
+            "title": "Technical documentation",
             "role": "Tech Writer",
-            "projects": "",
-            "context": "AB InBev group",
-            "description": "Technical documentation for the B2B platform retailers use to buy from AB InBev. Documenting a system that size forces you to understand all of it — and it taught me that automation without documentation dies the first time the team changes."
+            "context": "Through the consultancy",
+            "description": "I created a documentation standard for developers and a portal that brings everything together. Documenting a large system forces you to understand all of it, and it taught me that automation without documentation dies the first time the team changes."
           },
-          "gag": {
-            "company": "GAG Electronics Recycling",
+          "erp": {
+            "title": "Management system",
             "role": "Lead developer",
-            "projects": "",
-            "context": "Electronics recycling",
-            "description": "Where I built a complete ERP from scratch: inventory, orders, purchasing, tax, HR, logistics and product tracking, with a central admin panel and API integrations with third-party ERPs."
+            "context": "As an employee of the company",
+            "description": "I built a complete ERP from scratch: inventory, orders, purchasing, tax, HR, logistics and product tracking, with a central admin panel and API integrations with third-party ERPs."
           }
         }
       },
@@ -826,23 +799,23 @@
             "company": "Proz",
             "description": "I taught introductory programming courses: logic, conditional and control structures, fundamentals. Teaching forces you to translate technical ideas into plain language — something I still use in every client meeting."
           },
-          "gagAnalyst": {
+          "erpAnalyst": {
             "period": "Jan 2023 — Feb 2024",
             "role": "Systems Development Analyst",
-            "company": "GAG Electronics Recycling",
+            "company": "In the internal team of a company",
             "description": "Working with the process team, I standardised and optimised operational workflows. I built the company's integrated ERP — inventory, orders, product registry, HR, purchasing, tax, sales and logistics — plus API integrations with third-party ERPs that kept data in sync."
           },
-          "gagFullstack": {
+          "erpDeveloper": {
             "period": "May 2022 — Jan 2023",
             "role": "Full Stack Developer",
-            "company": "GAG Electronics Recycling",
+            "company": "In the internal team of a company",
             "description": "A complete product management system: inventory control, order management, product registry and admin panel, plus human resources modules. Backend and frontend, focused on trimming operational work."
           },
-          "gagTech": {
+          "technician": {
             "period": "Dec 2021 — May 2022",
             "role": "IT Technician",
-            "company": "GAG Electronics Recycling",
-            "description": "Functional testing and diagnostics across a wide range of electronic equipment, identifying faults so devices could be reused or recycled. This is where I learned the operation that later became software."
+            "company": "In the internal team of a company",
+            "description": "Functional testing and diagnostics on electronic equipment, identifying faults. This is where I learned the operation that later became software."
           },
           "tel": {
             "period": "Mar 2020 — Dec 2021",
@@ -1079,7 +1052,7 @@
       "description": "Which data the Lecabe website collects, what it is for, how Google Analytics consent works and how to exercise your rights under Brazilian law."
     },
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: November 2026"
+    "lastUpdated": "Last updated: December 2026"
   },
   "terms": {
     "meta": {
@@ -1087,7 +1060,7 @@
       "description": "Conditions of Lecabe services: code ownership, payments, confidentiality, warranties, termination and governing law."
     },
     "title": "Terms of Service",
-    "lastUpdated": "Last updated: March 2026"
+    "lastUpdated": "Last updated: December 2026"
   },
   "common": {
     "backToHome": "Back to home"

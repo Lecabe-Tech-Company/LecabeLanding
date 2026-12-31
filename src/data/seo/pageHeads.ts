@@ -1,5 +1,5 @@
 import { contact } from '@/data/landing/contact'
-import type { GuideSummary } from '@/types/guide'
+import type { PageSummary } from '@/types/content'
 import type { ServiceId } from '@/types/service'
 import { pageUrl, SITE_NAME, type PageHeadSource, type Translate } from '@/utils/pageHead'
 import { breadcrumbList, organization, ORGANIZATION_ID, service } from './structuredData'
@@ -102,9 +102,9 @@ export const founderHead: PageHeadSource = translate => {
   }
 }
 
-/** Guides are written only in Portuguese, so their texts come from the data and not from the locales. */
-export const guideHead =
-  ({ path, name, title, description }: GuideSummary): PageHeadSource =>
+/** Pages written only in Portuguese, so their texts come from the data and not from the locales. */
+export const portuguesePageHead =
+  ({ path, name, title, description }: PageSummary): PageHeadSource =>
   translate => ({
     title: `${title} | ${SITE_NAME}`,
     description,

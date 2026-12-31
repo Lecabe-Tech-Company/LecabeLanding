@@ -210,7 +210,7 @@ const ctaSection = useScrollAnimation()
         </p>
         <RouterLink
           to="/empresa/carreiras"
-          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-500 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-600 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-600 dark:bg-purple-400 text-white dark:text-brand-dark rounded-xl font-bold text-lg hover:bg-purple-700 dark:hover:bg-purple-500 hover:scale-105 transition-all shadow-lg"
         >
           {{ t('companyPages.overview.cta.button') }}
         </RouterLink>

@@ -33,7 +33,7 @@ export const projectsHead: PageHead = {
   path: '/projetos',
   title: 'Projetos do fundador em automação e sistemas | Lecabe',
   description:
-    'Projetos de Patrick Grilanda, fundador da Lecabe, em empresas como AB InBev, Instituto Sonho Grande e GAG Reciclagem de Eletrônicos.',
+    'Projetos de Patrick Grilanda, fundador da Lecabe: contratação de funcionários, folha de pagamento e orçamento, e-mails de admissão e gestão de estoque e vendas.',
   structuredData: [
     organization,
     breadcrumbList([

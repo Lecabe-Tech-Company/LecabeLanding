@@ -28,10 +28,10 @@ import WhatsappCta from './WhatsappCta.vue'
     </div>
     <BillingScene />
     <p class="intro__credentials">
-      O fundador já fez projetos para <b>AB InBev</b> e <b>Instituto Sonho Grande</b>, pela
-      consultoria <b>NTT Data</b>.
+      O fundador já fez projetos de <b>contratação</b>, <b>folha de pagamento</b>,
+      <b>orçamento</b> e <b>gestão</b> em outras empresas.
       <RouterLink :to="sectionLink(sectionIds.cases)">
-        Ver resultados
+        Ver os cases
       </RouterLink>
     </p>
   </section>

@@ -170,18 +170,10 @@ export const replaceSpreadsheet: Guide = {
           text: 'A automação faz o repetitivo e chama uma pessoa quando algo foge da regra.'
         },
         {
-          title: 'O código é da sua empresa',
-          text: 'Se trocar de fornecedor, você leva.'
+          title: 'O que desenvolvemos é da sua empresa',
+          text: 'Passa a ser seu depois da quitação. Código aberto e serviços de terceiros seguem as próprias licenças.'
         }
       ]
-    },
-    {
-      kind: 'text',
-      id: 'projeto',
-      tone: 'ice',
-      title: 'Um aplicativo no lugar de planilhas',
-      lead: 'Patrick Grilanda, fundador da Lecabe, trabalhou pela NTT Data em um aplicativo para a AB InBev. O aplicativo reúne folha de pagamento, previsão de custos e orçamento, no lugar de planilhas.',
-      link: { label: 'Ver os projetos do fundador', to: '/projetos' }
     }
   ],
   faq: {

@@ -58,7 +58,7 @@ onUnmounted(() => {
     <button
       type="button"
       class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-brand-medium-dark-primary transition-colors duration-200"
-      :aria-label="t('ui.changeLanguage')"
+      :aria-label="`${t('ui.changeLanguage')}: ${localeStore.currentLocale.toUpperCase()}`"
       @click.stop="toggleDropdown"
     >
       <span class="text-xl">{{ localeStore.getCurrentLocaleInfo().flag }}</span>

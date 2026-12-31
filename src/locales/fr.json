@@ -132,29 +132,6 @@
       "label": "Années d'Expérience"
     }
   },
-  "testimonials": {
-    "title": "Ce Que Disent Nos Clients",
-    "items": [
-      {
-        "quote": "Lecabe a compris exactement ce dont nous avions besoin et a livré au-delà des attentes. Le logiciel a transformé nos processus internes.",
-        "author": "Carlos Silva",
-        "role": "Directeur des Opérations",
-        "company": "LogiTech Solutions"
-      },
-      {
-        "quote": "Professionnalisme et attention aux détails. L'équipe Lecabe est un vrai partenaire, toujours disponible pour ajuster et améliorer.",
-        "author": "Ana Martins",
-        "role": "PDG",
-        "company": "Inova Retail"
-      },
-      {
-        "quote": "Nous avons réduit de 40% le temps des processus manuels après l'implémentation. Excellent rapport qualité-prix et support impeccable.",
-        "author": "Roberto Costa",
-        "role": "Responsable IT",
-        "company": "Groupe Fernandes"
-      }
-    ]
-  },
   "faq": {
     "title": "Questions Fréquentes",
     "items": [

@@ -115,7 +115,7 @@ const principles = computed(() => [
     <!-- Values Section -->
     <section
       :ref="valuesSection.target"
-      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#1e202d]/90/30"
+      class="py-16 md:py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#1e202d]/30"
       :class="valuesSection.isVisible.value ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'"
     >
       <div class="max-w-7xl mx-auto">

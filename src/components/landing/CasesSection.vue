@@ -16,10 +16,10 @@ const { current, isScrollable, goTo } = useSnapList(list)
   >
     <div class="wrap">
       <div class="cases-section__header">
-        <h2>Quem fundou a Lecabe já fez isso em empresas como a AB InBev</h2>
+        <h2>Quem fundou a Lecabe já fez isso em outras empresas</h2>
         <p class="lead">
           Estes projetos são de Patrick Grilanda, fundador da Lecabe.
-          <span class="desktop-only">Os três primeiros são pela NTT Data, uma consultoria de tecnologia. </span>Na Lecabe, um time de engenheiros trabalha com ele.
+          <span class="desktop-only">Os três primeiros são por meio de uma consultoria de tecnologia. </span>Na Lecabe, um time de engenheiros trabalha com ele.
         </p>
       </div>
       <ul
@@ -29,20 +29,17 @@ const { current, isScrollable, goTo } = useSnapList(list)
       >
         <li
           v-for="study in caseStudies"
-          :key="`${study.client} ${study.role}`"
+          :key="study.title"
           class="drawn-line"
         >
           <div>
-            <h3>{{ study.client }}</h3>
+            <h3>{{ study.title }}</h3>
             <p>{{ study.role }}</p>
           </div>
           <p class="cases__work">
             {{ study.work }}
           </p>
-          <p
-            class="cases__result"
-            :class="{ 'cases__result--text': study.result.isText }"
-          >
+          <p class="cases__result">
             <strong>{{ study.result.headline }}</strong> {{ study.result.detail }}
           </p>
         </li>
@@ -123,15 +120,10 @@ const { current, isScrollable, goTo } = useSnapList(list)
 
 .cases__result strong {
   display: block;
-  font: 600 32px/1.1 var(--font-display);
+  font: 600 24px/1.2 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--indigo);
   margin-bottom: 4px;
-}
-
-.cases__result.cases__result--text strong {
-  font-size: 24px;
-  line-height: 1.2;
 }
 
 @media (max-width: 1023px) {
@@ -202,11 +194,6 @@ const { current, isScrollable, goTo } = useSnapList(list)
   .cases .cases__work {
     font-size: 17px;
     line-height: 1.4;
-  }
-
-  .cases__result strong,
-  .cases__result.cases__result--text strong {
-    font-size: 24px;
   }
 
   .js .cases-section .more-link {

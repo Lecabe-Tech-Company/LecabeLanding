@@ -1,35 +1,74 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAnalyticsConsent } from '@/composables/useAnalyticsConsent'
 import { enableAnalytics } from '@/plugins/analytics'
 
-defineProps<{
-  /** Pages with their own way to reopen the banner do not need the floating button. */
-  hideReopenButton?: boolean
-}>()
-
 const router = useRouter()
-const { isBannerOpen, currentChoice, openBanner, choose } = useAnalyticsConsent()
+const banner = ref<HTMLElement | null>(null)
+const { isBannerOpen, opener, currentChoice, openBanner, choose } = useAnalyticsConsent()
 
 const savedChoice = currentChoice()
 if (savedChoice === null) openBanner()
 if (savedChoice === 'accepted') enableAnalytics(router)
+
+// Only when the visitor asked for it: on the first visit the banner does not take the focus.
+watch(
+  opener,
+  control => {
+    if (control) banner.value?.focus({ preventScroll: true })
+  },
+  { flush: 'post' }
+)
+
+/** One look for both answers, so neither of them is easier to pick. */
+const BUTTON_STYLE =
+  'min-h-11 rounded-lg bg-brand-primary px-4 py-2 font-medium text-white transition-colors ' +
+  'hover:bg-brand-dark-primary focus-visible:outline focus-visible:outline-2 ' +
+  'focus-visible:outline-offset-2 focus-visible:outline-brand-primary dark:focus-visible:outline-white'
 </script>
 
 <template>
-  <div v-if="isBannerOpen" role="region" aria-label="Preferências de cookies" class="fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-2xl rounded-xl border border-gray-200 bg-white p-4 shadow-2xl sm:p-5 dark:border-gray-700 dark:bg-[#1e202d]">
-    <p class="mb-2 font-semibold text-gray-900 dark:text-white">Privacidade e análise de visitas</p>
-    <p class="mb-3 text-sm sm:mb-4 text-gray-700 dark:text-gray-300">
-      Usamos o Google Analytics para entender visitas e melhorar nossos serviços apenas com sua autorização.
-      Você pode recusar ou alterar sua escolha a qualquer momento.
-      <RouterLink to="/politica-de-privacidade" class="underline">Política de privacidade</RouterLink>.
+  <div
+    v-if="isBannerOpen"
+    ref="banner"
+    role="region"
+    aria-labelledby="consent-title"
+    tabindex="-1"
+    class="fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-2xl rounded-xl border border-gray-200 bg-white p-4 shadow-2xl focus:outline-none sm:inset-x-4 sm:bottom-4 sm:p-5 dark:border-gray-700 dark:bg-[#1e202d]"
+  >
+    <p
+      id="consent-title"
+      class="mb-2 font-semibold text-gray-900 dark:text-white"
+    >
+      Medição de visitas
     </p>
-    <div class="flex flex-wrap gap-3">
-      <button type="button" class="rounded-lg bg-brand-primary px-4 py-2 font-medium text-white" @click="choose('accepted', router)">Aceitar analytics</button>
-      <button type="button" class="rounded-lg border border-gray-400 px-4 py-2 text-gray-900 dark:text-white" @click="choose('rejected', router)">Recusar</button>
+    <p class="mb-3 text-sm text-gray-700 sm:mb-4 dark:text-gray-300">
+      Com a sua autorização, usamos o Google Analytics para saber quais páginas são vistas e de onde
+      partem os contatos. Ele grava cookies no seu navegador, e o Google pode tratar esses dados fora
+      do Brasil. Se você recusar, nada é enviado.
+      <RouterLink
+        to="/politica-de-privacidade"
+        class="underline"
+      >
+        Política de privacidade
+      </RouterLink>
+    </p>
+    <div class="grid grid-cols-2 gap-3 sm:max-w-sm">
+      <button
+        type="button"
+        :class="BUTTON_STYLE"
+        @click="choose('accepted', router)"
+      >
+        Aceitar
+      </button>
+      <button
+        type="button"
+        :class="BUTTON_STYLE"
+        @click="choose('rejected', router)"
+      >
+        Recusar
+      </button>
     </div>
   </div>
-  <button v-else-if="!hideReopenButton" type="button" class="fixed bottom-3 left-3 z-[99] rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs text-gray-800 shadow-lg dark:border-gray-700 dark:bg-[#1e202d] dark:text-white" @click="openBanner">
-    Privacidade
-  </button>
 </template>

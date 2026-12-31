@@ -49,7 +49,7 @@ export const landingFaq: Question[] = [
   {
     question: 'Quem cuida da automação depois da entrega?',
     answer:
-      'O código e a documentação ficam com a sua empresa, então quem cuida pode ser a Lecabe ou outra equipe. Combinamos isso antes de construir.',
+      'Depois da quitação, tudo o que desenvolvemos para você é da sua empresa. Quem cuida pode ser a Lecabe ou outra equipe. Combinamos isso antes de construir.',
     short: { question: 'Quem cuida depois da entrega?' }
   },
   {
