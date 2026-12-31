@@ -1,5 +1,7 @@
 import type { Router } from 'vue-router'
+import { SITE_URL } from '@/utils/pageHead'
 import { clearAnalyticsCookies } from './analyticsCookies'
+import { reportPageViews } from './pageViews'
 
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
@@ -55,14 +57,22 @@ export function setAnalyticsConsent(choice: Exclude<AnalyticsConsent, null>, rou
 }
 
 /** Records something the visitor did. Does nothing without consent. */
-export function trackEvent(name: string, parameters: Record<string, string>): void {
+export function trackEvent(name: string, parameters: Record<string, string> = {}): void {
   if (getAnalyticsConsent() !== 'accepted') return
   ;(window as AnalyticsWindow).gtag?.('event', name, parameters)
 }
 
-/** Initializes GA4 only once after consent; tracks SPA route changes. */
+/** Previews and local copies stay out of the reports. */
+const isPublishedSite = (): boolean => window.location.origin === SITE_URL
+
+const canMeasure = (): boolean =>
+  isPublishedSite() &&
+  getAnalyticsConsent() === 'accepted' &&
+  /^G-[A-Z0-9]+$/i.test(measurementId)
+
+/** Initializes GA4 only once, on the published site and after consent; tracks SPA route changes. */
 export function enableAnalytics(router: Router): void {
-  if (initialized || getAnalyticsConsent() !== 'accepted' || !/^G-[A-Z0-9]+$/i.test(measurementId)) return
+  if (initialized || !canMeasure()) return
 
   initialized = true
   const analyticsWindow = window as AnalyticsWindow
@@ -82,19 +92,9 @@ export function enableAnalytics(router: Router): void {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
   document.head.appendChild(script)
 
-  const trackPageView = (path: string): void =>
-    trackEvent('page_view', {
-      page_location: window.location.origin + path,
-      page_path: path,
-      page_title: document.title
-    })
-
-  router.afterEach((to, from, failure) => {
-    // Moving to a section of the same page is not a new visit.
-    if (!failure && to.path !== from.path) trackPageView(to.fullPath)
+  reportPageViews(router, view => {
+    // Every later event, like a click on a contact link, inherits this address.
+    analyticsWindow.gtag?.('set', view)
+    trackEvent('page_view')
   })
-
-  if (router.currentRoute.value.name) {
-    trackPageView(router.currentRoute.value.fullPath)
-  }
 }

@@ -166,6 +166,8 @@ dark: #1e1e2f             /* Escuro */
 - **Título e descrição**: na rota, com os textos em `src/locales/` ou em `src/data/landing/seo.ts`; as funções ficam em `src/data/seo/pageHeads.ts`
 - **Fora do Google**: `hiddenFromSearch(...)` na rota põe `noindex` e tira a página do sitemap
 - **Cliques de contato**: eventos `contact_whatsapp` e `contact_email`, com o lugar do clique em `contact_place` (`src/plugins/contactTracking.ts`); basta pôr `data-contact-place` na seção
+- **Medição de visitas**: só em `www.lecabe.com.br` e só depois do aceite. O endereço enviado leva apenas os parâmetros `utm_` (`src/utils/measuredAddress.ts`), e a primeira página da visita é enviada mesmo quando o aceite vem depois (`src/plugins/pageViews.ts`)
+- **Conferência da medição**: `npm run test:analytics`, sem rede
 - **Conferência**: `npm run test:pages`, que também roda no fim do build
 
 ### Guias (páginas para uma busca específica)
