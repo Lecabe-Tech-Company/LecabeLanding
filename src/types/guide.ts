@@ -56,7 +56,8 @@ export interface Guide {
   heading: string
   intro: string
   sections: GuideSection[]
-  faq: { title: string; questions: Question[] }
+  /** The note is for what readers must know before acting on the page. */
+  faq: { title: string; questions: Question[]; note?: string }
   invitation: { title: string; prompt: string }
   contact: { whatsappMessage: string; mailSubject: string }
 }

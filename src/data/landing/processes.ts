@@ -67,7 +67,7 @@ export const processExamples: ProcessExample[] = [
     today: 'alguém abre cada nota e confere com o pedido, linha por linha.',
     verdict: {
       headline: 'Não precisa de IA.',
-      reason: 'A nota eletrônica já chega organizada, então o computador compara item por item sem ajuda.'
+      reason: 'A nota eletrônica já chega organizada, e uma regra compara item por item.'
     },
     steps: [
       { actor: 'rule', icon: 'inbox', text: 'Recebe o arquivo da nota que chega por e-mail' },
@@ -80,7 +80,7 @@ export const processExamples: ProcessExample[] = [
       { actor: 'person', icon: 'decide', text: 'Decide o que fazer com cada diferença' },
       { actor: 'rule', icon: 'system', text: 'Lança a nota no sistema e avisa o financeiro' }
     ],
-    link: { label: 'Nota de entrada passo a passo', to: guides.purchaseInvoice.path }
+    link: { label: 'Nota passo a passo', to: guides.purchaseInvoice.path }
   },
   {
     id: 'pedido',

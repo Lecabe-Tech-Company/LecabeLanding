@@ -102,11 +102,11 @@ export const purchaseInvoice: Guide = {
       kind: 'text',
       id: 'nota-desconhecida',
       tone: 'ice',
-      title: 'E quando chega uma nota que ninguém pediu?',
+      title: 'Chegou uma nota que ninguém pediu?',
       paragraphs: [
         'Acontece de uma nota ser emitida para a sua empresa sem que ninguém reconheça a compra. Quem recebe pode registrar, na Secretaria da Fazenda, que não reconhece a operação.',
-        'O prazo geral é de 90 dias, contados da autorização da nota. Sem registro nesse prazo, a compra é considerada confirmada. Combustíveis, bebidas, cigarros e álcool têm regras e prazos próprios.',
-        'A automação pode mostrar essas notas cedo e lembrar o prazo. Quem decide o que registrar é uma pessoa, com o contador.'
+        'O prazo geral é de 90 dias, contados da autorização da nota. Sem registro nesse prazo, a compra é considerada confirmada para o Fisco. Em alguns casos, o registro é obrigatório e o prazo é menor: distribuidores, postos e atacadistas de combustíveis, bebidas e cigarros, e quem recebe álcool não combustível a granel. O estado pode exigir de outras empresas. Confira o seu caso com o contador.',
+        'A automação pode mostrar essas notas cedo e lembrar o prazo. Quem decide é uma pessoa.'
       ]
     },
     {
@@ -165,7 +165,7 @@ export const purchaseInvoice: Guide = {
         },
         {
           title: 'As regras fiscais vêm do seu contador',
-          text: 'Nós escrevemos o que ele definir e testamos com notas de verdade.'
+          text: 'Nós escrevemos o que ele definir e testamos com notas da sua empresa, com a sua autorização e só para esse teste.'
         },
         {
           title: 'O que desenvolvemos é da sua empresa',
@@ -197,7 +197,8 @@ export const purchaseInvoice: Guide = {
         answer:
           'Não prometemos isso. Ela tira a digitação e mostra as diferenças. A regra de imposto e a revisão continuam com o seu contador.'
       }
-    ]
+    ],
+    note: 'Este texto é informativo e não substitui o seu contador. Regras conferidas em 31/12/2026.'
   },
   invitation: {
     title: 'Como a nota chega à sua empresa hoje?',
