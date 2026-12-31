@@ -56,7 +56,7 @@ export const processExamples: ProcessExample[] = [
       { actor: 'person', icon: 'conversation', text: 'Decide como falar com quem passou do prazo' },
       { actor: 'rule', icon: 'notify', text: 'Atualiza a planilha e avisa o financeiro' }
     ],
-    link: { label: 'Veja a cobrança etapa por etapa', to: guides.customerBilling.path }
+    link: { label: 'Cobrança passo a passo', to: guides.customerBilling.path }
   },
   {
     id: 'nota',

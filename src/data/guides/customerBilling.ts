@@ -65,12 +65,12 @@ export const customerBilling: Guide = {
           text: 'De quem recebe a cobrança, que nem sempre é quem compra.'
         },
         {
-          title: 'Um jeito de reconhecer o pagamento',
-          text: 'Número do boleto, identificação do Pix ou outro código que ligue o valor à conta.'
+          title: 'Um código em cada pagamento',
+          text: 'Número do boleto, do Pix ou outro que ligue o valor à conta.'
         },
         {
           title: 'As exceções por escrito',
-          text: 'Quem paga em data combinada, quem recebe tudo junto, quem não deve receber aviso.'
+          text: 'Quem paga em data combinada, recebe tudo junto ou não deve receber aviso.'
         }
       ],
       closing: 'Se a lista ainda está espalhada, comece por ela.',
@@ -91,7 +91,7 @@ export const customerBilling: Guide = {
         },
         {
           title: 'WhatsApp',
-          text: 'Só para quem autorizou receber esse tipo de mensagem, e para quando a pessoa pedir para sair. Serve para lembrar o vencimento ao seu próprio cliente. O WhatsApp não permite cobrança de dívidas e não explica onde fica o limite. Por isso, conferimos o seu caso antes de propor esse canal, e conta em atraso fica com uma pessoa.'
+          text: 'Só para quem autorizou receber esse tipo de mensagem, e o envio para quando a pessoa pedir para sair. Serve para lembrar o vencimento ao seu próprio cliente. O WhatsApp não permite cobrança de dívidas e não explica onde fica o limite. Por isso, conferimos o seu caso antes de propor esse canal, e conta em atraso fica com uma pessoa.'
         }
       ],
       closing:
