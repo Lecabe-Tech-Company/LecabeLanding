@@ -11,12 +11,12 @@ interface SectionFrame {
   title: string
   lead?: string
   closing?: string
-  link?: PageLink
+  links?: PageLink[]
 }
 
-/** Only the lead, the closing and the link. */
 export interface TextSection extends SectionFrame {
   kind: 'text'
+  paragraphs: string[]
 }
 
 export interface ListSection extends SectionFrame {
@@ -56,7 +56,8 @@ export interface Guide {
   heading: string
   intro: string
   sections: GuideSection[]
-  faq: { title: string; questions: Question[] }
+  /** The note is for what readers must know before acting on the page. */
+  faq: { title: string; questions: Question[]; note?: string }
   invitation: { title: string; prompt: string }
   contact: { whatsappMessage: string; mailSubject: string }
 }

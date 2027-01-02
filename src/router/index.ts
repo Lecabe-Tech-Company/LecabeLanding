@@ -88,6 +88,12 @@ export function createSiteRouter(history: RouterHistory): Router {
             meta: { head: portuguesePageHead(guides.customerBilling) }
           },
           {
+            path: guides.purchaseInvoice.path,
+            name: 'guide-purchase-invoice',
+            component: () => import('../views/guides/PurchaseInvoiceView.vue'),
+            meta: { head: portuguesePageHead(guides.purchaseInvoice) }
+          },
+          {
             path: 'acessibilidade',
             name: 'accessibility',
             component: () => import('../views/AccessibilityView.vue'),

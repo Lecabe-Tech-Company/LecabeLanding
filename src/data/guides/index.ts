@@ -15,5 +15,12 @@ export const guides = {
     title: 'Como automatizar a cobrança de clientes',
     description:
       'Veja quais etapas da cobrança podem ser automáticas, do aviso de vencimento à conferência do pagamento, e o que continua com a sua equipe.'
+  },
+  purchaseInvoice: {
+    path: '/automacao/nota-fiscal-de-entrada',
+    name: 'Nota fiscal de entrada',
+    title: 'Lançamento automático de nota fiscal de entrada',
+    description:
+      'Como receber a nota de compra, comparar com o pedido e lançar no sistema sem digitar, deixando só as diferenças para a equipe decidir.'
   }
 } as const satisfies Record<string, PageSummary>

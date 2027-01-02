@@ -6,9 +6,10 @@ import { landingFaq, type Question } from '@/data/landing/faq'
 import { sectionIds } from '@/data/landing/navigation'
 import NoWrapEmail from './NoWrapEmail'
 
-withDefaults(defineProps<{ title?: string; questions?: Question[] }>(), {
+withDefaults(defineProps<{ title?: string; questions?: Question[]; note?: string }>(), {
   title: 'Dúvidas comuns',
-  questions: () => landingFaq
+  questions: () => landingFaq,
+  note: undefined
 })
 
 const isPhone = useIsPhone()
@@ -72,6 +73,12 @@ const closeOthers = (event: Event): void => {
             </RouterLink>
           </p>
         </details>
+        <p
+          v-if="note"
+          class="faq__note"
+        >
+          {{ note }}
+        </p>
       </div>
     </div>
   </section>
@@ -96,8 +103,14 @@ const closeOthers = (event: Event): void => {
   grid-template-columns: 1fr 1.7fr;
 }
 
-details:last-child {
+details:last-of-type {
   border-bottom: 1px solid var(--line);
+}
+
+.faq__note {
+  margin-top: 20px;
+  font-size: 16px;
+  color: var(--text-muted);
 }
 
 summary {
