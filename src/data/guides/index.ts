@@ -22,5 +22,12 @@ export const guides = {
     title: 'Lançamento automático de nota fiscal de entrada',
     description:
       'Como receber a nota de compra, comparar com o pedido e lançar no sistema sem digitar, deixando só as diferenças para a equipe decidir.'
+  },
+  processExamples: {
+    path: '/automacao/exemplos',
+    name: 'Exemplos de processos',
+    title: 'Processos manuais que podem ser automatizados',
+    description:
+      'Exemplos por área, com o que dá para automatizar, o que continua com pessoas e quando não vale a pena. Para pequenas e médias empresas.'
   }
 } as const satisfies Record<string, PageSummary>

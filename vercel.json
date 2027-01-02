@@ -3,6 +3,13 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/automacao",
+      "destination": "/automacao/exemplos",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

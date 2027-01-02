@@ -30,6 +30,19 @@ export interface CardsSection extends SectionFrame {
   isNumbered?: boolean
 }
 
+/** One process, split between what runs by itself and what stays with people. */
+export interface SplitExample {
+  name: string
+  automatic: string
+  team: string
+  link?: PageLink
+}
+
+export interface ExamplesSection extends SectionFrame {
+  kind: 'examples'
+  examples: SplitExample[]
+}
+
 /** A sequence walked one stage at a time on phones. */
 export interface StagesSection extends SectionFrame {
   kind: 'stages'
@@ -47,6 +60,7 @@ export type GuideSection =
   | TextSection
   | ListSection
   | CardsSection
+  | ExamplesSection
   | StagesSection
   | ProcessSection
 
@@ -58,6 +72,8 @@ export interface Guide {
   sections: GuideSection[]
   /** The note is for what readers must know before acting on the page. */
   faq: { title: string; questions: Question[]; note?: string }
+  /** Where to go next when this page is not about the reader's process. */
+  related?: PageLink
   invitation: { title: string; prompt: string }
   contact: { whatsappMessage: string; mailSubject: string }
 }

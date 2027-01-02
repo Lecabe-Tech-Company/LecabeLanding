@@ -50,7 +50,13 @@ export const customerBilling: Guide = {
         { actor: 'person', icon: 'conversation', text: 'Decide como falar com cada um da lista' }
       ],
       closing:
-        'Exemplo ilustrativo. O caminho muda conforme o seu banco, o seu sistema e a forma de pagamento.'
+        'Exemplo ilustrativo. O caminho muda conforme o seu banco, o seu sistema e a forma de pagamento.',
+      links: [
+        {
+          label: 'Veja também a nota fiscal de entrada',
+          to: guides.purchaseInvoice.path
+        }
+      ]
     },
     {
       kind: 'cards',
@@ -192,6 +198,10 @@ export const customerBilling: Guide = {
           'Não prometemos isso. O que muda é o trabalho da sua equipe. O efeito nos pagamentos depende dos seus clientes, e só dá para saber medindo antes e depois.'
       }
     ]
+  },
+  related: {
+    label: 'Outros processos que dá para automatizar',
+    to: guides.processExamples.path
   },
   invitation: {
     title: 'Como a sua empresa cobra hoje?',

@@ -4,12 +4,13 @@ import NumberedStages from '@/components/landing/NumberedStages.vue'
 import ProcessWalkthrough from '@/components/landing/ProcessWalkthrough.vue'
 import type { GuideSection } from '@/types/guide'
 import GuideCards from './GuideCards.vue'
+import GuideExamples from './GuideExamples.vue'
 import GuideList from './GuideList.vue'
 
 const props = defineProps<{ section: GuideSection }>()
 
-/** Cards and the process path need the whole width; the rest sits beside the title. */
-const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
+/** These need the whole width; the rest sits beside the title. */
+const isWide = computed(() => ['cards', 'examples', 'process'].includes(props.section.kind))
 </script>
 
 <template>
@@ -52,6 +53,10 @@ const isWide = computed(() => ['cards', 'process'].includes(props.section.kind))
             v-else-if="section.kind === 'cards'"
             :cards="section.cards"
             :is-numbered="section.isNumbered"
+          />
+          <GuideExamples
+            v-else-if="section.kind === 'examples'"
+            :examples="section.examples"
           />
           <NumberedStages
             v-else-if="section.kind === 'stages'"
