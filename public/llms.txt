@@ -7,6 +7,7 @@ A Lecabe trabalha um processo por vez: entende como o trabalho é feito hoje, ma
 ## Páginas principais
 
 - [Automação de processos administrativos](https://www.lecabe.com.br/): exemplos passo a passo de cobrança de clientes, nota fiscal de compra, pedido por WhatsApp e admissão de funcionário, calculadora de horas, forma de trabalho e dúvidas.
+- [Exemplos de processos que podem ser automatizados](https://www.lecabe.com.br/automacao/exemplos): quatro perguntas para reconhecer um bom candidato, exemplos por área com o que é automático e o que fica com a equipe, quando a IA é necessária e o que não vale automatizar.
 - [Substituir planilha por sistema](https://www.lecabe.com.br/automacao/substituir-planilha): sinais de que a planilha não basta, quando só automatizar em volta dela e como fazer a troca por etapas.
 - [Automatizar a cobrança de clientes](https://www.lecabe.com.br/automacao/cobranca-de-clientes): por que conferir os pagamentos antes de avisar, exemplo etapa por etapa, e-mail ou WhatsApp, o que continua com uma pessoa e quando não vale automatizar.
 - [Lançamento automático de nota fiscal de entrada](https://www.lecabe.com.br/automacao/nota-fiscal-de-entrada): por que começar pelo pedido de compra, exemplo etapa por etapa, o que comparar antes de lançar, o que continua com uma pessoa e quando não vale automatizar.

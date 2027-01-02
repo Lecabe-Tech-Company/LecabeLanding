@@ -24,16 +24,15 @@ export const processExamples: Guide = {
           text: 'Se duas pessoas fazem de jeitos diferentes, combine o jeito primeiro.'
         },
         {
-          title: 'A informação já está digitada em algum lugar?',
+          title: 'A informação já está digitada?',
           text: 'E-mail, planilha, sistema ou arquivo servem. A memória de alguém, não.'
         },
         {
           title: 'Alguém percebe quando dá errado?',
-          text: 'Se um erro pode passar sem ninguém ver, a conferência entra no processo desde o começo.'
+          text: 'Se ninguém vê o erro, a conferência entra desde o começo.'
         }
       ],
-      closing:
-        'Quatro respostas "sim" são um bom sinal. Com um "não", comece por resolver esse ponto.'
+      closing: 'Quatro "sim" são um bom sinal. Com um "não", comece por esse ponto.'
     },
     {
       kind: 'examples',
