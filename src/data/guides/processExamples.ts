@@ -96,6 +96,12 @@ export const processExamples: Guide = {
       title: 'Comercial e atendimento',
       examples: [
         {
+          name: 'Pedido que chega por mensagem',
+          automatic:
+            'ler o pedido e preparar o lançamento. Texto livre e áudio precisam de inteligência artificial.',
+          team: 'confirmar antes de o pedido entrar.'
+        },
+        {
           name: 'Proposta sem resposta',
           automatic: 'lembrar o vendedor de que a proposta está parada há alguns dias.',
           team: 'escolher o que dizer ao cliente.'
