@@ -8,10 +8,11 @@ export interface Commitment {
 export const commitments: Commitment[] = [
   {
     title: 'A automação é da sua empresa',
-    text: 'Depois da quitação, o que desenvolvemos para você é seu. Peças que a Lecabe já tinha, código aberto e serviços de terceiros seguem as próprias licenças.',
+    text: 'Depois da quitação, o que desenvolvemos para você é seu.',
     closing: {
-      full: 'Se um dia trocar de fornecedor, outra equipe continua.',
-      short: 'Se trocar de fornecedor, outra equipe continua.'
+      full: 'Se um dia trocar de fornecedor, outra equipe continua. Peças que a Lecabe já tinha, código aberto e serviços de terceiros seguem as próprias licenças.',
+      short:
+        'Peças que a Lecabe já tinha, código aberto e serviços de terceiros seguem as próprias licenças.'
     }
   },
   {
