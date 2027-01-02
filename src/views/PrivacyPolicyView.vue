@@ -12,47 +12,66 @@ const sections = [
   {
     number: '01',
     title: 'Introdução',
-    content: 'A Lecabe está comprometida em proteger sua privacidade. Esta Política de Privacidade explica como coletamos, usamos e protegemos suas informações quando você visita nosso site e utiliza nossos serviços.'
+    paragraphs: [
+      'A Lecabe está comprometida em proteger sua privacidade. Esta Política de Privacidade explica como coletamos, usamos e protegemos suas informações quando você visita nosso site e utiliza nossos serviços.'
+    ]
   },
   {
     number: '02',
     title: 'Informações que Coletamos',
-    content: 'Coletamos apenas informações que você nos fornece diretamente: nome, e-mail, telefone, empresa, cargo e mensagens que nos envia por WhatsApp ou e-mail. Também armazenamos preferências essenciais como idioma e tema. Com seu consentimento, o Google Analytics 4 coleta informações de uso do site, como páginas visualizadas e interações, para fins estatísticos.'
+    paragraphs: [
+      'Quando você fala com a gente, usamos o que você nos informa: nome, e-mail, telefone, empresa, cargo e as mensagens enviadas por WhatsApp ou e-mail. Também armazenamos preferências essenciais, como idioma e tema. Com seu consentimento, o Google Analytics 4 coleta informações de uso do site, como páginas visualizadas e interações, para fins estatísticos.',
+      'Para oferecer nossos serviços, também pesquisamos empresas em fontes públicas, como sites, vagas e páginas profissionais. Podemos guardar o nome, o cargo e o contato profissional publicado de quem responde por elas. Você pode perguntar de onde veio o seu contato ou pedir para sair da lista pelo e-mail contato@lecabe.com.br.'
+    ]
   },
   {
     number: '03',
     title: 'Como Usamos Suas Informações',
-    content: 'Utilizamos suas informações para: responder suas solicitações, fornecer suporte, enviar informações sobre nossos serviços quando solicitado, melhorar sua experiência no site e cumprir obrigações legais.'
+    paragraphs: [
+      'Utilizamos suas informações para: responder suas solicitações, fornecer suporte, enviar informações sobre nossos serviços, apresentar nossos serviços a empresas que podem precisar deles, melhorar sua experiência no site e cumprir obrigações legais.'
+    ]
   },
   {
     number: '04',
     title: 'Compartilhamento de Informações',
-    content: 'Não vendemos suas informações pessoais. Podemos compartilhá-las apenas com seu consentimento explícito, com prestadores de serviços essenciais para nossa operação, ou para cumprir obrigações legais.'
+    paragraphs: [
+      'Não vendemos suas informações pessoais. Podemos compartilhá-las apenas com seu consentimento explícito, com prestadores de serviços essenciais para nossa operação, ou para cumprir obrigações legais.'
+    ]
   },
   {
     number: '05',
     title: 'Cookies',
-    content: 'Utilizamos armazenamento local para lembrar idioma, tema e sua escolha de privacidade. O Google Analytics 4 somente é carregado depois que você aceita o uso de analytics e poderá utilizar cookies analíticos. Você pode recusar ou alterar sua escolha em "Preferências de cookies", no rodapé. Se você recusar depois de aceitar, os cookies do Google Analytics são apagados.'
+    paragraphs: [
+      'Utilizamos armazenamento local para lembrar idioma, tema e sua escolha de privacidade. O Google Analytics 4 somente é carregado depois que você aceita o uso de analytics e poderá utilizar cookies analíticos. Você pode recusar ou alterar sua escolha em "Preferências de cookies", no rodapé. Se você recusar depois de aceitar, os cookies do Google Analytics são apagados.'
+    ]
   },
   {
     number: '06',
     title: 'Segurança de Dados',
-    content: 'Implementamos medidas de segurança para proteger suas informações pessoais contra acesso não autorizado, alteração ou destruição. Utilizamos criptografia e boas práticas de segurança em nossos sistemas.'
+    paragraphs: [
+      'Implementamos medidas de segurança para proteger suas informações pessoais contra acesso não autorizado, alteração ou destruição. Utilizamos criptografia e boas práticas de segurança em nossos sistemas.'
+    ]
   },
   {
     number: '07',
     title: 'Seus Direitos (LGPD)',
-    content: 'De acordo com a Lei Geral de Proteção de Dados, você tem direito a: acessar seus dados pessoais, corrigir dados incompletos ou inexatos, solicitar a eliminação de dados, revogar o consentimento e solicitar a portabilidade dos dados.'
+    paragraphs: [
+      'De acordo com a Lei Geral de Proteção de Dados, você tem direito a: acessar seus dados pessoais, corrigir dados incompletos ou inexatos, solicitar a eliminação de dados, revogar o consentimento e solicitar a portabilidade dos dados.'
+    ]
   },
   {
     number: '08',
     title: 'Retenção de Dados',
-    content: 'Mantemos suas informações apenas pelo tempo necessário para cumprir os propósitos descritos nesta política, a menos que um período maior seja exigido por lei. Dados do Google Analytics ligados ao seu navegador: até 14 meses depois da sua última visita, para comparar um período com o mesmo período do ano anterior. Depois ficam só números agregados.'
+    paragraphs: [
+      'Mantemos suas informações apenas pelo tempo necessário para cumprir os propósitos descritos nesta política, a menos que um período maior seja exigido por lei. Dados do Google Analytics ligados ao seu navegador: até 14 meses depois da sua última visita, para comparar um período com o mesmo período do ano anterior. Depois ficam só números agregados.'
+    ]
   },
   {
     number: '09',
     title: 'Alterações nesta Política',
-    content: 'Podemos atualizar esta Política de Privacidade periodicamente. Alterações significativas serão comunicadas através do site com pelo menos 30 dias de antecedência.'
+    paragraphs: [
+      'Podemos atualizar esta Política de Privacidade periodicamente. Alterações significativas serão comunicadas através do site com pelo menos 30 dias de antecedência.'
+    ]
   }
 ]
 </script>
@@ -122,9 +141,14 @@ const sections = [
               <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
                 {{ section.title }}
               </h2>
-              <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-                {{ section.content }}
-              </p>
+              <div class="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p
+                  v-for="paragraph in section.paragraphs"
+                  :key="paragraph"
+                >
+                  {{ paragraph }}
+                </p>
+              </div>
             </div>
           </div>
         </div>
