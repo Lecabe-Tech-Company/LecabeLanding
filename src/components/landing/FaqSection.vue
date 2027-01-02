@@ -4,13 +4,18 @@ import { useIsPhone } from '@/composables/landing/useIsPhone'
 import { whatsappLinks } from '@/data/landing/contact'
 import { landingFaq, type Question } from '@/data/landing/faq'
 import { sectionIds } from '@/data/landing/navigation'
+import type { PageLink } from '@/types/content'
 import NoWrapEmail from './NoWrapEmail'
 
-withDefaults(defineProps<{ title?: string; questions?: Question[]; note?: string }>(), {
-  title: 'Dúvidas comuns',
-  questions: () => landingFaq,
-  note: undefined
-})
+withDefaults(
+  defineProps<{ title?: string; questions?: Question[]; note?: string; related?: PageLink }>(),
+  {
+    title: 'Dúvidas comuns',
+    questions: () => landingFaq,
+    note: undefined,
+    related: undefined
+  }
+)
 
 const isPhone = useIsPhone()
 const items = ref<HTMLDetailsElement[]>([])
@@ -79,6 +84,13 @@ const closeOthers = (event: Event): void => {
         >
           {{ note }}
         </p>
+        <RouterLink
+          v-if="related"
+          class="more-link"
+          :to="related.to"
+        >
+          {{ related.label }}
+        </RouterLink>
       </div>
     </div>
   </section>

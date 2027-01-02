@@ -94,6 +94,12 @@ export function createSiteRouter(history: RouterHistory): Router {
             meta: { head: portuguesePageHead(guides.purchaseInvoice) }
           },
           {
+            path: guides.processExamples.path,
+            name: 'guide-process-examples',
+            component: () => import('../views/guides/ProcessExamplesView.vue'),
+            meta: { head: portuguesePageHead(guides.processExamples) }
+          },
+          {
             path: 'acessibilidade',
             name: 'accessibility',
             component: () => import('../views/AccessibilityView.vue'),

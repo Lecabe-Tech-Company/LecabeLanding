@@ -207,6 +207,10 @@ export const replaceSpreadsheet: Guide = {
       }
     ]
   },
+  related: {
+    label: 'Outros processos que dá para automatizar',
+    to: guides.processExamples.path
+  },
   invitation: {
     title: 'Qual planilha mais dá trabalho na sua empresa?',
     prompt: 'Conte em uma mensagem quem preenche, quem usa e onde trava.'

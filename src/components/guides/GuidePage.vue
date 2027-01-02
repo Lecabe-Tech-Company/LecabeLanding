@@ -61,6 +61,7 @@ const sections = computed(() =>
         :title="guide.faq.title"
         :questions="guide.faq.questions"
         :note="guide.faq.note"
+        :related="guide.related"
       />
       <SectionDivider :name="dividerBetween(FAQ_TONE, 'indigo')" />
       <ClosingSection

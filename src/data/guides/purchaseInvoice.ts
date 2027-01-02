@@ -200,6 +200,10 @@ export const purchaseInvoice: Guide = {
     ],
     note: 'Este texto é informativo e não substitui o seu contador. Regras conferidas em 31/12/2026.'
   },
+  related: {
+    label: 'Outros processos que dá para automatizar',
+    to: guides.processExamples.path
+  },
   invitation: {
     title: 'Como a nota chega à sua empresa hoje?',
     prompt: 'Conte em uma mensagem por onde ela chega, quem confere e onde é lançada.'

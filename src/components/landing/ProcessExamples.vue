@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import { guides } from '@/data/guides'
 import { whatsappLinks } from '@/data/landing/contact'
 import { processExamples } from '@/data/landing/processes'
 import LineGlyph from './LineGlyph.vue'
@@ -66,11 +67,15 @@ const moveFocus = async (offset: number): Promise<void> => {
       <p class="examples__other">
         <strong>Sua rotina é outra?</strong> Contrato, cadastro, agendamento e prestação de contas
         costumam ter etapas parecidas.
+        <RouterLink :to="guides.processExamples.path">
+          Veja exemplos por área
+        </RouterLink>
+        ou
         <a
           :href="whatsappLinks.otherProcess"
           target="_blank"
           rel="noopener noreferrer"
-        >Conte qual é a sua</a>
+        >conte qual é a sua</a>.
       </p>
       <ProcessPanel
         v-for="(process, index) in processExamples"
